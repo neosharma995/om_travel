@@ -98,9 +98,14 @@ class TourController extends Controller
             ->limit(3)
             ->get();
 
+        $availableCabs = $tour->availableCabs();
+        $availableHotels = $tour->availableHotels();
+
         return view('website.tours.show', [
             'tour' => $tour,
             'relatedTours' => $relatedTours,
+            'availableCabs' => $availableCabs,
+            'availableHotels' => $availableHotels,
         ]);
     }
 }

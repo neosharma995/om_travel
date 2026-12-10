@@ -17,6 +17,10 @@ class MediaUrl
             return $path;
         }
 
+        if (str_starts_with($path, 'images/')) {
+            return '/'.$path;
+        }
+
         return asset('storage/'.ltrim($path, '/'));
     }
 

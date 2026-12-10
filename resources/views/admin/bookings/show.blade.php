@@ -19,6 +19,12 @@
                     <tr><th>Phone</th><td>{{ $booking->customer_phone ?: '—' }}</td></tr>
                     <tr><th>Travel Date</th><td>{{ $booking->travel_date->format('F d, Y') }}</td></tr>
                     <tr><th>Guests</th><td>{{ $booking->guests }}</td></tr>
+                    @if ($booking->cab)
+                        <tr><th>Private Cab Upgrade</th><td>{{ $booking->cabVehiclesCount() }}&times; {{ $booking->cab->name }} (+₹{{ number_format((float) $booking->cab_addon_price, 2) }})</td></tr>
+                    @endif
+                    @if ($booking->hotel)
+                        <tr><th>Stay Property Upgrade</th><td>{{ $booking->hotelRoomsCount() }} Room(s) &bull; {{ $booking->hotel->name }} (+₹{{ number_format((float) $booking->hotel_addon_price, 2) }})</td></tr>
+                    @endif
                     <tr><th>Total Price</th><td><strong>₹{{ number_format((float) $booking->total_price, 2) }}</strong></td></tr>
                     <tr><th>Special Requests</th><td>{{ $booking->special_requests ?: 'None' }}</td></tr>
                 </tbody>

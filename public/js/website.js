@@ -956,21 +956,91 @@ function initTourBookingGuestCalc() {
     const guestsInput = document.getElementById('guests');
     const unitPriceEl = document.getElementById('tourUnitPrice');
     const liveTotalEl = document.getElementById('liveBookingTotal');
+    const cabSelect = document.getElementById('cab_id');
+    const hotelSelect = document.getElementById('hotel_id');
+    const cabMetaEl = document.getElementById('cabUpgradeMeta');
+    const hotelMetaEl = document.getElementById('hotelUpgradeMeta');
 
     if (!guestsInput || !unitPriceEl || !liveTotalEl) {
         return;
     }
 
     const price = parseFloat(unitPriceEl.getAttribute('data-price')) || 0;
+    const durationDays = Math.max(1, parseInt(unitPriceEl.getAttribute('data-days') || '1', 10) || 1);
+    const stayNights = Math.max(1, durationDays - 1);
 
     const updateTotal = () => {
-        const guests = parseInt(guestsInput.value, 10) || 1;
-        const total = price * Math.max(1, guests);
+        const guests = Math.max(1, parseInt(guestsInput.value, 10) || 1);
+        let total = price * guests;
+
+        if (cabSelect) {
+            Array.from(cabSelect.options).forEach((opt) => {
+                const dailyRate = parseFloat(opt.getAttribute('data-daily-rate') || '0') || 0;
+                const seats = parseInt(opt.getAttribute('data-seats') || '0', 10) || 0;
+                const cabName = opt.getAttribute('data-cab-name') || '';
+                if (dailyRate > 0 && seats > 0 && cabName) {
+                    const vehicles = Math.max(1, Math.ceil(guests / seats));
+                    const cost = dailyRate * durationDays * vehicles;
+                    opt.textContent = `${vehicles}\u00D7 ${cabName} (${vehicles * seats} seats for ${guests}g) — +₹${cost.toLocaleString('en-IN')}`;
+                }
+            });
+
+            if (cabSelect.selectedIndex >= 0) {
+                const cabOption = cabSelect.options[cabSelect.selectedIndex];
+                const dailyRate = parseFloat(cabOption?.getAttribute('data-daily-rate') || '0') || 0;
+                const seats = Math.max(1, parseInt(cabOption?.getAttribute('data-seats') || '4', 10) || 4);
+                const cabName = cabOption?.getAttribute('data-cab-name') || '';
+                if (dailyRate > 0 && cabName) {
+                    const vehicles = Math.max(1, Math.ceil(guests / seats));
+                    const cabTotal = dailyRate * durationDays * vehicles;
+                    total += cabTotal;
+                    if (cabMetaEl) {
+                        cabMetaEl.textContent = `${vehicles} vehicle${vehicles > 1 ? 's' : ''} (${vehicles * seats} total seats) auto-assigned for ${guests} guest${guests > 1 ? 's' : ''} × ${durationDays} days = +₹${cabTotal.toLocaleString('en-IN')}`;
+                    }
+                } else if (cabMetaEl) {
+                    cabMetaEl.textContent = '';
+                }
+            }
+        }
+
+        if (hotelSelect) {
+            Array.from(hotelSelect.options).forEach((opt) => {
+                const nightlyRate = parseFloat(opt.getAttribute('data-nightly-rate') || '0') || 0;
+                const maxGuests = Math.max(1, parseInt(opt.getAttribute('data-max-guests') || '2', 10) || 2);
+                const hotelName = opt.getAttribute('data-hotel-name') || '';
+                if (nightlyRate > 0 && hotelName) {
+                    const rooms = Math.max(1, Math.ceil(guests / maxGuests));
+                    const cost = nightlyRate * stayNights * rooms;
+                    opt.textContent = `${hotelName} (${rooms} rm × ${stayNights} nts) — +₹${cost.toLocaleString('en-IN')}`;
+                }
+            });
+
+            if (hotelSelect.selectedIndex >= 0) {
+                const hotelOption = hotelSelect.options[hotelSelect.selectedIndex];
+                const nightlyRate = parseFloat(hotelOption?.getAttribute('data-nightly-rate') || '0') || 0;
+                const maxGuests = Math.max(1, parseInt(hotelOption?.getAttribute('data-max-guests') || '2', 10) || 2);
+                const hotelName = hotelOption?.getAttribute('data-hotel-name') || '';
+                if (nightlyRate > 0 && hotelName) {
+                    const rooms = Math.max(1, Math.ceil(guests / maxGuests));
+                    const stayTotal = nightlyRate * stayNights * rooms;
+                    total += stayTotal;
+                    if (hotelMetaEl) {
+                        hotelMetaEl.textContent = `Auto-calculated: ${rooms} room${rooms > 1 ? 's' : ''} (max ${maxGuests}/room) × ${stayNights} night${stayNights > 1 ? 's' : ''} = +₹${stayTotal.toLocaleString('en-IN')}`;
+                    }
+                } else if (hotelMetaEl) {
+                    hotelMetaEl.textContent = '';
+                }
+            }
+        }
+
         liveTotalEl.textContent = `₹${total.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     };
 
     guestsInput.addEventListener('input', updateTotal);
     guestsInput.addEventListener('change', updateTotal);
+    cabSelect?.addEventListener('change', updateTotal);
+    hotelSelect?.addEventListener('change', updateTotal);
+    updateTotal();
 }
 
 

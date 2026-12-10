@@ -43,6 +43,13 @@
                                 @if ($booking->tour?->destination)
                                     <div style="font-size: 12px; color: var(--admin-muted);">{{ $booking->tour->destination->name }}</div>
                                 @endif
+                                @if ($booking->cab || $booking->hotel)
+                                    <div style="font-size: 11.5px; color: var(--admin-accent-dark); margin-top: 2px;">
+                                        @if ($booking->cab) + {{ $booking->cabVehiclesCount() }}&times; {{ $booking->cab->name }} @endif
+                                        @if ($booking->cab && $booking->hotel) &bull; @endif
+                                        @if ($booking->hotel) + {{ $booking->hotelRoomsCount() }} rm &bull; {{ $booking->hotel->name }} @endif
+                                    </div>
+                                @endif
                             </td>
                             <td>{{ $booking->travel_date->format('M d, Y') }}</td>
                             <td>{{ $booking->guests }}</td>

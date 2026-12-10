@@ -17,7 +17,7 @@ class BookingController extends Controller
 
         $bookings = Booking::query()
             ->forCustomer($request->user())
-            ->with('tour.destination')
+            ->with(['tour.destination', 'cab', 'hotel'])
             ->when($status !== '', fn (Builder $query): Builder => $query->where('status', $status))
             ->latest()
             ->paginate(10)

@@ -15,7 +15,7 @@
         <link rel="stylesheet" href="{{ asset('css/airplane-loader.css') }}?v={{ filemtime(public_path('css/airplane-loader.css')) }}">
     @endif
 </head>
-<body>
+<body class="{{ request()->routeIs('home') ? 'is-home-page' : '' }}">
     <div class="top-bar">
         <div class="container-wide top-bar-inner">
             <div class="top-bar-info">
@@ -67,26 +67,16 @@
     <header class="site-header" id="siteHeader">
         <div class="container-wide">
             <div class="navbar-inner">
-                <a href="{{ route('home') }}" class="brand-logo" aria-label="{{ $siteSettings['site_name'] ?? 'OmTravel' }} Home">
-                    <span class="brand-mark">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                    </span>
-                    <span class="brand-text">
-                        <span class="brand-name">{{ $siteSettings['site_name'] ?? 'OmTravel' }}</span>
-                        <span class="brand-sub">{{ $siteSettings['site_tagline'] ?? 'Explore World' }}</span>
-                    </span>
+                <a href="{{ route('home') }}" class="single-brand-logo" title="{{ $siteSettings['site_name'] ?? 'OmTravel' }}">
+                    <img src="{{ asset('images/logos/omtravel-logo.png') }}" alt="{{ $siteSettings['site_name'] ?? 'OmTravel' }}" class="portal-logo-img">
                 </a>
-
-                <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navMenu">
-                    <span class="nav-toggle-bar"></span>
-                    <span class="nav-toggle-bar"></span>
-                    <span class="nav-toggle-bar"></span>
-                </button>
 
                 <nav class="nav-menu" id="navMenu">
                     <ul class="nav-links">
                         <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'is-active' : '' }}">Home</a></li>
                         <li><a href="{{ route('tours.index') }}" class="{{ request()->routeIs('tours.*') ? 'is-active' : '' }}">Tours</a></li>
+                        <li><a href="{{ route('cabs.index') }}" class="{{ request()->routeIs('cabs.*') ? 'is-active' : '' }}">Cabs</a></li>
+                        <li><a href="{{ route('hotels.index') }}" class="{{ request()->routeIs('hotels.*') ? 'is-active' : '' }}">Hotels</a></li>
                         <li><a href="{{ route('destinations.index') }}" class="{{ request()->routeIs('destinations.*') ? 'is-active' : '' }}">Destinations</a></li>
                         <li><a href="{{ route('gallery.index') }}" class="{{ request()->routeIs('gallery.*') ? 'is-active' : '' }}">Gallery</a></li>
                         <li><a href="{{ route('blog.index') }}" class="{{ request()->routeIs('blog.*') ? 'is-active' : '' }}">Blog</a></li>
@@ -121,21 +111,38 @@
                     </div>
                 </nav>
 
-                <div class="nav-actions">
-                    <a href="{{ route('tours.index') }}" class="nav-search-btn" aria-label="Search tours">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    </a>
-                    @auth
-                        <a href="{{ auth()->user()->dashboardRoute() }}" class="btn btn-outline-white nav-auth-btn">
-                            {{ auth()->user()->isAdmin() ? 'Admin Panel' : 'My Trips' }}
+                <div class="header-right-controls">
+                    <div class="portal-toggle-switch" role="navigation" aria-label="Switch Portal">
+                        <a href="{{ route('home') }}" class="portal-toggle-option is-active" aria-current="page" title="Travel Website">
+                            <img src="{{ asset('images/logos/omtravel-icon.png') }}" alt="Travel" class="portal-toggle-icon">
+                            <span class="portal-toggle-label">Travel</span>
                         </a>
-                    @else
-                        <a href="{{ route('login') }}" class="btn btn-outline-white nav-auth-btn">Sign In</a>
-                    @endauth
-                    <a href="{{ route('tours.index') }}" class="btn btn-cyan nav-book-btn">
-                        <span>Book Now</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </a>
+                        <a href="{{ route('placements.index') }}" class="portal-toggle-option" title="Switch to Placements Portal">
+                            <img src="{{ asset('images/logos/placements-icon.png') }}" alt="Placements" class="portal-toggle-icon">
+                            <span class="portal-toggle-label">Placements</span>
+                        </a>
+                    </div>
+
+                    <div class="nav-actions">
+                        <a href="{{ route('tours.index') }}" class="nav-search-btn" aria-label="Search tours">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </a>
+                        @auth
+                            <a href="{{ auth()->user()->dashboardRoute() }}" class="btn btn-outline-white nav-auth-btn">
+                                {{ auth()->user()->isAdmin() ? 'Admin Panel' : 'My Trips' }}
+                            </a>
+                        @else
+                            <a href="{{ route('login') }}" class="btn btn-outline-white nav-auth-btn">Sign In</a>
+                        @endauth
+                        <a href="{{ route('tours.index') }}" class="btn btn-cyan nav-book-btn">
+                            <span>Book Now</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                    </div>
+
+                    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navMenu">
+                        <svg class="ekit-menu-icon ekit-svg-icon icon-burger-menu" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M0 18.294h32v-2.563h-32v2.563zM11.519 25.975h20.481v-2.563h-20.481v2.563zM6.4 8.056v2.563h25.6v-2.563h-25.6z"></path></svg>
+                    </button>
                 </div>
             </div>
         </div>
@@ -149,14 +156,8 @@
             <div class="container footer-grid">
                 {{-- Col 1: Brand & Socials --}}
                 <div class="footer-col footer-col-brand">
-                    <a href="{{ route('home') }}" class="brand-logo" aria-label="{{ $siteSettings['site_name'] ?? 'OmTravel' }} Home">
-                        <span class="brand-mark">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                        </span>
-                        <span class="brand-text">
-                            <span class="brand-name footer-brand-name">{{ $siteSettings['site_name'] ?? 'OmTravel' }}</span>
-                            <span class="brand-sub footer-brand-sub">{{ $siteSettings['site_tagline'] ?? 'Explore World' }}</span>
-                        </span>
+                    <a href="{{ route('home') }}" class="footer-brand-link" aria-label="{{ $siteSettings['site_name'] ?? 'OmTravel' }} Home">
+                        <img src="{{ asset('images/logos/omtravel-logo.png') }}" alt="{{ $siteSettings['site_name'] ?? 'OmTravel' }}" class="footer-logo-img">
                     </a>
                     <p class="footer-about">
                         {{ !empty($siteSettings['footer_about']) ? $siteSettings['footer_about'] : 'Discover the world with OmTravel – your trusted partner for unforgettable travel experiences.' }}
@@ -183,9 +184,12 @@
                     <ul class="footer-links">
                         <li><a href="{{ route('home') }}">Home</a></li>
                         <li><a href="{{ route('tours.index') }}">Tours</a></li>
+                        <li><a href="{{ route('cabs.index') }}">Cab Bookings</a></li>
+                        <li><a href="{{ route('hotels.index') }}">Hotels &amp; Stays</a></li>
                         <li><a href="{{ route('destinations.index') }}">Destinations</a></li>
                         <li><a href="{{ route('gallery.index') }}">Gallery</a></li>
                         <li><a href="{{ route('blog.index') }}">Blog</a></li>
+                        <li><a href="{{ route('placements.index') }}">Placements</a></li>
                     </ul>
                 </div>
 

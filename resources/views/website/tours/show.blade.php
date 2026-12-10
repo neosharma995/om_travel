@@ -222,6 +222,47 @@
                         </div>
                     @endif
 
+                    @if ($availableCabs->isNotEmpty() || $availableHotels->isNotEmpty())
+                        <div class="tour-section-block tour-package-addons-block">
+                            <div class="tour-block-header">
+                                <span class="tour-block-eyebrow">Package-Matched Upgrades</span>
+                                <h3 class="tour-block-title">Compatible Cabs &amp; Stays for This Tour</h3>
+                            </div>
+
+                            <div class="tour-highlights-grid">
+                                @foreach ($availableCabs as $cabOption)
+                                    <div class="tour-highlight-card">
+                                        <div class="tour-highlight-badge">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+                                        </div>
+                                        <div class="tour-highlight-content">
+                                            <span class="tour-highlight-step">{{ $cabOption->categoryLabel() }} &bull; {{ $cabOption->seats }} Seats</span>
+                                            <h4 class="tour-highlight-title">
+                                                <a href="{{ route('cabs.show', $cabOption) }}" style="color: inherit; text-decoration: none;">{{ $cabOption->name }}</a>
+                                            </h4>
+                                            <div style="font-size: 12.5px; color: var(--text-body); margin-top: 4px;">Upgrade: +₹{{ number_format((float) $cabOption->price_per_day, 0) }}/day</div>
+                                        </div>
+                                    </div>
+                                @endforeach
+
+                                @foreach ($availableHotels as $hotelOption)
+                                    <div class="tour-highlight-card">
+                                        <div class="tour-highlight-badge">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                                        </div>
+                                        <div class="tour-highlight-content">
+                                            <span class="tour-highlight-step">{{ $hotelOption->star_rating }}&#9733; {{ $hotelOption->propertyTypeLabel() }}</span>
+                                            <h4 class="tour-highlight-title">
+                                                <a href="{{ route('hotels.show', $hotelOption) }}" style="color: inherit; text-decoration: none;">{{ $hotelOption->name }}</a>
+                                            </h4>
+                                            <div style="font-size: 12.5px; color: var(--text-body); margin-top: 4px;">{{ $hotelOption->room_type }} &bull; ₹{{ number_format((float) $hotelOption->price_per_night, 0) }}/night</div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
+
                     {{-- 3. Comprehensive Inclusions & Exclusions Matrix --}}
                     <div class="tour-section-block tour-inclusions-block">
                         <div class="tour-block-header">
@@ -393,7 +434,7 @@
                             <span class="booking-card-eyebrow">Reserve Your Passage</span>
                             <div class="booking-price-line">
                                 <span class="booking-price-curr">₹</span>
-                                <span class="booking-price-amount" id="tourUnitPrice" data-price="{{ (float) $tour->price }}">{{ number_format((float) $tour->price, 2) }}</span>
+                                <span class="booking-price-amount" id="tourUnitPrice" data-price="{{ (float) $tour->price }}" data-days="{{ max(1, (int) $tour->duration_days) }}">{{ number_format((float) $tour->price, 2) }}</span>
                                 <span class="booking-price-period">/ Person</span>
                             </div>
                             <div class="booking-badge-meta">
@@ -476,6 +517,47 @@
                                     @error('guests') <span class="field-error">{{ $message }}</span> @enderror
                                 </div>
                             </div>
+
+                            @if ($availableCabs->isNotEmpty())
+                                <div class="form-group">
+                                    <label for="cab_id" class="form-label">Private Cab Upgrade (For This Package)</label>
+                                    <select id="cab_id" name="cab_id" class="form-control @error('cab_id') is-invalid @enderror">
+                                        <option value="" data-daily-rate="0" data-seats="0" data-cab-name="">Included Standard Transport (₹0)</option>
+                                        @foreach ($availableCabs as $cabOption)
+                                            @php
+                                                $initialGuests = max(1, (int) old('guests', 2));
+                                                $initialAddon = \App\Models\Booking::calculateCabAddonPrice($cabOption, $tour, $initialGuests);
+                                                $initialVehicles = \App\Models\Booking::calculateCabVehiclesNeeded($cabOption, $initialGuests);
+                                            @endphp
+                                            <option value="{{ $cabOption->id }}" data-daily-rate="{{ (float) $cabOption->price_per_day }}" data-seats="{{ (int) $cabOption->seats }}" data-cab-name="{{ $cabOption->name }}" @selected((string) old('cab_id') === (string) $cabOption->id)>
+                                                {{ $initialVehicles }}&times; {{ $cabOption->name }} ({{ $cabOption->seats }} seats/cab) — +₹{{ number_format($initialAddon, 0) }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <small id="cabUpgradeMeta" style="display: block; margin-top: 5px; font-size: 12px; color: var(--text-muted);"></small>
+                                    @error('cab_id') <span class="field-error">{{ $message }}</span> @enderror
+                                </div>
+                            @endif
+
+                            @if ($availableHotels->isNotEmpty())
+                                <div class="form-group">
+                                    <label for="hotel_id" class="form-label">Stay Property Upgrade (For This Package)</label>
+                                    <select id="hotel_id" name="hotel_id" class="form-control @error('hotel_id') is-invalid @enderror">
+                                        <option value="" data-nightly-rate="0" data-max-guests="2" data-hotel-name="">Included Standard Stay (₹0)</option>
+                                        @foreach ($availableHotels as $hotelOption)
+                                            @php
+                                                $initialGuests = max(1, (int) old('guests', 2));
+                                                $initialHotelAddon = \App\Models\Booking::calculateHotelAddonPrice($hotelOption, $tour, $initialGuests);
+                                            @endphp
+                                            <option value="{{ $hotelOption->id }}" data-nightly-rate="{{ (float) $hotelOption->price_per_night }}" data-max-guests="{{ (int) $hotelOption->max_guests_per_room }}" data-hotel-name="{{ $hotelOption->name }}" @selected((string) old('hotel_id') === (string) $hotelOption->id)>
+                                                {{ $hotelOption->name }} ({{ $hotelOption->star_rating }}&#9733; &bull; max {{ $hotelOption->max_guests_per_room }}/rm) — +₹{{ number_format($initialHotelAddon, 0) }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <small id="hotelUpgradeMeta" style="display: block; margin-top: 5px; font-size: 12px; color: var(--text-muted);"></small>
+                                    @error('hotel_id') <span class="field-error">{{ $message }}</span> @enderror
+                                </div>
+                            @endif
 
                             <div class="form-group">
                                 <label for="special_requests" class="form-label">Special Requests &amp; Notes</label>

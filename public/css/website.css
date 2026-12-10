@@ -36,6 +36,7 @@
 html {
     scroll-behavior: smooth;
     background-color: var(--white);
+    overflow-x: clip;
 }
 
 body {
@@ -115,7 +116,7 @@ p {
     font-weight: 700;
     border: 1.5px solid transparent;
     cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.08s ease, background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease;
     white-space: nowrap;
 }
 
@@ -220,24 +221,29 @@ p.editorial-card-desc {
 
 /* Top Utility Bar */
 .top-bar {
-    background-color: rgba(9, 31, 38, 0.88);
+    background-color: rgba(8, 28, 36, 0.9);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    font-size: 12.5px;
-    color: rgba(255, 255, 255, 0.82);
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
     letter-spacing: 0.01em;
     position: relative;
     z-index: 910;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+}
+
+body.is-home-page .top-bar {
+    background-color: rgba(6, 22, 28, 0.24);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
 }
 
 .top-bar-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    min-height: 40px;
-    padding: 6px 24px;
+    gap: 16px;
+    min-height: 34px;
+    padding: 4px 24px;
 }
 
 .top-bar-info,
@@ -271,7 +277,7 @@ p.editorial-card-desc {
 .top-bar-links a {
     color: rgba(255, 255, 255, 0.85);
     font-weight: 500;
-    transition: color 0.2s ease;
+    transition: color 0.08s ease;
 }
 
 .top-bar-links a:hover,
@@ -292,7 +298,7 @@ p.editorial-card-desc {
     font-size: inherit;
     font-weight: 500;
     cursor: pointer;
-    transition: color 0.2s ease;
+    transition: color 0.08s ease;
 }
 
 .top-bar-socials {
@@ -311,7 +317,7 @@ p.editorial-card-desc {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .top-social-circle svg {
@@ -324,14 +330,15 @@ p.editorial-card-desc {
 
 }
 
-/* Main Header / Floating Navbar */
+/* Main Header / Navbar (Transparent at top on hero, single sticky background on scroll) */
 .site-header {
     position: sticky;
     top: 0;
     z-index: 1000;
     background: transparent;
-    transition: background-color 0.3s ease, box-shadow 0.3s ease, padding 0.3s ease;
-    padding: 12px 0;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, padding 0.28s ease;
+    padding: 10px 0;
     width: 100%;
     transform: translateZ(0);
     -webkit-transform: translateZ(0);
@@ -340,48 +347,139 @@ p.editorial-card-desc {
     isolation: isolate;
 }
 
+body:not(.is-home-page) .site-header {
+    background-color: rgba(11, 41, 49, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 24px rgba(4, 16, 20, 0.18);
+}
+
 .site-header.is-scrolled {
-    background-color: rgba(9, 31, 38, 0.94);
+    background-color: rgba(10, 34, 42, 0.94);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 10px 30px -8px rgba(4, 16, 20, 0.35);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 28px rgba(4, 16, 20, 0.32);
     padding: 8px 0;
+}
+
+.site-header .container-wide {
+    padding: 0 16px;
 }
 
 .navbar-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
-    min-height: 64px;
-    padding: 8px 16px 8px 14px;
-    background: rgba(17, 61, 72, 0.78);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 999px;
-    box-shadow: 0 12px 35px rgba(6, 22, 27, 0.3);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    transform: translateZ(0);
-    -webkit-transform: translateZ(0);
-    backface-visibility: hidden;
+    gap: 16px;
+    min-height: 54px;
+    padding: 2px 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    transition: min-height 0.28s ease;
 }
 
 .site-header.is-scrolled .navbar-inner {
-    background: rgba(12, 42, 50, 0.94);
-    border-color: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 14px 40px rgba(4, 16, 20, 0.4);
-    min-height: 58px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    min-height: 50px;
 }
 
-/* Brand Logo */
+/* Single Brand Logo + Separate Portal Toggle Switch (zero glow, zero hover motion) */
+.single-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 0;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.portal-logo-img {
+    height: 46px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.header-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.portal-toggle-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 999px;
+    background: rgba(7, 25, 31, 0.36);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    flex-shrink: 0;
+}
+
+.portal-toggle-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px 4px 7px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.86);
+    font-family: var(--font-heading);
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: background-color 0.08s ease, color 0.08s ease, opacity 0.08s ease;
+    white-space: nowrap;
+}
+
+.portal-toggle-option:not(.is-active) {
+    opacity: 0.82;
+}
+
+.portal-toggle-option:not(.is-active):hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+}
+
+.portal-toggle-option.is-active {
+    background: #FFFFFF;
+    color: #0B2D36;
+}
+
+.portal-toggle-icon {
+    height: 17px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1240px) {
+    .portal-toggle-label {
+        display: none;
+    }
+
+    .portal-toggle-option {
+        padding: 4px 8px;
+    }
+}
+
+/* Brand Logo (preserved for footer / fallback references) */
 .brand-logo {
     display: inline-flex;
     align-items: center;
     gap: 11px;
     color: var(--white);
     text-decoration: none;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.08s ease;
 }
 
 .brand-logo:hover {
@@ -393,17 +491,17 @@ p.editorial-card-desc {
     height: 38px;
     border-radius: 50%;
     background: linear-gradient(135deg, #22BBDD 0%, #1693B1 100%);
-    box-shadow: 0 4px 12px rgba(28, 168, 203, 0.35);
+    box-shadow: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     color: var(--white);
     flex-shrink: 0;
-    transition: transform 0.3s ease;
+    transition: transform 0.08s ease;
 }
 
 .brand-logo:hover .brand-mark {
-    transform: rotate(15deg);
+    
 }
 
 .brand-mark svg {
@@ -442,22 +540,24 @@ p.editorial-card-desc {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 3px;
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
 .nav-links a {
-    color: rgba(255, 255, 255, 0.92);
+    color: rgba(255, 255, 255, 0.96);
     font-family: var(--font-heading);
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
-    padding: 7px 15px;
+    padding: 7px 11px;
     border-radius: 999px;
-    transition: all 0.22s ease;
+    text-shadow: 0 1px 8px rgba(4, 18, 24, 0.45);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
     display: inline-block;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 .nav-links a:hover {
@@ -493,7 +593,7 @@ p.editorial-card-desc {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .nav-search-btn svg {
@@ -504,7 +604,6 @@ p.editorial-card-desc {
 .nav-search-btn:hover {
     background-color: rgba(255, 255, 255, 0.2);
     color: var(--primary-cyan);
-    transform: scale(1.05);
 }
 
 .nav-auth-btn {
@@ -520,7 +619,7 @@ p.editorial-card-desc {
     color: var(--white);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
-    transition: all 0.22s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .nav-auth-btn:hover {
@@ -542,14 +641,14 @@ p.editorial-card-desc {
     background: var(--primary-cyan);
     color: var(--white);
     border: 1px solid rgba(255, 255, 255, 0.22);
-    transition: all 0.24s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .nav-book-btn svg {
     width: 14px;
     height: 14px;
     stroke-width: 2.2;
-    transition: transform 0.24s ease;
+    transition: transform 0.08s ease;
 }
 
 .nav-book-btn:hover {
@@ -559,65 +658,46 @@ p.editorial-card-desc {
 }
 
 .nav-book-btn:hover svg {
-    transform: translateX(3px);
+    
 }
 
-/* Nav Toggle (Hamburger) */
+/* Nav Toggle (Hamburger - SVG icon only, transparent background) */
 .nav-toggle {
     display: none;
     position: relative;
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    padding: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 4px;
+    color: var(--white);
     cursor: pointer;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    transition: background 0.2s ease, border-color 0.2s ease;
+    transition: color 0.08s ease, opacity 0.08s ease;
 }
 
 .nav-toggle:hover {
-    background: rgba(255, 255, 255, 0.18);
-    border-color: rgba(255, 255, 255, 0.35);
+    background: transparent;
+    border: none;
+    color: var(--primary-cyan);
 }
 
-.nav-toggle-bar {
-    display: block;
-    width: 20px;
-    height: 2px;
-    background-color: var(--white);
-    border-radius: 2px;
-    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-        opacity 0.2s ease;
-    transform-origin: center;
-}
-
-.nav-toggle.is-active .nav-toggle-bar:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-}
-
-.nav-toggle.is-active .nav-toggle-bar:nth-child(2) {
-    opacity: 0;
-    transform: scaleX(0);
-}
-
-.nav-toggle.is-active .nav-toggle-bar:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
+.nav-toggle.is-active {
+    color: var(--primary-cyan);
 }
 
 /* Hero Section & Slider */
-.hero-section {
+body.is-home-page .hero-section {
     position: relative;
-    min-height: 800px;
+    min-height: 820px;
     display: flex;
     align-items: center;
     color: var(--white);
     overflow: hidden;
-    margin-top: -88px;
+    margin-top: -116px;
     background-color: var(--primary-dark-deep);
     isolation: isolate;
     contain: paint;
@@ -641,7 +721,7 @@ p.editorial-card-desc {
     background-position: center 25%;
     display: flex;
     align-items: center;
-    padding: 110px 0 120px;
+    padding: 144px 0 120px;
     opacity: 0;
     visibility: hidden;
     z-index: 1;
@@ -773,7 +853,7 @@ p.editorial-card-desc {
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .hero-btn-main:hover {
@@ -794,7 +874,7 @@ p.editorial-card-desc {
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .hero-btn-sub:hover {
@@ -806,12 +886,12 @@ p.editorial-card-desc {
 
 .hero-btn-main:hover svg,
 .hero-btn-sub:hover svg {
-    transform: translateX(3px);
+    
 }
 
 .hero-btn-main svg,
 .hero-btn-sub svg {
-    transition: transform 0.25s ease;
+    transition: transform 0.08s ease;
 }
 
 /* Stagger animations when slide is active */
@@ -842,7 +922,7 @@ p.editorial-card-desc {
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
     padding: 0;
 }
 
@@ -850,7 +930,7 @@ p.editorial-card-desc {
     background-color: var(--primary-cyan);
     border-color: var(--primary-cyan);
     color: var(--white);
-    transform: translateY(-50%) scale(1.06);
+    transform: translateY(-50%);
 }
 
 .hero-nav-arrow svg {
@@ -892,7 +972,7 @@ p.editorial-card-desc {
     padding: 0;
     background-color: rgba(255, 255, 255, 0.45);
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .hero-side-dot:hover {
@@ -964,7 +1044,7 @@ p.editorial-card-desc {
     grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto;
     align-items: center;
     gap: 16px;
-    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: box-shadow 0.08s ease, border-color 0.08s ease;
 }
 
 .hero-search-bar:focus-within {
@@ -988,7 +1068,7 @@ p.editorial-card-desc {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.08s ease, color 0.08s ease;
 }
 
 .search-field:hover .search-field-icon,
@@ -1056,7 +1136,7 @@ p.editorial-card-desc {
     font-weight: 700;
     letter-spacing: 0.02em;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
     white-space: nowrap;
 }
 
@@ -1146,10 +1226,10 @@ p.editorial-card-desc {
     border: 1px solid rgba(255, 255, 255, 0.18);
     background-color: var(--primary-dark);
     isolation: isolate;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.45s ease,
-        border-color 0.45s ease,
-        opacity 0.4s ease;
+    transition: transform 0.08s ease,
+        box-shadow 0.08s ease,
+        border-color 0.08s ease,
+        opacity 0.08s ease;
 }
 
 /* Media Layer & Full-Bleed Image */
@@ -1166,14 +1246,14 @@ p.editorial-card-desc {
     object-fit: cover;
     object-position: center;
     transform: scale(1.0);
-    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+    transition: transform 0.08s ease, filter 0.08s ease;
 }
 
 .editorial-card-overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(180deg, rgba(8, 28, 34, 0.52) 0%, rgba(8, 28, 34, 0.12) 38%, rgba(8, 28, 34, 0.92) 100%);
-    transition: background 0.4s ease;
+    transition: background 0.08s ease;
 }
 
 /* Card Header: Magazine Index & Badge */
@@ -1266,7 +1346,7 @@ p.editorial-card-desc {
     line-height: 1.14;
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
     letter-spacing: -0.015em;
-    transition: color 0.3s ease;
+    transition: color 0.08s ease;
 }
 
 .editorial-card-desc {
@@ -1293,14 +1373,14 @@ p.editorial-card-desc {
     font-size: 12.5px;
     font-weight: 700;
     letter-spacing: 0.02em;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .editorial-action-arrow {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .editorial-action-arrow svg {
@@ -1316,7 +1396,7 @@ p.editorial-card-desc {
 }
 
 .editorial-category-card:hover .editorial-card-img {
-    transform: scale(1.08);
+    
 }
 
 .editorial-category-card:hover .editorial-card-overlay {
@@ -1330,7 +1410,7 @@ p.editorial-card-desc {
 }
 
 .editorial-category-card:hover .editorial-action-arrow {
-    transform: translateX(4px);
+    
 }
 
 /* Standardized Proportions for Category Cards */
@@ -1382,7 +1462,7 @@ p.editorial-card-desc {
     background-color: transparent;
     padding: 0;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .carousel-dot.is-active {
@@ -1473,11 +1553,11 @@ p.editorial-card-desc {
     object-fit: cover;
     display: block;
     pointer-events: none;
-    transition: transform 1.2s ease;
+    transition: transform 0.08s ease;
 }
 
 .category-card:hover .box-img img {
-    transform: scale(1.18);
+    
 }
 
 .category-card .box-title {
@@ -1491,7 +1571,7 @@ p.editorial-card-desc {
 .category-card .box-title a {
     color: #113D48;
     text-decoration: none;
-    transition: color 0.3s ease;
+    transition: color 0.08s ease;
 }
 
 .category-card:hover .box-title a {
@@ -1504,7 +1584,7 @@ p.editorial-card-desc {
     font-size: 14px;
     text-decoration: none;
     font-weight: 500;
-    transition: color 0.3s ease;
+    transition: color 0.08s ease;
 }
 
 .category-card:hover .line-btn {
@@ -1527,13 +1607,13 @@ p.editorial-card-desc {
     background: transparent;
     padding: 0;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .slider-pagination .slider-dot.is-active {
     background: var(--primary-cyan);
     border-color: var(--primary-cyan);
-    box-shadow: 0 0 0 3px rgba(28, 168, 203, 0.2);
+    box-shadow: none;
 }
 
 @media (max-width: 1200px) {
@@ -1600,10 +1680,10 @@ p.editorial-card-desc {
     box-shadow: 0 10px 28px rgba(11, 36, 44, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.16);
     isolation: isolate;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.45s ease,
-        border-color 0.45s ease,
-        opacity 0.4s ease;
+    transition: transform 0.08s ease,
+        box-shadow 0.08s ease,
+        border-color 0.08s ease,
+        opacity 0.08s ease;
 }
 
 .dest-card-media {
@@ -1619,14 +1699,14 @@ p.editorial-card-desc {
     object-fit: cover;
     object-position: center;
     transform: scale(1.0);
-    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+    transition: transform 0.08s ease, filter 0.08s ease;
 }
 
 .dest-card-overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(180deg, rgba(8, 28, 34, 0.48) 0%, rgb(0 0 0 / 41%) 40%, rgba(8, 28, 34, 0.9) 100%);
-    transition: background 0.4s ease;
+    transition: background 0.08s ease;
 }
 
 /* Card Header: Region & Listing Count */
@@ -1720,7 +1800,7 @@ p.editorial-card-desc {
     line-height: 1.15;
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
     letter-spacing: -0.015em;
-    transition: color 0.3s ease;
+    transition: color 0.08s ease;
 }
 
 .dest-card-tagline {
@@ -1747,14 +1827,14 @@ p.editorial-card-desc {
     font-size: 12.5px;
     font-weight: 700;
     letter-spacing: 0.02em;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .dest-action-arrow {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .dest-action-arrow svg {
@@ -1769,7 +1849,7 @@ p.editorial-card-desc {
 }
 
 .editorial-dest-card:hover .dest-card-img {
-    transform: scale(1.07);
+    
 }
 
 .editorial-dest-card:hover .dest-card-overlay {
@@ -1783,7 +1863,7 @@ p.editorial-card-desc {
 }
 
 .editorial-dest-card:hover .dest-action-arrow {
-    transform: translateX(4px);
+    
 }
 
 /* Standardized Proportions for Destination Cards */
@@ -1934,7 +2014,7 @@ p.editorial-card-desc {
     border-radius: 20px;
     background: #FFFFFF;
     border: 1px solid rgba(28, 168, 203, 0.22);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
 }
 
 .plan-stat-seal:hover {
@@ -2020,11 +2100,11 @@ p.editorial-card-desc {
     height: 100%;
     object-fit: cover;
     object-position: 75% center;
-    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .plan-img-hero:hover img {
-    transform: scale(1.05);
+    
 }
 
 .plan-img-vignette {
@@ -2073,12 +2153,12 @@ p.editorial-card-desc {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .plan-img-sub-top:hover img,
 .plan-img-sub-bottom:hover img {
-    transform: scale(1.06);
+    
 }
 
 .plan-sub-tag {
@@ -2167,7 +2247,7 @@ p.editorial-card-desc {
     background: #FFFFFF;
     border: 1px solid rgba(17, 61, 72, 0.09);
     box-shadow: 0 4px 18px rgba(11, 36, 44, 0.04);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .plan-feature-card:hover {
@@ -2186,7 +2266,7 @@ p.editorial-card-desc {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: all 0.3s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 
@@ -2273,19 +2353,19 @@ p.editorial-card-desc {
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
-    transition: color 0.25s ease, transform 0.25s ease;
+    transition: color 0.08s ease, transform 0.08s ease;
 }
 
 .plan-contact-link svg {
     width: 16px;
     height: 16px;
     color: var(--primary-cyan);
-    transition: transform 0.25s ease;
+    transition: transform 0.08s ease;
 }
 
 .plan-contact-link:hover {
     color: var(--primary-cyan);
-    transform: translateX(2px);
+    
 }
 
 /* ==========================================================================
@@ -2342,14 +2422,14 @@ p.editorial-card-desc {
     font-weight: 700;
     text-decoration: none;
     box-shadow: 0 2px 10px rgba(11, 36, 44, 0.04);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .tours-all-link svg {
     width: 14px;
     height: 14px;
     color: vwhite;
-    transition: transform 0.3s ease;
+    transition: transform 0.08s ease;
 }
 
 .tours-all-link:hover {
@@ -2360,7 +2440,7 @@ p.editorial-card-desc {
 }
 
 .tours-all-link:hover svg {
-    transform: translateX(4px);
+    
 }
 
 /* Standardized Balanced Tour Packages Grid */
@@ -2387,10 +2467,10 @@ p.editorial-card-desc {
     box-shadow: 0 10px 28px rgba(11, 36, 44, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.16);
     isolation: isolate;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.45s ease,
-        border-color 0.45s ease,
-        opacity 0.4s ease;
+    transition: transform 0.08s ease,
+        box-shadow 0.08s ease,
+        border-color 0.08s ease,
+        opacity 0.08s ease;
 }
 
 .package-card-media {
@@ -2406,14 +2486,14 @@ p.editorial-card-desc {
     object-fit: cover;
     object-position: center;
     transform: scale(1.0);
-    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+    transition: transform 0.08s ease, filter 0.08s ease;
 }
 
 .package-card-overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(180deg, rgba(8, 28, 34, 0.48) 0%, rgb(0 0 0 / 41%) 40%, rgba(8, 28, 34, 0.9) 100%);
-    transition: background 0.4s ease;
+    transition: background 0.08s ease;
 }
 
 /* Top Header */
@@ -2565,7 +2645,7 @@ p.editorial-card-desc {
     color: #FFFFFF;
     text-decoration: none;
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
-    transition: color 0.25s ease;
+    transition: color 0.08s ease;
 }
 
 .package-title a:hover {
@@ -2649,14 +2729,14 @@ p.editorial-card-desc {
     font-weight: 700;
     letter-spacing: 0.02em;
     text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .package-book-arrow {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .package-book-arrow svg {
@@ -2671,7 +2751,7 @@ p.editorial-card-desc {
 }
 
 .editorial-package-card:hover .package-card-img {
-    transform: scale(1.08);
+    
 }
 
 .editorial-package-card:hover .package-card-overlay {
@@ -2685,7 +2765,7 @@ p.editorial-card-desc {
 }
 
 .editorial-package-card:hover .package-book-arrow {
-    transform: translateX(4px);
+    
 }
 
 /* Standardized Proportions for Package Cards */
@@ -2803,31 +2883,31 @@ p.editorial-card-desc {
     color: var(--primary-dark);
     text-decoration: none;
     box-shadow: 0 3px 10px rgba(17, 61, 72, 0.04);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
     white-space: nowrap;
 }
 
 .quick-category-pill svg {
     color: var(--primary-cyan);
-    transition: transform 0.2s ease;
+    transition: transform 0.08s ease;
 }
 
 .quick-category-pill:hover {
     border-color: var(--primary-cyan);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(28, 168, 203, 0.15);
+    
+    
     color: var(--primary-cyan);
 }
 
 .quick-category-pill:hover svg {
-    transform: scale(1.1);
+    
 }
 
 .quick-category-pill.is-active {
     background: linear-gradient(135deg, var(--primary-cyan) 0%, #1789A5 100%);
     border-color: transparent;
     color: var(--white);
-    box-shadow: 0 6px 18px rgba(28, 168, 203, 0.35);
+    box-shadow: none;
 }
 
 .quick-category-pill.is-active svg {
@@ -2943,7 +3023,7 @@ aside.tours-filter-sidebar,
     text-decoration: none;
     padding: 6px 12px;
     border-radius: var(--radius-pill);
-    transition: all 0.2s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .filter-reset-link:hover {
@@ -3002,7 +3082,7 @@ aside.tours-filter-sidebar,
     font-weight: 600 !important;
     outline: none !important;
     box-sizing: border-box !important;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .tours-filter-sidebar .form-control:hover {
@@ -3012,7 +3092,7 @@ aside.tours-filter-sidebar,
 .tours-filter-sidebar .form-control:focus {
     background-color: var(--white) !important;
     border-color: var(--primary-cyan) !important;
-    box-shadow: 0 0 0 4px rgba(28, 168, 203, 0.14) !important;
+    box-shadow: none;
 }
 
 .tours-filter-sidebar select.form-control {
@@ -3072,14 +3152,14 @@ aside.tours-filter-sidebar,
     background: linear-gradient(135deg, var(--primary-cyan) 0%, #1789A5 100%);
     color: var(--white);
     border: none;
-    box-shadow: 0 6px 18px rgba(28, 168, 203, 0.28);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: none;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
     cursor: pointer;
 }
 
 .filter-submit-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(28, 168, 203, 0.38);
+    
+    
 }
 
 .filter-clear-btn {
@@ -3202,7 +3282,7 @@ aside.tours-filter-sidebar,
     line-height: 1;
     text-decoration: none;
     cursor: pointer;
-    transition: color 0.2s ease;
+    transition: color 0.08s ease;
 }
 
 .remove-filter-pill:hover {
@@ -3301,7 +3381,7 @@ aside.tours-filter-sidebar,
     box-shadow: 0 6px 20px rgba(17, 61, 72, 0.05);
     display: flex;
     flex-direction: column;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
 }
 
 .tour-card:hover {
@@ -3321,11 +3401,11 @@ aside.tours-filter-sidebar,
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .tour-card:hover .tour-card-thumb img {
-    transform: scale(1.07);
+    
 }
 
 .tour-card-badge {
@@ -3373,7 +3453,7 @@ aside.tours-filter-sidebar,
 }
 
 .tour-card-title a {
-    transition: color 0.2s ease;
+    transition: color 0.08s ease;
 }
 
 .tour-card-title a:hover {
@@ -3536,10 +3616,10 @@ aside.tours-filter-sidebar,
     justify-content: space-between;
     min-height: 290px;
     width: 100%;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.4s ease,
-        opacity 0.35s ease;
+    transition: transform 0.08s ease,
+        box-shadow 0.08s ease,
+        border-color 0.08s ease,
+        opacity 0.08s ease;
     width: 100%;
 }
 
@@ -3560,14 +3640,14 @@ aside.tours-filter-sidebar,
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .gallery-mosaic-overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(180deg, rgba(8, 28, 34, 0.48) 0%, rgb(0 0 0 / 41%) 40%, rgba(8, 28, 34, 0.9) 100%);
-    transition: background 0.35s ease;
+    transition: background 0.08s ease;
 }
 
 /* Card Header (Top Badge & Zoom Icon) */
@@ -3621,7 +3701,7 @@ aside.tours-filter-sidebar,
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .gallery-mosaic-zoom-icon svg {
@@ -3659,8 +3739,7 @@ aside.tours-filter-sidebar,
     font-weight: 600;
     letter-spacing: 0.03em;
     opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition: opacity 0.08s ease, transform 0.08s ease;
 }
 
 .gallery-mosaic-hint svg {
@@ -3675,7 +3754,7 @@ aside.tours-filter-sidebar,
 }
 
 .gallery-mosaic-card:hover .gallery-mosaic-img {
-    transform: scale(1.08);
+    
 }
 
 .gallery-mosaic-card:hover .gallery-mosaic-overlay {
@@ -3686,12 +3765,12 @@ aside.tours-filter-sidebar,
     background: var(--primary-cyan);
     border-color: var(--primary-cyan);
     color: #FFFFFF;
-    transform: scale(1.08);
+    
 }
 
 .gallery-mosaic-card:hover .gallery-mosaic-hint {
     opacity: 1;
-    transform: translateY(0);
+    
 }
 
 /* Standardized Proportions for Gallery Cards */
@@ -3755,8 +3834,7 @@ aside.tours-filter-sidebar,
     background: #FFFFFF;
     border: 1px solid rgba(28, 168, 203, 0.18);
     border-radius: 24px;
-    box-shadow: 0 16px 44px rgba(11, 36, 44, 0.06),
-        0 2px 10px rgba(28, 168, 203, 0.04);
+    box-shadow: none;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     padding: 38px 24px;
@@ -3783,7 +3861,7 @@ aside.tours-filter-sidebar,
     align-items: center;
     text-align: center;
     padding: 12px 24px;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .editorial-stat-card:hover {}
@@ -3816,11 +3894,11 @@ aside.tours-filter-sidebar,
     letter-spacing: -0.025em;
     background: linear-gradient(135deg, var(--primary-dark) 40%, var(--primary-teal) 100%);
     -webkit-background-clip: text;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .editorial-stat-card:hover .stat-val-number {
-    transform: scale(1.04);
+    
 }
 
 /* Metric Label */
@@ -3913,10 +3991,10 @@ aside.tours-filter-sidebar,
     flex-direction: column;
     justify-content: space-between;
     text-align: left;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.4s ease,
-        opacity 0.35s ease;
+    transition: transform 0.08s ease,
+        box-shadow 0.08s ease,
+        border-color 0.08s ease,
+        opacity 0.08s ease;
 }
 
 .guide-card.is-hidden-slide {
@@ -3936,14 +4014,14 @@ aside.tours-filter-sidebar,
     object-fit: cover;
     object-position: center top;
     display: block;
-    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .guide-card-overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(180deg, rgba(8, 28, 34, 0.42) 0%, rgba(8, 28, 34, 0.02) 36%, rgba(8, 28, 34, 0.35) 60%, rgba(8, 28, 34, 0.94) 100%);
-    transition: background 0.35s ease;
+    transition: background 0.08s ease;
 }
 
 /* Top Badge */
@@ -4029,7 +4107,7 @@ aside.tours-filter-sidebar,
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .social-circle:hover {
@@ -4037,7 +4115,7 @@ aside.tours-filter-sidebar,
     border-color: var(--primary-cyan);
     color: #FFFFFF;
 
-    box-shadow: 0 4px 12px rgba(28, 168, 203, 0.4);
+    
 }
 
 .social-circle svg {
@@ -4049,12 +4127,11 @@ aside.tours-filter-sidebar,
 .guide-card:hover {
 
     border-color: rgba(28, 168, 203, 0.55);
-    box-shadow: 0 22px 50px rgba(11, 36, 44, 0.18),
-        0 0 24px rgba(28, 168, 203, 0.15);
+    
 }
 
 .guide-card:hover .guide-card-img {
-    transform: scale(1.07);
+    
 }
 
 .guide-card:hover .guide-card-overlay {
@@ -4185,11 +4262,11 @@ aside.tours-filter-sidebar,
     box-shadow: 0 10px 30px rgba(17, 61, 72, 0.05);
     cursor: pointer;
     overflow: hidden;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.35s ease,
-        background-color 0.35s ease,
-        opacity 0.35s ease;
+    transition: transform 0.08s ease,
+        box-shadow 0.08s ease,
+        border-color 0.08s ease,
+        background-color 0.08s ease,
+        opacity 0.08s ease;
 }
 
 .testimonial-card.is-hidden-slide {
@@ -4207,7 +4284,7 @@ aside.tours-filter-sidebar,
     color: rgba(28, 168, 203, 0.08);
     pointer-events: none;
     user-select: none;
-    transition: color 0.3s ease;
+    transition: color 0.08s ease;
 }
 
 /* Card Top Row */
@@ -4401,29 +4478,29 @@ aside.tours-filter-sidebar,
     justify-content: center;
     cursor: pointer;
     box-shadow: 0 4px 14px rgba(17, 61, 72, 0.06);
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .testimonial-nav-arrow svg {
     width: 18px;
     height: 18px;
-    transition: transform 0.2s ease;
+    transition: transform 0.08s ease;
 }
 
 .testimonial-nav-prev:hover svg {
-    transform: translateX(-2px);
+    
 }
 
 .testimonial-nav-next:hover svg {
-    transform: translateX(2px);
+    
 }
 
 .testimonial-nav-arrow:hover {
     background: var(--primary-cyan);
     border-color: var(--primary-cyan);
     color: #FFFFFF;
-    transform: scale(1.06);
-    box-shadow: 0 8px 22px rgba(28, 168, 203, 0.35);
+    
+    
 }
 
 .testimonial-dots-strip {
@@ -4484,7 +4561,7 @@ aside.tours-filter-sidebar,
     padding: 8px 12px;
     color: #6C8E98;
     opacity: 0.76;
-    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
     cursor: default;
     user-select: none;
     text-decoration: none;
@@ -4495,7 +4572,7 @@ aside.tours-filter-sidebar,
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), color 0.28s ease;
+    transition: transform 0.08s ease, color 0.08s ease;
 }
 
 .partner-icon-wrap svg {
@@ -4511,7 +4588,7 @@ aside.tours-filter-sidebar,
     letter-spacing: 0.025em;
     color: currentColor;
     white-space: nowrap;
-    transition: color 0.28s ease;
+    transition: color 0.08s ease;
 }
 
 .partner-brand-item:hover {
@@ -4522,7 +4599,7 @@ aside.tours-filter-sidebar,
 
 .partner-brand-item:hover .partner-icon-wrap {
     color: var(--primary-cyan);
-    transform: scale(1.1);
+    
 }
 
 .partner-brand-item:hover .partner-brand-name {
@@ -4544,7 +4621,7 @@ aside.tours-filter-sidebar,
     gap: 8px;
     color: #6C8E98;
     opacity: 0.76;
-    transition: all 0.28s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .partner-badge svg {
@@ -4583,7 +4660,7 @@ aside.tours-filter-sidebar,
     padding: 20px;
     box-shadow: 0 6px 20px rgba(17, 61, 72, 0.05);
     border: 1px solid #E2EDF1;
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
 }
 
 .blog-card-surface:hover {
@@ -4623,11 +4700,11 @@ aside.tours-filter-sidebar,
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.45s ease;
+    transition: transform 0.08s ease;
 }
 
 .blog-card:hover .blog-thumb img {
-    transform: scale(1.06);
+    
 }
 
 .blog-meta {
@@ -4715,14 +4792,13 @@ aside.tours-filter-sidebar,
     border-radius: 24px;
     padding: 24px;
     border: 1px solid rgba(28, 168, 203, 0.18);
-    box-shadow: 0 14px 40px rgba(11, 36, 44, 0.06),
-        0 2px 10px rgba(28, 168, 203, 0.03);
+    box-shadow: none;
     display: flex;
     flex-direction: column;
     height: 100%;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.4s ease,
-        border-color 0.4s ease;
+    transition: transform 0.08s ease,
+        box-shadow 0.08s ease,
+        border-color 0.08s ease;
 }
 
 .magazine-featured-card:hover {
@@ -4746,11 +4822,11 @@ aside.tours-filter-sidebar,
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .magazine-featured-card:hover .magazine-featured-media img {
-    transform: scale(1.05);
+    
 }
 
 .magazine-featured-media::after {
@@ -4857,12 +4933,12 @@ aside.tours-filter-sidebar,
     line-height: 1.32;
     color: var(--primary-dark);
     margin: 0 0 12px;
-    transition: color 0.25s ease;
+    transition: color 0.08s ease;
 }
 
 .magazine-featured-title a {
     color: inherit;
-    transition: color 0.25s ease;
+    transition: color 0.08s ease;
 }
 
 .magazine-featured-title a:hover {
@@ -4889,15 +4965,15 @@ aside.tours-filter-sidebar,
     font-weight: 700;
     padding: 10px 22px;
     border-radius: 999px;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .magazine-cta-btn svg {
-    transition: transform 0.3s ease;
+    transition: transform 0.08s ease;
 }
 
 .magazine-cta-btn:hover svg {
-    transform: translateX(4px);
+    
 }
 
 /* --------------------------------------------------------------------------
@@ -4921,15 +4997,14 @@ aside.tours-filter-sidebar,
     align-items: stretch;
     gap: 18px;
     flex: 1;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.35s ease,
-        border-color 0.35s ease;
+    transition: transform 0.08s ease,
+        box-shadow 0.08s ease,
+        border-color 0.08s ease;
 }
 
 .magazine-dispatch-card:hover {
 
-    box-shadow: 0 16px 38px rgba(11, 36, 44, 0.1),
-        0 3px 12px rgba(28, 168, 203, 0.06);
+    
     border-color: rgba(28, 168, 203, 0.36);
 }
 
@@ -4949,11 +5024,11 @@ aside.tours-filter-sidebar,
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .magazine-dispatch-card:hover .magazine-dispatch-thumb img {
-    transform: scale(1.08);
+    
 }
 
 .magazine-thumb-badge {
@@ -4990,12 +5065,12 @@ aside.tours-filter-sidebar,
     line-height: 1.36;
     color: var(--primary-dark);
     margin: 0 0 8px;
-    transition: color 0.25s ease;
+    transition: color 0.08s ease;
 }
 
 .magazine-dispatch-title a {
     color: inherit;
-    transition: color 0.25s ease;
+    transition: color 0.08s ease;
 }
 
 .magazine-dispatch-title a:hover {
@@ -5026,14 +5101,14 @@ aside.tours-filter-sidebar,
     font-weight: 750;
     color: var(--primary-teal);
     text-decoration: none;
-    transition: color 0.25s ease, gap 0.25s ease;
+    transition: color 0.08s ease, gap 0.08s ease;
 }
 
 .magazine-inline-link svg {
     width: 14px;
     height: 14px;
     color: var(--primary-cyan);
-    transition: transform 0.25s ease, color 0.25s ease;
+    transition: transform 0.08s ease, color 0.08s ease;
 }
 
 .magazine-inline-link:hover {
@@ -5042,7 +5117,7 @@ aside.tours-filter-sidebar,
 }
 
 .magazine-inline-link:hover svg {
-    transform: translateX(3px);
+    
 }
 
 /* Footer */
@@ -5060,6 +5135,18 @@ aside.tours-filter-sidebar,
     grid-template-columns: 1.5fr 0.85fr 0.85fr 1.1fr 1.4fr;
     gap: 36px;
     padding: 44px 20px 52px;
+}
+
+.footer-brand-link {
+    display: inline-flex;
+    align-items: center;
+}
+
+.footer-logo-img {
+    height: 44px;
+    width: auto;
+    display: block;
+    object-fit: contain;
 }
 
 .footer-brand-name {
@@ -5092,7 +5179,7 @@ aside.tours-filter-sidebar,
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .footer-socials .social-circle svg {
@@ -5129,13 +5216,13 @@ aside.tours-filter-sidebar,
     gap: 6px;
     font-size: 13.5px;
     color: rgba(255, 255, 255, 0.72);
-    transition: color 0.2s ease, transform 0.2s ease;
+    transition: color 0.08s ease, transform 0.08s ease;
     text-decoration: none;
 }
 
 .footer-links a:hover {
     color: var(--primary-cyan);
-    transform: translateX(3px);
+    
 }
 
 .footer-contact-list {
@@ -5211,7 +5298,7 @@ aside.tours-filter-sidebar,
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
     flex-shrink: 0;
 }
 
@@ -5222,7 +5309,7 @@ aside.tours-filter-sidebar,
 
 .newsletter-submit-btn:hover {
     background-color: var(--primary-cyan-dark);
-    transform: scale(1.05);
+    
 }
 
 .footer-bottom {
@@ -5271,7 +5358,7 @@ aside.tours-filter-sidebar,
     opacity: 0;
     visibility: hidden;
     transform: translateY(10px);
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .scroll-top-btn.is-visible {
@@ -5416,7 +5503,7 @@ aside.tours-filter-sidebar,
     color: var(--primary-dark);
     font-size: 14px;
     outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.08s ease, box-shadow 0.08s ease;
 }
 
 .form-control:focus {
@@ -5569,7 +5656,7 @@ textarea.form-control {
     color: var(--primary-dark);
     font-weight: 600;
     font-size: 14px;
-    transition: all 0.2s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 a.pagination-btn:hover {
@@ -5767,7 +5854,7 @@ a.pagination-btn:hover {
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.08s ease, background-color 0.08s ease, border-color 0.08s ease;
 }
 
 .demo-fill-btn {
@@ -5860,7 +5947,7 @@ a.pagination-btn:hover {
     align-items: center;
     justify-content: center;
     margin-bottom: 14px;
-    box-shadow: 0 10px 24px rgba(28, 168, 203, 0.25);
+    box-shadow: none;
 }
 
 .auth-icon-badge svg {
@@ -5918,7 +6005,7 @@ a.pagination-btn:hover {
 
 .form-control.is-prefilled {
     border-color: var(--primary-cyan);
-    box-shadow: 0 0 0 4px rgba(28, 168, 203, 0.22);
+    box-shadow: none;
 }
 
 /* Responsive */
@@ -6034,6 +6121,10 @@ a.pagination-btn:hover {
 @media (max-width: 992px) {
     .top-bar {
         display: none;
+    }
+
+    body.is-home-page .hero-section {
+        margin-top: -76px;
     }
 
     .nav-actions {
@@ -7214,7 +7305,7 @@ a.pagination-btn:hover {
     font-size: 13.5px;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
     cursor: pointer;
 }
 
@@ -7317,7 +7408,7 @@ a.pagination-btn:hover {
     background: var(--primary-dark);
     box-shadow: 0 10px 30px rgba(17, 61, 72, 0.08);
     cursor: pointer;
-    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
     border: 1px solid rgba(220, 238, 243, 0.7);
     outline: none;
 }
@@ -7364,7 +7455,7 @@ a.pagination-btn:hover {
     object-fit: cover;
     object-position: center;
     display: block;
-    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 /* Subtle Gradient Overlay */
@@ -7376,7 +7467,7 @@ a.pagination-btn:hover {
             rgba(9, 29, 36, 0.02) 30%,
             rgba(9, 29, 36, 0.2) 60%,
             rgba(9, 29, 36, 0.92) 100%);
-    transition: background 0.4s ease;
+    transition: background 0.08s ease;
     pointer-events: none;
 }
 
@@ -7423,7 +7514,7 @@ a.pagination-btn:hover {
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.22);
     color: var(--white);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 /* Bottom Caption */
@@ -7483,19 +7574,18 @@ a.pagination-btn:hover {
     font-weight: 600;
     white-space: nowrap;
     opacity: 0;
-    transform: translateY(8px);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 /* Card Hover Interactions */
 .photo-masonry-card:hover {
 
-    box-shadow: 0 20px 48px rgba(11, 38, 46, 0.2), 0 0 0 1px rgba(28, 168, 203, 0.4);
+    
     border-color: var(--primary-cyan);
 }
 
 .photo-masonry-card:hover .photo-card-img {
-    transform: scale(1.07);
+    
 }
 
 .photo-masonry-card:hover .photo-card-overlay {
@@ -7510,13 +7600,13 @@ a.pagination-btn:hover {
     background: var(--primary-cyan);
     border-color: var(--primary-cyan);
     color: var(--white);
-    transform: scale(1.12) rotate(45deg);
-    box-shadow: 0 4px 14px rgba(28, 168, 203, 0.4);
+    
+    
 }
 
 .photo-masonry-card:hover .photo-action-hint {
     opacity: 1;
-    transform: translateY(0);
+    
 }
 
 /* Bottom Call to Action */
@@ -7754,7 +7844,7 @@ a.pagination-btn:hover {
     font-size: 13.5px;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .blog-filter-pill:hover {
@@ -7851,7 +7941,7 @@ a.pagination-btn:hover {
     padding: 24px;
     margin-bottom: 56px;
     box-shadow: 0 12px 36px rgba(17, 61, 72, 0.07);
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
 }
 
 .blog-lead-story:hover {
@@ -7875,11 +7965,11 @@ a.pagination-btn:hover {
     object-fit: cover;
     object-position: center;
     display: block;
-    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .blog-lead-story:hover .blog-lead-img {
-    transform: scale(1.06);
+    
 }
 
 .blog-lead-overlay {
@@ -7992,7 +8082,7 @@ a.pagination-btn:hover {
 .blog-lead-title a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.25s ease;
+    transition: color 0.08s ease;
 }
 
 .blog-lead-title a:hover {
@@ -8088,7 +8178,7 @@ a.pagination-btn:hover {
     box-shadow: 0 8px 24px rgba(17, 61, 72, 0.05);
     display: flex;
     flex-direction: column;
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
 }
 
 .blog-twin-card:hover {
@@ -8112,11 +8202,11 @@ a.pagination-btn:hover {
     object-fit: cover;
     object-position: center;
     display: block;
-    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .blog-twin-card:hover .blog-twin-img {
-    transform: scale(1.07);
+    
 }
 
 .blog-twin-overlay {
@@ -8161,7 +8251,7 @@ a.pagination-btn:hover {
 .blog-twin-title a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.25s ease;
+    transition: color 0.08s ease;
 }
 
 .blog-twin-title a:hover {
@@ -8193,12 +8283,12 @@ a.pagination-btn:hover {
     font-size: 13.5px;
     font-weight: 700;
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .blog-inline-link svg {
     color: var(--primary-cyan);
-    transition: transform 0.25s ease;
+    transition: transform 0.08s ease;
 }
 
 .blog-inline-link:hover {
@@ -8206,7 +8296,7 @@ a.pagination-btn:hover {
 }
 
 .blog-inline-link:hover svg {
-    transform: translateX(4px);
+    
 }
 
 /* 3. Catalog Grid (3 Columns) */
@@ -8225,7 +8315,7 @@ a.pagination-btn:hover {
     box-shadow: 0 6px 20px rgba(17, 61, 72, 0.04);
     display: flex;
     flex-direction: column;
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
 }
 
 .blog-catalog-card:hover {
@@ -8249,11 +8339,11 @@ a.pagination-btn:hover {
     object-fit: cover;
     object-position: center;
     display: block;
-    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .blog-catalog-card:hover .blog-catalog-img {
-    transform: scale(1.07);
+    
 }
 
 .blog-catalog-category {
@@ -8289,7 +8379,7 @@ a.pagination-btn:hover {
 .blog-catalog-title a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.25s ease;
+    transition: color 0.08s ease;
 }
 
 .blog-catalog-title a:hover {
@@ -8370,13 +8460,13 @@ a.pagination-btn:hover {
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: var(--radius-pill);
     padding: 6px 6px 6px 18px;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .blog-callout-input-wrap:focus-within {
     border-color: var(--primary-cyan);
     background: rgba(255, 255, 255, 0.14);
-    box-shadow: 0 0 0 3px rgba(28, 168, 203, 0.25);
+    box-shadow: none;
 }
 
 .blog-callout-input {
@@ -8542,7 +8632,7 @@ a.pagination-btn:hover {
 .article-breadcrumbs a {
     color: var(--text-body);
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 0.08s ease;
 }
 
 .article-breadcrumbs a:hover {
@@ -8576,7 +8666,7 @@ a.pagination-btn:hover {
     text-transform: uppercase;
     letter-spacing: 0.08em;
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .article-category-pill:hover {
@@ -8836,7 +8926,7 @@ a.pagination-btn:hover {
     font-size: 12px;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .article-tag-link:hover {
@@ -8866,7 +8956,7 @@ a.pagination-btn:hover {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .article-nav-card:hover {
@@ -9068,7 +9158,7 @@ a.pagination-btn:hover {
     box-shadow: 0 6px 20px rgba(17, 61, 72, 0.04);
     display: flex;
     flex-direction: column;
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.08s ease;
 }
 
 .article-related-card:hover {
@@ -9092,11 +9182,11 @@ a.pagination-btn:hover {
     object-fit: cover;
     object-position: center;
     display: block;
-    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .article-related-card:hover .related-card-img {
-    transform: scale(1.07);
+    
 }
 
 .related-card-category {
@@ -9154,7 +9244,7 @@ a.pagination-btn:hover {
 .related-card-title a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.25s ease;
+    transition: color 0.08s ease;
 }
 
 .related-card-title a:hover {
@@ -9186,12 +9276,12 @@ a.pagination-btn:hover {
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .related-read-link svg {
     color: var(--primary-cyan);
-    transition: transform 0.2s ease;
+    transition: transform 0.08s ease;
 }
 
 .related-read-link:hover {
@@ -9199,7 +9289,7 @@ a.pagination-btn:hover {
 }
 
 .related-read-link:hover svg {
-    transform: translateX(4px);
+    
 }
 
 /* Responsive Rules for Article Detail */
@@ -9324,7 +9414,7 @@ a.pagination-btn:hover {
 .tour-breadcrumbs a {
     color: var(--text-body);
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color 0.08s ease;
 }
 
 .tour-breadcrumbs a:hover {
@@ -9339,12 +9429,12 @@ a.pagination-btn:hover {
     font-weight: 700;
     color: var(--primary-dark);
     text-decoration: none;
-    transition: all 0.2s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .tour-back-link svg {
     color: var(--primary-cyan);
-    transition: transform 0.2s ease;
+    transition: transform 0.08s ease;
 }
 
 .tour-back-link:hover {
@@ -9352,7 +9442,7 @@ a.pagination-btn:hover {
 }
 
 .tour-back-link:hover svg {
-    transform: translateX(-3px);
+    
 }
 
 .tour-hero-header-content {
@@ -9504,7 +9594,7 @@ a.pagination-btn:hover {
     box-shadow: 0 20px 50px rgba(17, 61, 72, 0.12);
     background: var(--primary-dark);
     cursor: pointer;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 
 .tour-hero-media-card:hover {
@@ -9518,11 +9608,11 @@ a.pagination-btn:hover {
     object-fit: cover;
     object-position: center;
     display: block;
-    transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .tour-hero-media-card:hover .tour-hero-cover-img {
-    transform: scale(1.05);
+    
 }
 
 .tour-hero-cover-overlay {
@@ -9576,12 +9666,12 @@ a.pagination-btn:hover {
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     color: #FFFFFF;
-    transition: all 0.3s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .tour-hero-media-card:hover .tour-hero-zoom-btn {
     background: var(--primary-cyan);
-    transform: scale(1.1);
+    
 }
 
 .tour-hero-overlay-bottom {
@@ -9687,7 +9777,7 @@ a.pagination-btn:hover {
     display: flex;
     align-items: flex-start;
     gap: 14px;
-    transition: transform 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.08s ease, border-color 0.08s ease;
 }
 
 .tour-highlight-card:hover {
@@ -9843,7 +9933,7 @@ a.pagination-btn:hover {
     background: var(--white);
     border: 3.5px solid var(--primary-cyan);
     display: block;
-    box-shadow: 0 0 0 4px rgba(28, 168, 203, 0.15);
+    box-shadow: none;
 }
 
 .timeline-day-pill {
@@ -10330,7 +10420,7 @@ a.pagination-btn:hover {
     font-size: 13.5px;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .dest-filter-tab:hover {
@@ -10400,13 +10490,13 @@ a.pagination-btn:hover {
     font-size: 13.5px;
     color: var(--primary-dark);
     outline: none;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .dest-search-input:focus {
     border-color: var(--primary-cyan);
     background: var(--white);
-    box-shadow: 0 0 0 3px rgba(28, 168, 203, 0.15);
+    box-shadow: none;
 }
 
 .dest-search-clear {
@@ -10416,7 +10506,7 @@ a.pagination-btn:hover {
     color: #8C9CA1;
     text-decoration: none;
     line-height: 1;
-    transition: color 0.2s ease;
+    transition: color 0.08s ease;
 }
 
 .dest-search-clear:hover {
@@ -10452,7 +10542,7 @@ a.pagination-btn:hover {
     border-radius: 24px;
     overflow: hidden;
     box-shadow: 0 12px 35px rgba(13, 48, 57, 0.07);
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .dest-spotlight-card:hover {
@@ -10470,11 +10560,11 @@ a.pagination-btn:hover {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .dest-spotlight-card:hover .dest-spotlight-media img {
-    transform: scale(1.05);
+    
 }
 
 .dest-spotlight-badges {
@@ -10567,7 +10657,7 @@ a.pagination-btn:hover {
 .dest-spotlight-title a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.25s ease;
+    transition: color 0.08s ease;
 }
 
 .dest-spotlight-title a:hover {
@@ -10683,7 +10773,7 @@ a.pagination-btn:hover {
     box-shadow: 0 8px 24px rgba(13, 48, 57, 0.05);
     display: flex;
     flex-direction: column;
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .dest-mosaic-card:hover {
@@ -10703,11 +10793,11 @@ a.pagination-btn:hover {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .dest-mosaic-card:hover .dest-mosaic-thumb img {
-    transform: scale(1.06);
+    
 }
 
 .dest-mosaic-overlay {
@@ -10808,7 +10898,7 @@ a.pagination-btn:hover {
 .dest-mosaic-title a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.25s ease;
+    transition: color 0.08s ease;
 }
 
 .dest-mosaic-title a:hover {
@@ -10840,13 +10930,13 @@ a.pagination-btn:hover {
     font-weight: 700;
     color: var(--primary-dark);
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .dest-mosaic-link svg {
     width: 14px;
     height: 14px;
-    transition: transform 0.25s ease;
+    transition: transform 0.08s ease;
 }
 
 .dest-mosaic-link:hover {
@@ -10854,7 +10944,7 @@ a.pagination-btn:hover {
 }
 
 .dest-mosaic-link:hover svg {
-    transform: translateX(4px);
+    
 }
 
 .dest-mosaic-tours-btn {
@@ -10867,7 +10957,7 @@ a.pagination-btn:hover {
     font-size: 11.5px;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .dest-mosaic-tours-btn:hover {
@@ -10965,11 +11055,11 @@ a.pagination-btn:hover {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .dest-dossier-card:hover .dest-dossier-media img {
-    transform: scale(1.04);
+    
 }
 
 .dest-dossier-badge {
@@ -11161,7 +11251,7 @@ a.pagination-btn:hover {
     box-shadow: 0 8px 24px rgba(13, 48, 57, 0.05);
     display: flex;
     flex-direction: column;
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .dest-tour-card:hover {
@@ -11182,11 +11272,11 @@ a.pagination-btn:hover {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .dest-tour-card:hover .dest-tour-thumb img {
-    transform: scale(1.06);
+    
 }
 
 .dest-tour-thumb-overlay {
@@ -11271,7 +11361,7 @@ a.pagination-btn:hover {
 .dest-tour-title a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.25s ease;
+    transition: color 0.08s ease;
 }
 
 .dest-tour-title a:hover {
@@ -11557,7 +11647,7 @@ a.pagination-btn:hover {
     font-size: 13.5px;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .dest-filter-tab:hover {
@@ -11627,13 +11717,13 @@ a.pagination-btn:hover {
     font-size: 13.5px;
     color: var(--primary-dark);
     outline: none;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .dest-search-input:focus {
     border-color: var(--primary-cyan);
     background: var(--white);
-    box-shadow: 0 0 0 3px rgba(28, 168, 203, 0.15);
+    box-shadow: none;
 }
 
 .dest-search-clear {
@@ -11643,7 +11733,7 @@ a.pagination-btn:hover {
     color: #8C9CA1;
     text-decoration: none;
     line-height: 1;
-    transition: color 0.2s ease;
+    transition: color 0.08s ease;
 }
 
 .dest-search-clear:hover {
@@ -11679,7 +11769,7 @@ a.pagination-btn:hover {
     border-radius: 24px;
     overflow: hidden;
     box-shadow: 0 12px 35px rgba(13, 48, 57, 0.07);
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .dest-spotlight-card:hover {
@@ -11697,11 +11787,11 @@ a.pagination-btn:hover {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .dest-spotlight-card:hover .dest-spotlight-media img {
-    transform: scale(1.05);
+    
 }
 
 .dest-spotlight-badges {
@@ -11794,7 +11884,7 @@ a.pagination-btn:hover {
 .dest-spotlight-title a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.25s ease;
+    transition: color 0.08s ease;
 }
 
 .dest-spotlight-title a:hover {
@@ -11910,7 +12000,7 @@ a.pagination-btn:hover {
     box-shadow: 0 8px 24px rgba(13, 48, 57, 0.05);
     display: flex;
     flex-direction: column;
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .dest-mosaic-card:hover {
@@ -11931,11 +12021,11 @@ a.pagination-btn:hover {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .dest-mosaic-card:hover .dest-mosaic-thumb img {
-    transform: scale(1.06);
+    
 }
 
 .dest-mosaic-overlay {
@@ -12036,7 +12126,7 @@ a.pagination-btn:hover {
 .dest-mosaic-title a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.25s ease;
+    transition: color 0.08s ease;
 }
 
 .dest-mosaic-title a:hover {
@@ -12068,13 +12158,13 @@ a.pagination-btn:hover {
     font-weight: 700;
     color: var(--primary-dark);
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .dest-mosaic-link svg {
     width: 14px;
     height: 14px;
-    transition: transform 0.25s ease;
+    transition: transform 0.08s ease;
 }
 
 .dest-mosaic-link:hover {
@@ -12082,7 +12172,7 @@ a.pagination-btn:hover {
 }
 
 .dest-mosaic-link:hover svg {
-    transform: translateX(4px);
+    
 }
 
 .dest-mosaic-tours-btn {
@@ -12095,7 +12185,7 @@ a.pagination-btn:hover {
     font-size: 11.5px;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .dest-mosaic-tours-btn:hover {
@@ -12193,11 +12283,11 @@ a.pagination-btn:hover {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .dest-dossier-card:hover .dest-dossier-media img {
-    transform: scale(1.04);
+    
 }
 
 .dest-dossier-badge {
@@ -12389,7 +12479,7 @@ a.pagination-btn:hover {
     box-shadow: 0 8px 24px rgba(13, 48, 57, 0.05);
     display: flex;
     flex-direction: column;
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .dest-tour-card:hover {
@@ -12410,11 +12500,11 @@ a.pagination-btn:hover {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.08s ease;
 }
 
 .dest-tour-card:hover .dest-tour-thumb img {
-    transform: scale(1.06);
+    
 }
 
 .dest-tour-thumb-overlay {
@@ -12499,7 +12589,7 @@ a.pagination-btn:hover {
 .dest-tour-title a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.25s ease;
+    transition: color 0.08s ease;
 }
 
 .dest-tour-title a:hover {
@@ -12799,13 +12889,13 @@ a.pagination-btn:hover {
     font-weight: 600;
     color: var(--text-muted);
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
 }
 
 .legal-toc-link:hover {
     color: var(--primary-cyan);
     background: var(--bg-soft);
-    transform: translateX(4px);
+    
 }
 
 .legal-support-card {
@@ -12826,7 +12916,7 @@ a.pagination-btn:hover {
     align-items: center;
     justify-content: center;
     margin-bottom: 12px;
-    box-shadow: 0 4px 12px rgba(28, 168, 203, 0.15);
+    box-shadow: none;
 }
 
 .legal-support-card h4 {
@@ -12912,7 +13002,7 @@ a.pagination-btn:hover {
     color: var(--primary-cyan);
     text-decoration: underline;
     text-underline-offset: 3px;
-    transition: color 0.2s ease;
+    transition: color 0.08s ease;
 }
 
 .legal-prose a:hover {
@@ -13073,8 +13163,20 @@ a.pagination-btn:hover {
 
     .navbar-inner {
         gap: 10px;
-        min-height: 56px;
-        padding: 7px 12px;
+        min-height: 52px;
+        padding: 2px 0;
+    }
+
+    .portal-switcher {
+        gap: 10px;
+    }
+
+    .portal-divider {
+        height: 18px;
+    }
+
+    .portal-logo-img {
+        height: 38px;
     }
 
     .brand-mark {
@@ -13087,12 +13189,12 @@ a.pagination-btn:hover {
     }
 
     .nav-links {
-        gap: 2px;
+        gap: 1px;
     }
 
     .nav-links a {
-        padding: 6px 10px;
-        font-size: 13px;
+        padding: 6px 8px;
+        font-size: 12px;
         white-space: nowrap;
         text-align: center;
     }
@@ -13556,7 +13658,62 @@ a.pagination-btn:hover {
     }
 }
 
+@media (max-width: 768px) {
+    .site-header {
+        padding: 8px 0;
+    }
+
+    .site-header .container-wide {
+        padding: 0 10px;
+    }
+
+    .navbar-inner {
+        padding: 0;
+        min-height: 46px;
+    }
+
+    .portal-logo-img {
+        height: 36px;
+    }
+
+    body.is-home-page .hero-section {
+        min-height: 610px;
+    }
+
+    body.is-home-page .hero-slide {
+        align-items: flex-start;
+        padding: 102px 0 210px;
+    }
+}
+
 @media (max-width: 480px) {
+
+    .site-header .container-wide,
+    .site-header.is-scrolled .container-wide {
+        padding: 0 10px;
+    }
+
+    .portal-logo-img {
+        height: 32px;
+    }
+
+    .portal-toggle-icon {
+        height: 16px;
+        width: auto;
+    }
+
+    .portal-toggle-option {
+        padding: 4px 7px;
+    }
+
+    body.is-home-page .hero-section {
+        min-height: 580px;
+    }
+
+    body.is-home-page .hero-slide {
+        align-items: flex-start;
+        padding: 96px 0 215px;
+    }
 
     .container,
     .container-wide,
@@ -13714,9 +13871,14 @@ a.pagination-btn:hover {
 }
 
 @media (max-width: 390px) {
+    .site-header .container-wide,
+    .site-header.is-scrolled .container-wide {
+        padding: 0 10px;
+    }
+
     .navbar-inner {
-        padding: 6px 10px 6px 12px;
-        min-height: 54px;
+        padding: 0;
+        min-height: 46px;
     }
 
     .brand-name {
@@ -14790,5 +14952,92 @@ a.pagination-btn:hover {
 
     .editorial-stat-card:not(:last-child) {
         padding-bottom: 12px;
+    }
+}
+
+/* Laptop & Intermediate Desktop Navbar Fit (993px – 1380px: prevents horizontal overflow) */
+@media (max-width: 1380px) and (min-width: 993px) {
+    .navbar-inner {
+        gap: 10px;
+    }
+
+    .portal-logo-img {
+        height: 40px;
+    }
+
+    .nav-links {
+        gap: 2px;
+    }
+
+    .nav-links a {
+        padding: 6px 9px;
+        font-size: 13px;
+    }
+
+    .header-right-controls {
+        gap: 7px;
+    }
+
+    .portal-toggle-option {
+        padding: 4px 8px 4px 6px;
+        font-size: 12px;
+    }
+
+    .nav-actions {
+        gap: 7px;
+    }
+
+    .nav-auth-btn {
+        padding: 7px 13px;
+        font-size: 12.5px;
+        white-space: nowrap;
+    }
+
+    .nav-book-btn {
+        padding: 8px 14px;
+        font-size: 12.5px;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 1200px) and (min-width: 993px) {
+    .navbar-inner {
+        gap: 6px;
+    }
+
+    .portal-logo-img {
+        height: 34px;
+    }
+
+    .nav-links {
+        gap: 1px;
+    }
+
+    .nav-links a {
+        padding: 5px 7px;
+        font-size: 12px;
+    }
+
+    .header-right-controls {
+        gap: 6px;
+    }
+
+    .nav-actions {
+        gap: 5px;
+    }
+
+    .nav-search-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .nav-auth-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+
+    .nav-book-btn {
+        padding: 7px 11px;
+        font-size: 12px;
     }
 }

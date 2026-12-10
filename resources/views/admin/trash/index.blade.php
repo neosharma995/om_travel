@@ -43,7 +43,13 @@
                     'testimonial' => 'Testimonials',
                     'gallery' => 'Gallery',
                     'booking' => 'Bookings',
+                    'cab' => 'Cab Fleet',
+                    'cab_booking' => 'Cab Bookings',
+                    'hotel' => 'Hotels',
+                    'hotel_booking' => 'Hotel Bookings',
                     'inquiry' => 'Inquiries',
+                    'placement_job' => 'Placement Jobs',
+                    'placement_application' => 'Applications',
                 ] as $typeKey => $typeName)
                     @php $typeNum = $countsByType[$typeKey] ?? 0; @endphp
                     @if ($typeNum > 0 || $currentType === $typeKey)

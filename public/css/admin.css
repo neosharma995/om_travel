@@ -82,6 +82,22 @@ img {
     gap: 11px;
 }
 
+.admin-brand--logo {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3px;
+    height: auto;
+    padding: 14px 22px;
+}
+
+.admin-brand-logo-img {
+    height: 36px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+
 .admin-brand-mark {
     width: 38px;
     height: 38px;

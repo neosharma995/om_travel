@@ -12,14 +12,9 @@
 <body>
     <div class="admin-shell">
         <aside class="admin-sidebar" id="adminSidebar">
-            <a href="{{ route('admin.dashboard') }}" class="admin-brand">
-                <span class="admin-brand-mark">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                </span>
-                <div>
-                    <div class="admin-brand-title">OmTravel</div>
-                    <div class="admin-brand-sub">Admin Console</div>
-                </div>
+            <a href="{{ route('admin.dashboard') }}" class="admin-brand admin-brand--logo">
+                <img src="{{ asset('images/logos/omtravel-logo.png') }}" alt="OmTravel" class="admin-brand-logo-img">
+                <span class="admin-brand-sub">Admin Console</span>
             </a>
 
             <nav class="admin-nav">
@@ -74,11 +69,39 @@
                 <div class="admin-nav-group">Customer Activity</div>
                 <a href="{{ route('admin.bookings.index') }}" class="admin-nav-link {{ request()->routeIs('admin.bookings.*') ? 'is-active' : '' }}">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    <span>Bookings</span>
+                    <span>Tour Bookings</span>
                 </a>
                 <a href="{{ route('admin.inquiries.index') }}" class="admin-nav-link {{ request()->routeIs('admin.inquiries.*') ? 'is-active' : '' }}">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                     <span>Inquiries</span>
+                </a>
+
+                <div class="admin-nav-group">Cabs &amp; Hotels</div>
+                <a href="{{ route('admin.cabs.index') }}" class="admin-nav-link {{ request()->routeIs('admin.cabs.*') ? 'is-active' : '' }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+                    <span>Cab Fleet</span>
+                </a>
+                <a href="{{ route('admin.cab-bookings.index') }}" class="admin-nav-link {{ request()->routeIs('admin.cab-bookings.*') ? 'is-active' : '' }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="13" y2="14"/></svg>
+                    <span>Cab Bookings</span>
+                </a>
+                <a href="{{ route('admin.hotels.index') }}" class="admin-nav-link {{ request()->routeIs('admin.hotels.*') ? 'is-active' : '' }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><line x1="9" y1="9" x2="9" y2="9.01"/><line x1="9" y1="13" x2="9" y2="13.01"/></svg>
+                    <span>Hotels &amp; Stays</span>
+                </a>
+                <a href="{{ route('admin.hotel-bookings.index') }}" class="admin-nav-link {{ request()->routeIs('admin.hotel-bookings.*') ? 'is-active' : '' }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 17v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5"/><path d="M2 17h20"/><path d="M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg>
+                    <span>Hotel Bookings</span>
+                </a>
+
+                <div class="admin-nav-group">Placements Portal</div>
+                <a href="{{ route('admin.placement-jobs.index') }}" class="admin-nav-link {{ request()->routeIs('admin.placement-jobs.*') ? 'is-active' : '' }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    <span>Placement Jobs</span>
+                </a>
+                <a href="{{ route('admin.placement-applications.index') }}" class="admin-nav-link {{ request()->routeIs('admin.placement-applications.*') ? 'is-active' : '' }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span>Applications &amp; CVs</span>
                 </a>
 
                 <div class="admin-nav-group">Maintenance</div>

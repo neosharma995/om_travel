@@ -40,6 +40,10 @@ class TourRequest extends FormRequest
             'is_featured' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
             'is_active' => ['nullable', 'boolean'],
+            'cab_ids' => ['nullable', 'array'],
+            'cab_ids.*' => ['integer', 'exists:cabs,id'],
+            'hotel_ids' => ['nullable', 'array'],
+            'hotel_ids.*' => ['integer', 'exists:hotels,id'],
         ];
     }
 }

@@ -631,5 +631,8 @@ class DatabaseSeeder extends Seeder
             'message' => 'Interested in booking the Bir Billing paragliding package for a group of 6 people next weekend. Do you also provide tandem flight video recording?',
             'status' => 'new',
         ]);
+
+        $this->call(PlacementSeeder::class);
+        $this->call(CabAndHotelSeeder::class);
     }
 }

@@ -22,6 +22,8 @@ class StoreBookingRequest extends FormRequest
             'customer_phone' => ['nullable', 'string', 'max:40'],
             'travel_date' => ['required', 'date', 'after_or_equal:today'],
             'guests' => ['required', 'integer', 'min:1', 'max:30'],
+            'cab_id' => ['nullable', 'integer', 'exists:cabs,id'],
+            'hotel_id' => ['nullable', 'integer', 'exists:hotels,id'],
             'special_requests' => ['nullable', 'string', 'max:1000'],
         ];
     }

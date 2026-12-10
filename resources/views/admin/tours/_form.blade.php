@@ -111,6 +111,32 @@
         <textarea id="highlights" name="highlights" class="form-control">{{ old('highlights', $tour->highlights) }}</textarea>
     </div>
 
+    <div class="form-group form-span-2">
+        <label class="form-label">Package-Compatible Cabs (Optional Selection)</label>
+        <div style="font-size: 12px; color: var(--admin-muted); margin-bottom: 8px;">Select specific fleet vehicles offered as upgrades on this package. Leave empty to auto-match by destination.</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; padding: 12px; background: #F8FAFC; border: 1px solid var(--admin-border); border-radius: 10px;">
+            @foreach ($cabs as $cab)
+                <label class="checkbox-row" style="margin: 0; font-size: 13px;">
+                    <input type="checkbox" name="cab_ids[]" value="{{ $cab->id }}" @checked(in_array($cab->id, array_map('intval', old('cab_ids', $selectedCabIds ?? [])), true))>
+                    <span>{{ $cab->name }} ({{ $cab->seats }} seats &bull; ₹{{ number_format((float) $cab->price_per_day, 0) }}/d)</span>
+                </label>
+            @endforeach
+        </div>
+    </div>
+
+    <div class="form-group form-span-2">
+        <label class="form-label">Package-Compatible Hotels &amp; Stays (Optional Selection)</label>
+        <div style="font-size: 12px; color: var(--admin-muted); margin-bottom: 8px;">Select specific stays offered as upgrades for this itinerary. Leave empty to auto-match destination stays.</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; padding: 12px; background: #F8FAFC; border: 1px solid var(--admin-border); border-radius: 10px;">
+            @foreach ($hotels as $hotel)
+                <label class="checkbox-row" style="margin: 0; font-size: 13px;">
+                    <input type="checkbox" name="hotel_ids[]" value="{{ $hotel->id }}" @checked(in_array($hotel->id, array_map('intval', old('hotel_ids', $selectedHotelIds ?? [])), true))>
+                    <span>{{ $hotel->name }} ({{ $hotel->star_rating }}&#9733; max {{ $hotel->max_guests_per_room }}/rm &bull; ₹{{ number_format((float) $hotel->price_per_night, 0) }}/nt)</span>
+                </label>
+            @endforeach
+        </div>
+    </div>
+
     <div class="form-group">
         <label for="sort_order" class="form-label">Sort Order</label>
         <input type="number" id="sort_order" name="sort_order" value="{{ old('sort_order', $tour->sort_order ?? 0) }}" min="0" class="form-control">

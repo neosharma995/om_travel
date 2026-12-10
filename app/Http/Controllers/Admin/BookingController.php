@@ -18,7 +18,7 @@ class BookingController extends Controller
         $status = $request->string('status')->trim()->toString();
 
         $bookings = Booking::query()
-            ->with('tour')
+            ->with(['tour', 'cab', 'hotel'])
             ->when($status !== '', fn (Builder $query): Builder => $query->where('status', $status))
             ->latest()
             ->paginate(10)
@@ -32,7 +32,7 @@ class BookingController extends Controller
 
     public function show(Booking $booking): View
     {
-        $booking->load('tour.destination');
+        $booking->load(['tour.destination', 'cab', 'hotel']);
 
         return view('admin.bookings.show', [
             'booking' => $booking,

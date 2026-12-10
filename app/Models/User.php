@@ -41,6 +41,30 @@ class User extends Authenticatable
     }
 
     /**
+     * @return HasMany<CabBooking, $this>
+     */
+    public function cabBookings(): HasMany
+    {
+        return $this->hasMany(CabBooking::class);
+    }
+
+    /**
+     * @return HasMany<HotelBooking, $this>
+     */
+    public function hotelBookings(): HasMany
+    {
+        return $this->hasMany(HotelBooking::class);
+    }
+
+    /**
+     * @return HasMany<PlacementApplication, $this>
+     */
+    public function placementApplications(): HasMany
+    {
+        return $this->hasMany(PlacementApplication::class);
+    }
+
+    /**
      * Determine whether the user has administrator privileges.
      */
     public function isAdmin(): bool

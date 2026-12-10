@@ -75,7 +75,16 @@
                                 <strong>{{ $booking->customer_name }}</strong>
                                 <div style="font-size: 12px; color: var(--admin-muted);">{{ $booking->customer_email }}</div>
                             </td>
-                            <td>{{ $booking->tour?->title ?? 'Deleted Tour' }}</td>
+                            <td>
+                                <strong>{{ $booking->tour?->title ?? 'Deleted Tour' }}</strong>
+                                @if ($booking->cab || $booking->hotel)
+                                    <div style="font-size: 12px; color: var(--admin-muted);">
+                                        @if ($booking->cab) {{ $booking->cabVehiclesCount() }}&times; {{ $booking->cab->name }} @endif
+                                        @if ($booking->cab && $booking->hotel) &bull; @endif
+                                        @if ($booking->hotel) {{ $booking->hotelRoomsCount() }} rm &bull; {{ $booking->hotel->name }} @endif
+                                    </div>
+                                @endif
+                            </td>
                             <td>{{ $booking->travel_date->format('M d, Y') }}</td>
                             <td>{{ $booking->guests }}</td>
                             <td>₹{{ number_format((float) $booking->total_price, 2) }}</td>

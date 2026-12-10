@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Support\MediaUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class TrashItem extends Model
 {
@@ -48,6 +49,12 @@ class TrashItem extends Model
             'gallery' => GalleryItem::class,
             'activity' => Activity::class,
             'tour_type' => TourType::class,
+            'cab' => Cab::class,
+            'cab_booking' => CabBooking::class,
+            'hotel' => Hotel::class,
+            'hotel_booking' => HotelBooking::class,
+            'placement_job' => PlacementJob::class,
+            'placement_application' => PlacementApplication::class,
             default => null,
         };
     }
@@ -66,6 +73,12 @@ class TrashItem extends Model
             'gallery' => 'Gallery Item',
             'activity' => 'Activity',
             'tour_type' => 'Tour Type',
+            'cab' => 'Cab',
+            'cab_booking' => 'Cab Booking',
+            'hotel' => 'Hotel & Stay',
+            'hotel_booking' => 'Hotel Booking',
+            'placement_job' => 'Placement Job',
+            'placement_application' => 'Placement Application',
             default => ucfirst(str_replace('_', ' ', $this->item_type)),
         };
     }
@@ -84,6 +97,12 @@ class TrashItem extends Model
             GalleryItem::class => 'gallery',
             Activity::class => 'activity',
             TourType::class => 'tour_type',
+            Cab::class => 'cab',
+            CabBooking::class => 'cab_booking',
+            Hotel::class => 'hotel',
+            HotelBooking::class => 'hotel_booking',
+            PlacementJob::class => 'placement_job',
+            PlacementApplication::class => 'placement_application',
             default => strtolower(class_basename($model)),
         };
     }
@@ -96,6 +115,12 @@ class TrashItem extends Model
             $title = match ($type) {
                 'booking' => ($model->customer_name ?? 'Traveller').' — '.($model->tour?->title ?? 'Journey Booking'),
                 'inquiry' => ($model->name ?? 'Inquirer').' ('.($model->subject ?? 'Message').')',
+                'cab' => ($model->name ?? 'Cab').' — '.($model->category ?? 'Vehicle'),
+                'cab_booking' => ($model->customer_name ?? 'Guest').' ('.($model->booking_code ?? 'CAB').')',
+                'hotel' => ($model->name ?? 'Hotel').' — '.($model->location ?? 'Himachal'),
+                'hotel_booking' => ($model->customer_name ?? 'Guest').' ('.($model->booking_code ?? 'HTL').')',
+                'placement_job' => ($model->title ?? 'Placement Role').' — '.($model->company_name ?? 'OmTravel'),
+                'placement_application' => ($model->full_name ?? 'Applicant').' ('.($model->application_code ?? 'PLC').')',
                 default => $model->title ?? $model->name ?? (class_basename($model).' #'.$model->getKey()),
             };
         }
@@ -112,6 +137,12 @@ class TrashItem extends Model
                 'category' => 'Order: '.($model->sort_order ?? 0),
                 'activity' => 'Activity • Order: '.($model->sort_order ?? 0),
                 'tour_type' => 'Tour Type • Order: '.($model->sort_order ?? 0),
+                'cab' => ($model->base_location ?? 'Himachal').' • '.($model->seats ?? 4).' Seats • ₹'.number_format((float) ($model->price_per_day ?? 0)).'/day',
+                'cab_booking' => ($model->customer_email ?? '').' • Pickup: '.($model->pickup_location ?? 'TBA').' • Status: '.($model->status ?? 'pending'),
+                'hotel' => ($model->location ?? 'Himachal').' • '.($model->star_rating ?? 4).'★ • ₹'.number_format((float) ($model->price_per_night ?? 0)).'/night',
+                'hotel_booking' => ($model->customer_email ?? '').' • Rooms: '.($model->rooms_count ?? 1).' • Status: '.($model->status ?? 'pending'),
+                'placement_job' => ($model->department ?? 'Placements').' • '.($model->location ?? 'Himachal').' • Status: '.($model->status ?? 'open'),
+                'placement_application' => ($model->email ?? '').' • '.($model->qualification ?? 'Candidate').' • Status: '.($model->status ?? 'submitted'),
                 'gallery' => ($model->location ?? 'Gallery Photo'),
                 default => null,
             };
@@ -164,6 +195,9 @@ class TrashItem extends Model
         }
         if (! empty($attributes['avatar'])) {
             MediaUrl::deleteIfStored($attributes['avatar']);
+        }
+        if (! empty($attributes['resume_path'])) {
+            Storage::disk('local')->delete(ltrim((string) $attributes['resume_path'], '/'));
         }
 
         $this->delete();

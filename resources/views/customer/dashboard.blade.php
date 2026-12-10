@@ -14,24 +14,24 @@
 
     <div class="kpi-grid">
         <div class="kpi-card">
-            <div class="kpi-label">Total Bookings</div>
+            <div class="kpi-label">Tour Bookings</div>
             <div class="kpi-value">{{ $stats['totalBookings'] }}</div>
-            <div class="kpi-sub">All recorded reservations</div>
+            <div class="kpi-sub">{{ $stats['confirmedBookings'] }} confirmed / {{ $stats['pendingBookings'] }} pending</div>
         </div>
         <div class="kpi-card">
-            <div class="kpi-label">Confirmed Trips</div>
-            <div class="kpi-value">{{ $stats['confirmedBookings'] }}</div>
-            <div class="kpi-sub">Ready for departure</div>
+            <div class="kpi-label">Cab Bookings</div>
+            <div class="kpi-value">{{ $stats['cabBookingsCount'] }}</div>
+            <div class="kpi-sub">Chauffeur transfers &amp; circuits</div>
         </div>
         <div class="kpi-card">
-            <div class="kpi-label">Pending Approval</div>
-            <div class="kpi-value">{{ $stats['pendingBookings'] }}</div>
-            <div class="kpi-sub">Awaiting confirmation</div>
+            <div class="kpi-label">Hotel Stays</div>
+            <div class="kpi-value">{{ $stats['hotelBookingsCount'] }}</div>
+            <div class="kpi-sub">Resorts &amp; retreats reserved</div>
         </div>
         <div class="kpi-card">
             <div class="kpi-label">Total Travel Spend</div>
             <div class="kpi-value">₹{{ number_format($stats['totalSpent'], 0) }}</div>
-            <div class="kpi-sub">Excludes cancelled trips</div>
+            <div class="kpi-sub">Tours, cabs &amp; hotels combined</div>
         </div>
     </div>
 
@@ -115,6 +115,95 @@
                         @empty
                             <tr>
                                 <td colspan="3">No inquiries sent yet. <a href="{{ route('contact.create') }}" style="color: var(--admin-accent-dark); font-weight: 700;">Send a message</a></td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="two-col-grid" style="margin-top: 24px;">
+        <div class="panel-card">
+            <div class="panel-header">
+                <h2 class="panel-title">My Cab Reservations</h2>
+                <a href="{{ route('customer.cab-bookings.index') }}" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div class="table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Code &amp; Cab</th>
+                            <th>Pickup Date</th>
+                            <th>Driver / Vehicle</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($recentCabBookings as $booking)
+                            <tr>
+                                <td>
+                                    <strong>{{ $booking->booking_code }}</strong>
+                                    <div style="font-size: 12px; color: var(--admin-muted);">{{ $booking->cab?->name ?? 'Cab' }}</div>
+                                </td>
+                                <td>{{ $booking->pickup_date->format('M d, Y') }}</td>
+                                <td>
+                                    @if ($booking->assigned_driver_name)
+                                        <strong>{{ $booking->assigned_driver_name }}</strong>
+                                        <div style="font-size: 12px; color: var(--admin-muted);">{{ $booking->vehicle_number }}</div>
+                                    @else
+                                        <span style="font-size: 12px; color: var(--admin-muted);">Awaiting dispatch</span>
+                                    @endif
+                                </td>
+                                <td>
+                                    <span class="badge {{ $booking->status === 'confirmed' || $booking->status === 'completed' ? 'badge-success' : ($booking->status === 'cancelled' ? 'badge-danger' : 'badge-warning') }}">
+                                        {{ $booking->statusLabel() }}
+                                    </span>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4">No cab bookings yet. <a href="{{ route('cabs.index') }}" style="color: var(--admin-accent-dark); font-weight: 700;">Book a cab</a></td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel-card">
+            <div class="panel-header">
+                <h2 class="panel-title">My Hotel Stays</h2>
+                <a href="{{ route('customer.hotel-bookings.index') }}" class="btn btn-outline btn-sm">View All</a>
+            </div>
+            <div class="table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Code &amp; Hotel</th>
+                            <th>Check-In</th>
+                            <th>Room Assigned</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($recentHotelBookings as $booking)
+                            <tr>
+                                <td>
+                                    <strong>{{ $booking->booking_code }}</strong>
+                                    <div style="font-size: 12px; color: var(--admin-muted);">{{ $booking->hotel?->name ?? 'Hotel Stay' }}</div>
+                                </td>
+                                <td>{{ $booking->check_in_date->format('M d, Y') }}</td>
+                                <td>{{ $booking->room_allocation ?: 'Awaiting allocation' }}</td>
+                                <td>
+                                    <span class="badge {{ $booking->status === 'confirmed' || $booking->status === 'checked_in' ? 'badge-success' : ($booking->status === 'cancelled' ? 'badge-danger' : 'badge-warning') }}">
+                                        {{ $booking->statusLabel() }}
+                                    </span>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4">No hotel stays yet. <a href="{{ route('hotels.index') }}" style="color: var(--admin-accent-dark); font-weight: 700;">Explore stays</a></td>
                             </tr>
                         @endforelse
                     </tbody>

@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\TourRequest;
 use App\Models\Activity;
+use App\Models\Cab;
 use App\Models\Destination;
+use App\Models\Hotel;
 use App\Models\Tour;
 use App\Models\TourCategory;
 use App\Models\TourType;
@@ -45,6 +47,10 @@ class TourController extends Controller
             'categories' => TourCategory::query()->with('parent')->ordered()->get(),
             'tourTypes' => TourType::query()->ordered()->get(),
             'activities' => Activity::query()->ordered()->get(),
+            'cabs' => Cab::query()->active()->ordered()->get(),
+            'hotels' => Hotel::query()->active()->ordered()->get(),
+            'selectedCabIds' => [],
+            'selectedHotelIds' => [],
         ]);
     }
 
@@ -59,7 +65,7 @@ class TourController extends Controller
             $validated['image'] ?? '/images/seed/tour-greece.jpg',
         );
 
-        Tour::query()->create([
+        $tour = Tour::query()->create([
             'destination_id' => ($validated['destination_id'] ?? null) ?: null,
             'tour_category_id' => ($validated['tour_category_id'] ?? null) ?: null,
             'tour_type_id' => ($validated['tour_type_id'] ?? null) ?: null,
@@ -80,6 +86,12 @@ class TourController extends Controller
             'sort_order' => (int) ($validated['sort_order'] ?? 0),
             'is_active' => $request->boolean('is_active'),
         ]);
+
+        $this->syncCompatibleOptions(
+            $tour,
+            $validated['cab_ids'] ?? [],
+            $validated['hotel_ids'] ?? [],
+        );
 
         return redirect()
             ->route('admin.tours.index')
@@ -104,6 +116,10 @@ class TourController extends Controller
             'categories' => TourCategory::query()->with('parent')->ordered()->get(),
             'tourTypes' => TourType::query()->ordered()->get(),
             'activities' => Activity::query()->ordered()->get(),
+            'cabs' => Cab::query()->active()->ordered()->get(),
+            'hotels' => Hotel::query()->active()->ordered()->get(),
+            'selectedCabIds' => $tour->cabs()->pluck('cabs.id')->all(),
+            'selectedHotelIds' => $tour->hotels()->pluck('hotels.id')->all(),
         ]);
     }
 
@@ -140,9 +156,34 @@ class TourController extends Controller
             'is_active' => $request->boolean('is_active'),
         ]);
 
+        $this->syncCompatibleOptions(
+            $tour,
+            $validated['cab_ids'] ?? [],
+            $validated['hotel_ids'] ?? [],
+        );
+
         return redirect()
             ->route('admin.tours.index')
             ->with('success', 'Tour package updated successfully.');
+    }
+
+    /**
+     * @param  array<int, int|string>  $cabIds
+     * @param  array<int, int|string>  $hotelIds
+     */
+    private function syncCompatibleOptions(Tour $tour, array $cabIds, array $hotelIds): void
+    {
+        $cabSync = [];
+        foreach (array_values($cabIds) as $index => $cabId) {
+            $cabSync[(int) $cabId] = ['sort_order' => $index + 1];
+        }
+        $tour->cabs()->sync($cabSync);
+
+        $hotelSync = [];
+        foreach (array_values($hotelIds) as $index => $hotelId) {
+            $hotelSync[(int) $hotelId] = ['sort_order' => $index + 1];
+        }
+        $tour->hotels()->sync($hotelSync);
     }
 
     public function destroy(Tour $tour): RedirectResponse

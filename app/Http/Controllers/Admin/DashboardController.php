@@ -6,8 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\Activity;
 use App\Models\BlogPost;
 use App\Models\Booking;
+use App\Models\Cab;
+use App\Models\CabBooking;
 use App\Models\Destination;
 use App\Models\GalleryItem;
+use App\Models\Hotel;
+use App\Models\HotelBooking;
 use App\Models\Inquiry;
 use App\Models\Testimonial;
 use App\Models\Tour;
@@ -40,6 +44,12 @@ class DashboardController extends Controller
             'totalRevenue' => Booking::query()->where('status', 'confirmed')->sum('total_price'),
             'inquiriesCount' => Inquiry::query()->count(),
             'newInquiriesCount' => Inquiry::query()->where('status', 'new')->count(),
+            'cabsCount' => Cab::query()->count(),
+            'cabBookingsCount' => CabBooking::query()->count(),
+            'pendingCabBookingsCount' => CabBooking::query()->where('status', 'pending')->count(),
+            'hotelsCount' => Hotel::query()->count(),
+            'hotelBookingsCount' => HotelBooking::query()->count(),
+            'pendingHotelBookingsCount' => HotelBooking::query()->where('status', 'pending')->count(),
             'trashedCount' => TrashItem::query()->count(),
         ];
 
