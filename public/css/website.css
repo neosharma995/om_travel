@@ -275,7 +275,7 @@ body.is-home-page .top-bar {
 }
 
 .top-bar-links a {
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(255, 255, 255, 0.88);
     font-weight: 500;
     transition: color 0.08s ease;
 }
@@ -304,30 +304,31 @@ body.is-home-page .top-bar {
 .top-bar-socials {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    margin-left: 6px;
+    gap: 11px;
+    margin-left: 4px;
 }
 
 .top-social-circle {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.12);
-    color: var(--white);
+    width: auto;
+    height: auto;
+    padding: 2px;
+    border-radius: 0;
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.88);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.08s ease, color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, opacity 0.08s ease;
+    transition: color 0.08s ease, opacity 0.08s ease;
 }
 
 .top-social-circle svg {
-    width: 11px;
-    height: 11px;
+    width: 13px;
+    height: 13px;
 }
 
 .top-social-circle:hover {
-    background-color: var(--primary-cyan);
-
+    background-color: transparent;
+    color: var(--primary-cyan);
 }
 
 /* Main Header / Navbar (Transparent at top on hero, single sticky background on scroll) */
@@ -500,9 +501,7 @@ body:not(.is-home-page) .site-header {
     transition: transform 0.08s ease;
 }
 
-.brand-logo:hover .brand-mark {
-    
-}
+.brand-logo:hover .brand-mark {}
 
 .brand-mark svg {
     width: 19px;
@@ -657,9 +656,7 @@ body:not(.is-home-page) .site-header {
     color: var(--white);
 }
 
-.nav-book-btn:hover svg {
-    
-}
+.nav-book-btn:hover svg {}
 
 /* Nav Toggle (Hamburger - SVG icon only, transparent background) */
 .nav-toggle {
@@ -885,9 +882,7 @@ body.is-home-page .hero-section {
 }
 
 .hero-btn-main:hover svg,
-.hero-btn-sub:hover svg {
-    
-}
+.hero-btn-sub:hover svg {}
 
 .hero-btn-main svg,
 .hero-btn-sub svg {
@@ -1395,9 +1390,7 @@ body.is-home-page .hero-section {
 
 }
 
-.editorial-category-card:hover .editorial-card-img {
-    
-}
+.editorial-category-card:hover .editorial-card-img {}
 
 .editorial-category-card:hover .editorial-card-overlay {
     background: linear-gradient(180deg, rgba(8, 28, 34, 0.42) 0%, rgba(8, 28, 34, 0.06) 30%, rgba(8, 28, 34, 0.94) 100%);
@@ -1409,9 +1402,7 @@ body.is-home-page .hero-section {
     color: #FFFFFF;
 }
 
-.editorial-category-card:hover .editorial-action-arrow {
-    
-}
+.editorial-category-card:hover .editorial-action-arrow {}
 
 /* Standardized Proportions for Category Cards */
 .editorial-card--idx-0,
@@ -1556,9 +1547,7 @@ body.is-home-page .hero-section {
     transition: transform 0.08s ease;
 }
 
-.category-card:hover .box-img img {
-    
-}
+.category-card:hover .box-img img {}
 
 .category-card .box-title {
     margin: 0 0 4px;
@@ -1848,9 +1837,7 @@ body.is-home-page .hero-section {
     border-color: rgba(28, 168, 203, 0.65);
 }
 
-.editorial-dest-card:hover .dest-card-img {
-    
-}
+.editorial-dest-card:hover .dest-card-img {}
 
 .editorial-dest-card:hover .dest-card-overlay {
     background: linear-gradient(180deg, rgba(8, 28, 34, 0.38) 0%, rgba(8, 28, 34, 0.06) 30%, rgba(8, 28, 34, 0.94) 100%);
@@ -1862,9 +1849,7 @@ body.is-home-page .hero-section {
     color: #FFFFFF;
 }
 
-.editorial-dest-card:hover .dest-action-arrow {
-    
-}
+.editorial-dest-card:hover .dest-action-arrow {}
 
 /* Standardized Proportions for Destination Cards */
 .editorial-dest-card--featured,
@@ -2103,9 +2088,7 @@ body.is-home-page .hero-section {
     transition: transform 0.08s ease;
 }
 
-.plan-img-hero:hover img {
-    
-}
+.plan-img-hero:hover img {}
 
 .plan-img-vignette {
     position: absolute;
@@ -2157,9 +2140,7 @@ body.is-home-page .hero-section {
 }
 
 .plan-img-sub-top:hover img,
-.plan-img-sub-bottom:hover img {
-    
-}
+.plan-img-sub-bottom:hover img {}
 
 .plan-sub-tag {
     position: absolute;
@@ -2365,7 +2346,7 @@ body.is-home-page .hero-section {
 
 .plan-contact-link:hover {
     color: var(--primary-cyan);
-    
+
 }
 
 /* ==========================================================================
@@ -2439,9 +2420,7 @@ body.is-home-page .hero-section {
 
 }
 
-.tours-all-link:hover svg {
-    
-}
+.tours-all-link:hover svg {}
 
 /* Standardized Balanced Tour Packages Grid */
 .editorial-packages-showcase {
@@ -2750,9 +2729,7 @@ body.is-home-page .hero-section {
     border-color: rgba(28, 168, 203, 0.65);
 }
 
-.editorial-package-card:hover .package-card-img {
-    
-}
+.editorial-package-card:hover .package-card-img {}
 
 .editorial-package-card:hover .package-card-overlay {
     background: linear-gradient(180deg, rgba(8, 28, 34, 0.42) 0%, rgba(8, 28, 34, 0.06) 30%, rgba(8, 28, 34, 0.95) 100%);
@@ -2764,9 +2741,7 @@ body.is-home-page .hero-section {
     color: #FFFFFF;
 }
 
-.editorial-package-card:hover .package-book-arrow {
-    
-}
+.editorial-package-card:hover .package-book-arrow {}
 
 /* Standardized Proportions for Package Cards */
 .editorial-package-card--hero,
@@ -2894,14 +2869,12 @@ body.is-home-page .hero-section {
 
 .quick-category-pill:hover {
     border-color: var(--primary-cyan);
-    
-    
+
+
     color: var(--primary-cyan);
 }
 
-.quick-category-pill:hover svg {
-    
-}
+.quick-category-pill:hover svg {}
 
 .quick-category-pill.is-active {
     background: linear-gradient(135deg, var(--primary-cyan) 0%, #1789A5 100%);
@@ -3157,10 +3130,7 @@ aside.tours-filter-sidebar,
     cursor: pointer;
 }
 
-.filter-submit-btn:hover {
-    
-    
-}
+.filter-submit-btn:hover {}
 
 .filter-clear-btn {
     height: 46px;
@@ -3404,9 +3374,7 @@ aside.tours-filter-sidebar,
     transition: transform 0.08s ease;
 }
 
-.tour-card:hover .tour-card-thumb img {
-    
-}
+.tour-card:hover .tour-card-thumb img {}
 
 .tour-card-badge {
     position: absolute;
@@ -3753,9 +3721,7 @@ aside.tours-filter-sidebar,
     border-color: rgba(28, 168, 203, 0.5);
 }
 
-.gallery-mosaic-card:hover .gallery-mosaic-img {
-    
-}
+.gallery-mosaic-card:hover .gallery-mosaic-img {}
 
 .gallery-mosaic-card:hover .gallery-mosaic-overlay {
     background: linear-gradient(180deg, rgba(8, 28, 34, 0.4) 0%, rgba(8, 28, 34, 0) 35%, rgba(8, 28, 34, 0.2) 60%, rgba(8, 28, 34, 0.94) 100%);
@@ -3765,12 +3731,12 @@ aside.tours-filter-sidebar,
     background: var(--primary-cyan);
     border-color: var(--primary-cyan);
     color: #FFFFFF;
-    
+
 }
 
 .gallery-mosaic-card:hover .gallery-mosaic-hint {
     opacity: 1;
-    
+
 }
 
 /* Standardized Proportions for Gallery Cards */
@@ -3897,9 +3863,7 @@ aside.tours-filter-sidebar,
     transition: transform 0.08s ease;
 }
 
-.editorial-stat-card:hover .stat-val-number {
-    
-}
+.editorial-stat-card:hover .stat-val-number {}
 
 /* Metric Label */
 .stat-metric-label {
@@ -4115,7 +4079,7 @@ aside.tours-filter-sidebar,
     border-color: var(--primary-cyan);
     color: #FFFFFF;
 
-    
+
 }
 
 .social-circle svg {
@@ -4127,12 +4091,10 @@ aside.tours-filter-sidebar,
 .guide-card:hover {
 
     border-color: rgba(28, 168, 203, 0.55);
-    
+
 }
 
-.guide-card:hover .guide-card-img {
-    
-}
+.guide-card:hover .guide-card-img {}
 
 .guide-card:hover .guide-card-overlay {
     background: linear-gradient(180deg, rgba(8, 28, 34, 0.32) 0%, rgba(8, 28, 34, 0) 36%, rgba(8, 28, 34, 0.25) 55%, rgba(8, 28, 34, 0.96) 100%);
@@ -4487,20 +4449,16 @@ aside.tours-filter-sidebar,
     transition: transform 0.08s ease;
 }
 
-.testimonial-nav-prev:hover svg {
-    
-}
+.testimonial-nav-prev:hover svg {}
 
-.testimonial-nav-next:hover svg {
-    
-}
+.testimonial-nav-next:hover svg {}
 
 .testimonial-nav-arrow:hover {
     background: var(--primary-cyan);
     border-color: var(--primary-cyan);
     color: #FFFFFF;
-    
-    
+
+
 }
 
 .testimonial-dots-strip {
@@ -4599,7 +4557,7 @@ aside.tours-filter-sidebar,
 
 .partner-brand-item:hover .partner-icon-wrap {
     color: var(--primary-cyan);
-    
+
 }
 
 .partner-brand-item:hover .partner-brand-name {
@@ -4703,9 +4661,7 @@ aside.tours-filter-sidebar,
     transition: transform 0.08s ease;
 }
 
-.blog-card:hover .blog-thumb img {
-    
-}
+.blog-card:hover .blog-thumb img {}
 
 .blog-meta {
     display: flex;
@@ -4825,9 +4781,7 @@ aside.tours-filter-sidebar,
     transition: transform 0.08s ease;
 }
 
-.magazine-featured-card:hover .magazine-featured-media img {
-    
-}
+.magazine-featured-card:hover .magazine-featured-media img {}
 
 .magazine-featured-media::after {
     content: '';
@@ -4972,9 +4926,7 @@ aside.tours-filter-sidebar,
     transition: transform 0.08s ease;
 }
 
-.magazine-cta-btn:hover svg {
-    
-}
+.magazine-cta-btn:hover svg {}
 
 /* --------------------------------------------------------------------------
    Supporting Articles Column (Right Column)
@@ -5004,7 +4956,7 @@ aside.tours-filter-sidebar,
 
 .magazine-dispatch-card:hover {
 
-    
+
     border-color: rgba(28, 168, 203, 0.36);
 }
 
@@ -5027,9 +4979,7 @@ aside.tours-filter-sidebar,
     transition: transform 0.08s ease;
 }
 
-.magazine-dispatch-card:hover .magazine-dispatch-thumb img {
-    
-}
+.magazine-dispatch-card:hover .magazine-dispatch-thumb img {}
 
 .magazine-thumb-badge {
     position: absolute;
@@ -5116,9 +5066,7 @@ aside.tours-filter-sidebar,
     gap: 9px;
 }
 
-.magazine-inline-link:hover svg {
-    
-}
+.magazine-inline-link:hover svg {}
 
 /* Footer */
 .site-footer {
@@ -5222,7 +5170,7 @@ aside.tours-filter-sidebar,
 
 .footer-links a:hover {
     color: var(--primary-cyan);
-    
+
 }
 
 .footer-contact-list {
@@ -5309,7 +5257,7 @@ aside.tours-filter-sidebar,
 
 .newsletter-submit-btn:hover {
     background-color: var(--primary-cyan-dark);
-    
+
 }
 
 .footer-bottom {
@@ -7580,13 +7528,11 @@ a.pagination-btn:hover {
 /* Card Hover Interactions */
 .photo-masonry-card:hover {
 
-    
+
     border-color: var(--primary-cyan);
 }
 
-.photo-masonry-card:hover .photo-card-img {
-    
-}
+.photo-masonry-card:hover .photo-card-img {}
 
 .photo-masonry-card:hover .photo-card-overlay {
     background: linear-gradient(180deg,
@@ -7600,13 +7546,13 @@ a.pagination-btn:hover {
     background: var(--primary-cyan);
     border-color: var(--primary-cyan);
     color: var(--white);
-    
-    
+
+
 }
 
 .photo-masonry-card:hover .photo-action-hint {
     opacity: 1;
-    
+
 }
 
 /* Bottom Call to Action */
@@ -7968,9 +7914,7 @@ a.pagination-btn:hover {
     transition: transform 0.08s ease;
 }
 
-.blog-lead-story:hover .blog-lead-img {
-    
-}
+.blog-lead-story:hover .blog-lead-img {}
 
 .blog-lead-overlay {
     position: absolute;
@@ -8205,9 +8149,7 @@ a.pagination-btn:hover {
     transition: transform 0.08s ease;
 }
 
-.blog-twin-card:hover .blog-twin-img {
-    
-}
+.blog-twin-card:hover .blog-twin-img {}
 
 .blog-twin-overlay {
     position: absolute;
@@ -8295,9 +8237,7 @@ a.pagination-btn:hover {
     color: var(--primary-cyan);
 }
 
-.blog-inline-link:hover svg {
-    
-}
+.blog-inline-link:hover svg {}
 
 /* 3. Catalog Grid (3 Columns) */
 .blog-catalog-grid {
@@ -8342,9 +8282,7 @@ a.pagination-btn:hover {
     transition: transform 0.08s ease;
 }
 
-.blog-catalog-card:hover .blog-catalog-img {
-    
-}
+.blog-catalog-card:hover .blog-catalog-img {}
 
 .blog-catalog-category {
     position: absolute;
@@ -9185,9 +9123,7 @@ a.pagination-btn:hover {
     transition: transform 0.08s ease;
 }
 
-.article-related-card:hover .related-card-img {
-    
-}
+.article-related-card:hover .related-card-img {}
 
 .related-card-category {
     position: absolute;
@@ -9288,9 +9224,7 @@ a.pagination-btn:hover {
     color: var(--primary-cyan);
 }
 
-.related-read-link:hover svg {
-    
-}
+.related-read-link:hover svg {}
 
 /* Responsive Rules for Article Detail */
 @media (max-width: 1120px) {
@@ -9441,9 +9375,7 @@ a.pagination-btn:hover {
     color: var(--primary-cyan);
 }
 
-.tour-back-link:hover svg {
-    
-}
+.tour-back-link:hover svg {}
 
 .tour-hero-header-content {
     margin-bottom: 32px;
@@ -9611,9 +9543,7 @@ a.pagination-btn:hover {
     transition: transform 0.08s ease;
 }
 
-.tour-hero-media-card:hover .tour-hero-cover-img {
-    
-}
+.tour-hero-media-card:hover .tour-hero-cover-img {}
 
 .tour-hero-cover-overlay {
     position: absolute;
@@ -9671,7 +9601,7 @@ a.pagination-btn:hover {
 
 .tour-hero-media-card:hover .tour-hero-zoom-btn {
     background: var(--primary-cyan);
-    
+
 }
 
 .tour-hero-overlay-bottom {
@@ -10563,9 +10493,7 @@ a.pagination-btn:hover {
     transition: transform 0.08s ease;
 }
 
-.dest-spotlight-card:hover .dest-spotlight-media img {
-    
-}
+.dest-spotlight-card:hover .dest-spotlight-media img {}
 
 .dest-spotlight-badges {
     position: absolute;
@@ -10796,9 +10724,7 @@ a.pagination-btn:hover {
     transition: transform 0.08s ease;
 }
 
-.dest-mosaic-card:hover .dest-mosaic-thumb img {
-    
-}
+.dest-mosaic-card:hover .dest-mosaic-thumb img {}
 
 .dest-mosaic-overlay {
     position: absolute;
@@ -10943,9 +10869,7 @@ a.pagination-btn:hover {
     color: var(--primary-cyan);
 }
 
-.dest-mosaic-link:hover svg {
-    
-}
+.dest-mosaic-link:hover svg {}
 
 .dest-mosaic-tours-btn {
     display: inline-flex;
@@ -11058,9 +10982,7 @@ a.pagination-btn:hover {
     transition: transform 0.08s ease;
 }
 
-.dest-dossier-card:hover .dest-dossier-media img {
-    
-}
+.dest-dossier-card:hover .dest-dossier-media img {}
 
 .dest-dossier-badge {
     position: absolute;
@@ -11275,9 +11197,7 @@ a.pagination-btn:hover {
     transition: transform 0.08s ease;
 }
 
-.dest-tour-card:hover .dest-tour-thumb img {
-    
-}
+.dest-tour-card:hover .dest-tour-thumb img {}
 
 .dest-tour-thumb-overlay {
     position: absolute;
@@ -11790,9 +11710,7 @@ a.pagination-btn:hover {
     transition: transform 0.08s ease;
 }
 
-.dest-spotlight-card:hover .dest-spotlight-media img {
-    
-}
+.dest-spotlight-card:hover .dest-spotlight-media img {}
 
 .dest-spotlight-badges {
     position: absolute;
@@ -12024,9 +11942,7 @@ a.pagination-btn:hover {
     transition: transform 0.08s ease;
 }
 
-.dest-mosaic-card:hover .dest-mosaic-thumb img {
-    
-}
+.dest-mosaic-card:hover .dest-mosaic-thumb img {}
 
 .dest-mosaic-overlay {
     position: absolute;
@@ -12171,9 +12087,7 @@ a.pagination-btn:hover {
     color: var(--primary-cyan);
 }
 
-.dest-mosaic-link:hover svg {
-    
-}
+.dest-mosaic-link:hover svg {}
 
 .dest-mosaic-tours-btn {
     display: inline-flex;
@@ -12286,9 +12200,7 @@ a.pagination-btn:hover {
     transition: transform 0.08s ease;
 }
 
-.dest-dossier-card:hover .dest-dossier-media img {
-    
-}
+.dest-dossier-card:hover .dest-dossier-media img {}
 
 .dest-dossier-badge {
     position: absolute;
@@ -12503,9 +12415,7 @@ a.pagination-btn:hover {
     transition: transform 0.08s ease;
 }
 
-.dest-tour-card:hover .dest-tour-thumb img {
-    
-}
+.dest-tour-card:hover .dest-tour-thumb img {}
 
 .dest-tour-thumb-overlay {
     position: absolute;
@@ -12895,7 +12805,7 @@ a.pagination-btn:hover {
 .legal-toc-link:hover {
     color: var(--primary-cyan);
     background: var(--bg-soft);
-    
+
 }
 
 .legal-support-card {
@@ -13871,6 +13781,7 @@ a.pagination-btn:hover {
 }
 
 @media (max-width: 390px) {
+
     .site-header .container-wide,
     .site-header.is-scrolled .container-wide {
         padding: 0 10px;

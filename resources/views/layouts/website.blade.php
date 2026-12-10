@@ -30,7 +30,9 @@
                 </span>
             </div>
             <div class="top-bar-links">
-                <a href="{{ route('contact.create') }}">Support</a>
+                <a href="{{ route('gallery.index') }}" class="{{ request()->routeIs('gallery.*') ? 'is-active' : '' }}">Gallery</a>
+                <span class="top-bar-sep"></span>
+                <a href="{{ route('blog.index') }}" class="{{ request()->routeIs('blog.*') ? 'is-active' : '' }}">Blog</a>
                 <span class="top-bar-sep"></span>
                 @auth
                     <a href="{{ auth()->user()->dashboardRoute() }}">
@@ -43,8 +45,6 @@
                     </form>
                 @else
                     <a href="{{ route('login') }}">Sign In</a>
-                    <span class="top-bar-sep"></span>
-                    <a href="{{ route('register') }}">Register</a>
                 @endauth
                 <div class="top-bar-socials">
                     <a href="#facebook" class="top-social-circle" aria-label="Facebook">
@@ -78,8 +78,6 @@
                         <li><a href="{{ route('cabs.index') }}" class="{{ request()->routeIs('cabs.*') ? 'is-active' : '' }}">Cabs</a></li>
                         <li><a href="{{ route('hotels.index') }}" class="{{ request()->routeIs('hotels.*') ? 'is-active' : '' }}">Hotels</a></li>
                         <li><a href="{{ route('destinations.index') }}" class="{{ request()->routeIs('destinations.*') ? 'is-active' : '' }}">Destinations</a></li>
-                        <li><a href="{{ route('gallery.index') }}" class="{{ request()->routeIs('gallery.*') ? 'is-active' : '' }}">Gallery</a></li>
-                        <li><a href="{{ route('blog.index') }}" class="{{ request()->routeIs('blog.*') ? 'is-active' : '' }}">Blog</a></li>
                         <li><a href="{{ route('contact.create') }}" class="{{ request()->routeIs('contact.*') ? 'is-active' : '' }}">Contact Us</a></li>
                     </ul>
 
@@ -127,13 +125,6 @@
                         <a href="{{ route('tours.index') }}" class="nav-search-btn" aria-label="Search tours">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                         </a>
-                        @auth
-                            <a href="{{ auth()->user()->dashboardRoute() }}" class="btn btn-outline-white nav-auth-btn">
-                                {{ auth()->user()->isAdmin() ? 'Admin Panel' : 'My Trips' }}
-                            </a>
-                        @else
-                            <a href="{{ route('login') }}" class="btn btn-outline-white nav-auth-btn">Sign In</a>
-                        @endauth
                         <a href="{{ route('tours.index') }}" class="btn btn-cyan nav-book-btn">
                             <span>Book Now</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
