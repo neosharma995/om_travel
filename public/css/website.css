@@ -3129,8 +3129,8 @@ body.is-home-page .hero-section {
    Editorial Popular Tour Packages Showcase
    ========================================================================== */
 .tours-section {
-    padding: 86px 0 96px;
-    background: #F8FBFC;
+    padding: 76px 0 88px;
+    background: #FFFFFF;
     position: relative;
 }
 
@@ -3196,6 +3196,391 @@ body.is-home-page .hero-section {
 
 }
 
+
+/* Editorial 5-Package Showcase: 1 Tall Full-Overlay Left + 2x2 Greyish-White Cards Right */
+.pkg-showcase-grid {
+    display: grid;
+    grid-template-columns: 1.04fr 1fr 1fr;
+    gap: 18px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.pkg-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1);
+    transition: transform 0.35s ease-in;
+}
+
+.pkg-card:hover .pkg-card-img {
+    transform: scale(1.022);
+}
+
+/* Left Tall Spotlight Package Card (Content Directly Over Image) */
+.pkg-card--hero {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px 24px 24px;
+    min-height: 540px;
+    background: var(--primary-dark);
+    border: none;
+    box-shadow: none;
+    isolation: isolate;
+}
+
+.pkg-hero-bg-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    display: block;
+}
+
+.pkg-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(6, 20, 26, 0.16) 0%, rgba(6, 20, 26, 0.04) 42%, rgba(5, 19, 25, 0.92) 100%);
+    pointer-events: none;
+}
+
+.pkg-hero-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.pkg-dest-badge {
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    padding: 4px 13px;
+}
+
+.pkg-rating-badge {
+    font-size: 11.5px;
+    padding: 4px 13px;
+}
+
+.pkg-rating-badge svg {
+    width: 12px;
+    height: 12px;
+    color: #FFB800;
+    flex-shrink: 0;
+}
+
+.pkg-hero-content {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.pkg-hero-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(23px, 2.1vw, 29px);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: 0.004em;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+.pkg-hero-title a {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.pkg-hero-summary {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.58;
+    color: #D7ECF2;
+    margin: 0 0 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Right 2x2 Soft Greyish-Ice Frameless Inset-Photo Package Cards */
+.pkg-card--compact {
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #EFF4F7;
+    border: none;
+    padding: 13px;
+    box-shadow: none;
+}
+
+.pkg-compact-media {
+    position: relative;
+    display: block;
+    height: 174px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #DCE7ED;
+}
+
+.pkg-compact-dest {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    z-index: 2;
+    font-size: 10.5px;
+    padding: 4px 12px;
+}
+
+.pkg-compact-rating {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    z-index: 2;
+    font-size: 11px;
+    padding: 4px 11px;
+}
+
+.pkg-compact-rating svg {
+    width: 11px;
+    height: 11px;
+    color: #FFB800;
+    flex-shrink: 0;
+}
+
+.pkg-card--compact .pkg-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 6px 4px;
+}
+
+.pkg-card-main {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.pkg-card-meta {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary-cyan-dark);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.pkg-card-meta--light {
+    color: #8DE4F7;
+}
+
+.pkg-duration {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.pkg-duration svg {
+    width: 12px;
+    height: 12px;
+    color: var(--primary-cyan);
+}
+
+.pkg-card-meta--light .pkg-duration svg {
+    color: #4CE0FF;
+}
+
+.pkg-meta-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.45;
+}
+
+.pkg-type {
+    color: var(--text-muted);
+}
+
+.pkg-card-meta--light .pkg-type {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.pkg-card-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 18.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.004em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.pkg-card-title a {
+    color: var(--primary-dark);
+    text-decoration: none;
+    transition: color 0.08s ease;
+}
+
+.pkg-card-title a:hover {
+    color: var(--primary-cyan-dark);
+}
+
+.pkg-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 6px;
+    border-top: none;
+}
+
+.pkg-card-footer--hero {
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.pkg-price-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.pkg-price-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.pkg-price-row {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+}
+
+.pkg-currency {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--primary-cyan-dark);
+}
+
+.pkg-val {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    line-height: 1;
+}
+
+.pkg-card-footer--hero .pkg-currency {
+    color: #4CE0FF;
+    font-size: 15px;
+}
+
+.pkg-card-footer--hero .pkg-val {
+    color: #FFFFFF;
+    font-size: 27px;
+}
+
+.pkg-unit {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-left: 2px;
+}
+
+.pkg-card-footer--hero .pkg-unit {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+}
+
+.pkg-book-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 15px;
+    border-radius: 999px;
+    background: var(--primary-cyan);
+    color: #FFFFFF;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    flex-shrink: 0;
+    transition: background-color 0.08s ease, color 0.08s ease;
+}
+
+.pkg-card--hero .pkg-book-link {
+    padding: 9px 19px;
+}
+
+.pkg-book-link svg {
+    transition: transform 0.08s ease;
+}
+
+.pkg-book-link:hover,
+.pkg-card--hero .pkg-book-link:hover {
+    background: var(--primary-cyan-dark);
+    color: #FFFFFF;
+}
+
+.pkg-book-link:hover svg {
+    transform: translate3d(3px, 0, 0);
+}
+
+@media (max-width: 1120px) {
+    .pkg-showcase-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .pkg-card--hero {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        min-height: 360px;
+    }
+}
+
+@media (max-width: 640px) {
+    .pkg-showcase-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .pkg-card--hero {
+        min-height: 330px;
+        padding: 18px 20px 20px;
+    }
+
+    .pkg-compact-media {
+        height: 195px;
+    }
+}
 
 /* Standardized Balanced Tour Packages Grid */
 .editorial-packages-showcase {

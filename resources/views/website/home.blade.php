@@ -811,90 +811,117 @@
                     ];
                 @endphp
 
-                <div class="editorial-packages-showcase" id="packagesShowcase">
-                    @foreach ($featuredTours->take(4) as $index => $tour)
+                <div class="pkg-showcase-grid" id="packagesShowcase">
+                    @foreach ($featuredTours->take(5) as $index => $tour)
                         @php
-                            $isHero = $loop->first;
+                            $isFeaturedPackage = $loop->first;
                             $meta = $packageMeta[$tour->slug] ?? [
                                 'tag' => $tour->destination ? $tour->destination->name : 'Curated Departure',
-                                'highlight' => $isHero ? 'Featured Journey' : 'Signature Tour',
+                                'highlight' => $isFeaturedPackage ? 'Featured Journey' : 'Signature Tour',
                                 'summary' => $tour->summary ?? 'Handcrafted itinerary curated for unforgettable memories and seamless comfort.',
                             ];
-                            $numFormatted = sprintf('%02d', $index + 1);
+                            $packageUrl = route('tours.show', $tour);
                         @endphp
 
-                        <article class="editorial-package-card"
-                                 data-package-slug="{{ $tour->slug }}">
-                            <div class="package-card-media">
-                                <img src="{{ $tour->imageUrl() }}" alt="{{ $tour->title }}" loading="lazy" class="package-card-img">
-                                <div class="package-card-overlay"></div>
-                            </div>
+                        @if ($isFeaturedPackage)
+                            <article class="pkg-card pkg-card--hero" data-package-slug="{{ $tour->slug }}">
+                                <a href="{{ $packageUrl }}" class="pkg-hero-bg-link" aria-label="{{ $tour->title }}">
+                                    <img src="{{ $tour->imageUrl() }}" alt="{{ $tour->title }}" loading="lazy" class="pkg-card-img">
+                                    <div class="pkg-hero-overlay"></div>
+                                </a>
 
-                            <div class="package-card-header">
-                                <div class="package-tags-cluster">
-                                    <span class="package-meta-pill">
-                                        <span class="package-num">{{ $numFormatted }}</span>
-                                        <span class="package-sep">/</span>
-                                        <span class="package-region">{{ $meta['tag'] }}</span>
-                                    </span>
+                                <div class="pkg-hero-top">
                                     @if ($tour->destination)
-                                        <span class="package-dest-badge">{{ $tour->destination->name }}</span>
+                                        <span class="pkg-dest-badge brush-pill">{{ $tour->destination->name }}</span>
                                     @endif
-                                    @if ($tour->tourType)
-                                        <span class="package-type-badge">{{ $tour->tourType->name }}</span>
-                                    @endif
+                                    <span class="pkg-rating-badge brush-pill brush-pill--dark" aria-label="{{ $tour->rating }} out of 5 stars">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                        <span>{{ number_format((float) $tour->rating, 1) }}</span>
+                                    </span>
                                 </div>
 
-                                <div class="package-rating-capsule" aria-label="{{ $tour->rating }} out of 5 stars">
-                                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                    <span class="package-rating-val">{{ number_format((float) $tour->rating, 1) }}</span>
-                                    @if ($tour->reviews_count)
-                                        <span class="package-reviews-count">({{ $tour->reviews_count }})</span>
-                                    @endif
-                                </div>
-                            </div>
-
-                            <div class="package-card-body">
-                                <span class="package-duration-pill">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                                    <span>{{ $tour->displayDuration() }}</span>
-                                </span>
-
-                                <h3 class="package-title">
-                                    <a href="{{ route('tours.show', $tour) }}">{{ $tour->title }}</a>
-                                </h3>
-
-                                @if (!empty($meta['summary']))
-                                    <p class="package-summary">{{ \Illuminate\Support\Str::limit($meta['summary'], 95) }}</p>
-                                @endif
-
-                                <div class="package-footer-bar">
-                                    <div class="package-price-wrap">
-                                        <span class="package-price-prefix">From</span>
-                                        <div class="package-price-amount">
-                                            <span class="package-currency">₹</span>
-                                            <span class="package-val">{{ number_format((float) $tour->price, 0) }}</span>
-                                            <span class="package-unit">/ Person</span>
-                                        </div>
+                                <div class="pkg-hero-content">
+                                    <div class="pkg-card-meta pkg-card-meta--light">
+                                        <span class="pkg-duration">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                            <span>{{ $tour->displayDuration() }}</span>
+                                        </span>
+                                        @if ($tour->tourType)
+                                            <span class="pkg-meta-dot" aria-hidden="true"></span>
+                                            <span class="pkg-type">{{ $tour->tourType->name }}</span>
+                                        @endif
                                     </div>
 
-                                    <a href="{{ route('tours.show', $tour) }}" class="package-book-btn" aria-label="Book {{ $tour->title }}">
-                                        <span>Book Now</span>
-                                        <span class="package-book-arrow">
-                                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
-                                        </span>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
+                                    <h3 class="pkg-hero-title">
+                                        <a href="{{ $packageUrl }}">{{ $tour->title }}</a>
+                                    </h3>
 
-                <div class="packages-bottom-bar">
-                    <a href="{{ route('tours.index') }}" class="btn btn-cyan packages-explore-all-btn">
-                        <span>Explore All Packages</span>
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
-                    </a>
+                                    @if (!empty($meta['summary']))
+                                        <p class="pkg-hero-summary">{{ $meta['summary'] }}</p>
+                                    @endif
+
+                                    <div class="pkg-card-footer pkg-card-footer--hero">
+                                        <div class="pkg-price-group">
+                                            <span class="pkg-price-label">From</span>
+                                            <div class="pkg-price-row">
+                                                <span class="pkg-currency">₹</span>
+                                                <span class="pkg-val">{{ number_format((float) $tour->price, 0) }}</span>
+                                                <span class="pkg-unit">/ Person</span>
+                                            </div>
+                                        </div>
+
+                                        <a href="{{ $packageUrl }}" class="pkg-book-link" aria-label="Book {{ $tour->title }}">
+                                            <span>Book Now</span>
+                                            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                        @else
+                            <article class="pkg-card pkg-card--compact" data-package-slug="{{ $tour->slug }}">
+                                <a href="{{ $packageUrl }}" class="pkg-compact-media" aria-label="{{ $tour->title }}">
+                                    <img src="{{ $tour->imageUrl() }}" alt="{{ $tour->title }}" loading="lazy" class="pkg-card-img">
+                                    @if ($tour->destination)
+                                        <span class="pkg-compact-dest brush-pill">{{ $tour->destination->name }}</span>
+                                    @endif
+                                    <span class="pkg-compact-rating brush-pill brush-pill--dark" aria-label="{{ $tour->rating }} out of 5 stars">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                        <span>{{ number_format((float) $tour->rating, 1) }}</span>
+                                    </span>
+                                </a>
+
+                                <div class="pkg-card-body">
+                                    <div class="pkg-card-main">
+                                        <div class="pkg-card-meta">
+                                            <span class="pkg-duration">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                                <span>{{ $tour->displayDuration() }}</span>
+                                            </span>
+                                        </div>
+
+                                        <h3 class="pkg-card-title">
+                                            <a href="{{ $packageUrl }}">{{ $tour->title }}</a>
+                                        </h3>
+                                    </div>
+
+                                    <div class="pkg-card-footer">
+                                        <div class="pkg-price-group">
+                                            <div class="pkg-price-row">
+                                                <span class="pkg-currency">₹</span>
+                                                <span class="pkg-val">{{ number_format((float) $tour->price, 0) }}</span>
+                                                <span class="pkg-unit">/ Person</span>
+                                            </div>
+                                        </div>
+
+                                        <a href="{{ $packageUrl }}" class="pkg-book-link" aria-label="Book {{ $tour->title }}">
+                                            <span>Book Now</span>
+                                            <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                        @endif
+                    @endforeach
                 </div>
             @endif
         </div>
