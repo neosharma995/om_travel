@@ -6,7 +6,7 @@
     <title>@yield('title', ($siteSettings['site_name'] ?? 'OmTravel').' — '.($siteSettings['site_tagline'] ?? 'Explore World'))</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/website.css') }}?v={{ filemtime(public_path('css/website.css')) }}">
     @if (request()->routeIs('home'))
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -35,14 +35,7 @@
                 <a href="{{ route('blog.index') }}" class="{{ request()->routeIs('blog.*') ? 'is-active' : '' }}">Blog</a>
                 <span class="top-bar-sep"></span>
                 @auth
-                    <a href="{{ auth()->user()->dashboardRoute() }}">
-                        {{ auth()->user()->isAdmin() ? 'Admin Dashboard' : 'My Dashboard' }}
-                    </a>
-                    <span class="top-bar-sep"></span>
-                    <form action="{{ route('logout') }}" method="POST" class="top-bar-logout-form">
-                        @csrf
-                        <button type="submit" class="top-bar-logout-btn">Sign Out</button>
-                    </form>
+                    <a href="{{ auth()->user()->dashboardRoute() }}">My Account</a>
                 @else
                     <a href="{{ route('login') }}">Sign In</a>
                 @endauth
@@ -73,12 +66,42 @@
 
                 <nav class="nav-menu" id="navMenu">
                     <ul class="nav-links">
-                        <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'is-active' : '' }}">Home</a></li>
-                        <li><a href="{{ route('tours.index') }}" class="{{ request()->routeIs('tours.*') ? 'is-active' : '' }}">Tours</a></li>
-                        <li><a href="{{ route('cabs.index') }}" class="{{ request()->routeIs('cabs.*') ? 'is-active' : '' }}">Cabs</a></li>
-                        <li><a href="{{ route('hotels.index') }}" class="{{ request()->routeIs('hotels.*') ? 'is-active' : '' }}">Hotels</a></li>
-                        <li><a href="{{ route('destinations.index') }}" class="{{ request()->routeIs('destinations.*') ? 'is-active' : '' }}">Destinations</a></li>
-                        <li><a href="{{ route('contact.create') }}" class="{{ request()->routeIs('contact.*') ? 'is-active' : '' }}">Contact Us</a></li>
+                        <li>
+                            <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'is-active' : '' }}">
+                                <span class="nav-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('tours.index') }}" class="{{ request()->routeIs('tours.*') ? 'is-active' : '' }}">
+                                <span class="nav-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+                                <span>Tours</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('cabs.index') }}" class="{{ request()->routeIs('cabs.*') ? 'is-active' : '' }}">
+                                <span class="nav-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14v-5l-2-5H7L5 12v5Z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg></span>
+                                <span>Cabs</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('hotels.index') }}" class="{{ request()->routeIs('hotels.*') ? 'is-active' : '' }}">
+                                <span class="nav-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14"/><path d="M3 16h18"/><path d="M7 16v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg></span>
+                                <span>Hotels</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('destinations.index') }}" class="{{ request()->routeIs('destinations.*') ? 'is-active' : '' }}">
+                                <span class="nav-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                                <span>Destinations</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('contact.create') }}" class="{{ request()->routeIs('contact.*') ? 'is-active' : '' }}">
+                                <span class="nav-item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+                                <span>Contact Us</span>
+                            </a>
+                        </li>
                     </ul>
 
                     <div class="nav-mobile-footer">
@@ -103,7 +126,7 @@
                             @endauth
                             <a href="{{ route('tours.index') }}" class="btn btn-cyan nav-book-btn">
                                 <span>Book Now</span>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                             </a>
                         </div>
                     </div>
@@ -127,7 +150,7 @@
                         </a>
                         <a href="{{ route('tours.index') }}" class="btn btn-cyan nav-book-btn">
                             <span>Book Now</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                         </a>
                     </div>
 

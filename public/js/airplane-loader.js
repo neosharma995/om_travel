@@ -65,6 +65,10 @@
     let lastFrameTime = startTime;
     let isDisposed = false;
     let isLoopRunning = false;
+    let isHeroInView = true;
+    let cloudAccum = 0;
+    let airportAccum = 0;
+    let lastCloudVw = 0;
     let rafId = null;
 
     function getContainerSize() {
@@ -219,8 +223,9 @@
             return false;
         }
         try {
-            const opts = { alpha: true, antialias: true, powerPreference: 'high-performance' };
-            return Boolean(webglCanvas.getContext('webgl2', opts) || webglCanvas.getContext('webgl', opts));
+            const probe = document.createElement('canvas');
+            const opts = { alpha: true, antialias: false, powerPreference: 'default' };
+            return Boolean(probe.getContext('webgl2', opts) || probe.getContext('webgl', opts));
         } catch (err) {
             return false;
         }
@@ -540,10 +545,30 @@
     }
 
     if (window.ResizeObserver) {
+        let lastRoW = 0;
+        let lastRoH = 0;
         const ro = new window.ResizeObserver(() => {
-            resizeAllLayers();
+            const s = getContainerSize();
+            if (s.width !== lastRoW || s.height !== lastRoH) {
+                lastRoW = s.width;
+                lastRoH = s.height;
+                resizeAllLayers();
+            }
         });
         ro.observe(overlay);
+    }
+
+    if (window.IntersectionObserver) {
+        const io = new window.IntersectionObserver((entries) => {
+            const entry = entries[0];
+            isHeroInView = Boolean(entry && entry.isIntersecting);
+            if (!isHeroInView) {
+                stopLoop();
+            } else if (!document.hidden && heroSlide.classList.contains('is-active')) {
+                startLoop();
+            }
+        }, { threshold: 0.01 });
+        io.observe(overlay);
     }
 
     function stopLoop() {
@@ -555,7 +580,7 @@
     }
 
     function startLoop() {
-        if (isDisposed || isLoopRunning || document.hidden) {
+        if (isDisposed || isLoopRunning || document.hidden || !isHeroInView) {
             return;
         }
         isLoopRunning = true;
@@ -568,7 +593,14 @@
             return;
         }
 
-        const dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+        const rawDtMs = now - lastFrameTime;
+        // Smooth ~30fps cadence over compact WebGL viewport keeps UI hover/scroll instant
+        if (rawDtMs < 32) {
+            rafId = window.requestAnimationFrame(tick);
+            return;
+        }
+
+        const dt = Math.min(rawDtMs / 1000, 0.066);
         lastFrameTime = now;
         const elapsedMs = Math.max(0, now - startTime);
         const nowSec = now * 0.001;
@@ -579,13 +611,18 @@
         const flight = sampleFlightState(elapsedMs, nowSec, vw, vh);
 
         const isSlideVisible = heroSlide.classList.contains('is-active') || heroSlide.classList.contains('is-outgoing');
-        if (isSlideVisible) {
-            if (cloudController) {
-                cloudController.update(dt, nowSec);
+        if (isSlideVisible && isHeroInView) {
+            cloudAccum += dt;
+            if (cloudController && (cloudAccum >= 0.10 || vw !== lastCloudVw)) {
+                cloudController.update(cloudAccum, nowSec);
+                cloudAccum = 0;
+                lastCloudVw = vw;
             }
 
-            if (shadowController) {
+            airportAccum += dt;
+            if (shadowController && airportAccum >= 0.05) {
                 shadowController.update(flight, vw, nowSec);
+                airportAccum = 0;
             }
 
             if (rotorWashController) {
@@ -656,15 +693,15 @@
         }
 
         let { width, height } = getSize();
-        let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        let dpr = 0.4;
 
         const resize = () => {
             const s = getSize();
             width = s.width;
             height = s.height;
-            dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-            canvas.width = Math.round(width * dpr);
-            canvas.height = Math.round(height * dpr);
+            dpr = 0.4;
+            canvas.width = Math.max(1, Math.round(width * dpr));
+            canvas.height = Math.max(1, Math.round(height * dpr));
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         };
 
@@ -780,25 +817,35 @@
         }
 
         let { width, height } = getSize();
-        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let dpr = 0.4;
 
         const resize = () => {
             const s = getSize();
             width = s.width;
             height = s.height;
-            dpr = Math.min(window.devicePixelRatio || 1, 2);
-            canvas.width = Math.round(width * dpr);
-            canvas.height = Math.round(height * dpr);
+            dpr = 0.4;
+            canvas.width = Math.max(1, Math.round(width * dpr));
+            canvas.height = Math.max(1, Math.round(height * dpr));
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         };
 
         resize();
         window.addEventListener('resize', resize, { passive: true });
 
-        // Pre-cached radial glow textures (zero per-frame allocations)
+        // Pre-cached radial glow textures & ground shadow sprite (zero per-frame allocations)
         const whiteGlow = createLedGlowSprite(220, 240, 255);
         const blueGlow = createLedGlowSprite(115, 210, 255);
         const greenGlow = createLedGlowSprite(72, 238, 160);
+        const contactShadowSprite = document.createElement('canvas');
+        contactShadowSprite.width = 128;
+        contactShadowSprite.height = 64;
+        const csCtx = contactShadowSprite.getContext('2d');
+        const csGrad = csCtx.createRadialGradient(64, 32, 5, 64, 32, 62);
+        csGrad.addColorStop(0, 'rgba(10, 14, 16, 1)');
+        csGrad.addColorStop(0.55, 'rgba(12, 16, 18, 0.42)');
+        csGrad.addColorStop(1, 'rgba(12, 16, 18, 0)');
+        csCtx.fillStyle = csGrad;
+        csCtx.fillRect(0, 0, 128, 64);
 
         // 12 fixed aviation perimeter fixtures around the circular helipad rim
         // Green approach guidance markers face the left arrival/departure sector & right axis
@@ -818,17 +865,33 @@
             });
         }
 
+        let prevDirtyBox = null;
+
         return {
             resize,
             update(flight, vw, nowSec) {
-                ctx.clearRect(0, 0, width, height);
+                if (prevDirtyBox) {
+                    ctx.clearRect(prevDirtyBox.x, prevDirtyBox.y, prevDirtyBox.w, prevDirtyBox.h);
+                } else {
+                    ctx.clearRect(0, 0, width, height);
+                }
 
                 const uiScale = Math.max(0.68, Math.min(1.25, vw / 1280));
                 const t = typeof nowSec === 'number' ? nowSec : 0;
 
                 // 1. Fixed Helipad Perimeter & Approach Guidance Lights (independent of helicopter)
                 const ellipse = flight && flight.helipadEllipse;
+                let minX = width;
+                let minY = height;
+                let maxX = 0;
+                let maxY = 0;
+
                 if (ellipse) {
+                    minX = Math.max(0, Math.floor(ellipse.cx - ellipse.rx * 1.15 - 32));
+                    minY = Math.max(0, Math.floor(ellipse.cy - ellipse.ry * 1.6 - 32));
+                    maxX = Math.min(width, Math.ceil(ellipse.cx + ellipse.rx * 1.15 + 32));
+                    maxY = Math.min(height, Math.ceil(ellipse.cy + ellipse.ry * 1.6 + 32));
+
                     const approachPulse = 0.5 + 0.5 * Math.sin(t * 2.6);
                     for (let i = 0; i < padLights.length; i++) {
                         const lgt = padLights[i];
@@ -869,6 +932,9 @@
 
                 // 2. Real-Time Helicopter Contact Shadow on Ground Pad
                 if (!flight || flight.shadowAlpha <= 0.01) {
+                    if (maxX > minX && maxY > minY) {
+                        prevDirtyBox = { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+                    }
                     return;
                 }
 
@@ -879,18 +945,17 @@
                 const sx = lerp(flight.helipadX, flight.screenX, 0.35) + 10 * uiScale;
                 const sy = flight.helipadY + 4 * uiScale;
 
-                ctx.save();
-                ctx.translate(sx, sy);
-                const sGrad = ctx.createRadialGradient(0, 0, rx * 0.08, 0, 0, rx);
-                sGrad.addColorStop(0, `rgba(10, 14, 16, ${flight.shadowAlpha})`);
-                sGrad.addColorStop(0.55, `rgba(12, 16, 18, ${flight.shadowAlpha * 0.42})`);
-                sGrad.addColorStop(1, 'rgba(12, 16, 18, 0)');
-                ctx.fillStyle = sGrad;
-                ctx.scale(1, ry / rx);
-                ctx.beginPath();
-                ctx.arc(0, 0, rx, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
+                minX = Math.min(minX, Math.max(0, Math.floor(sx - rx - 4)));
+                minY = Math.min(minY, Math.max(0, Math.floor(sy - ry - 4)));
+                maxX = Math.max(maxX, Math.min(width, Math.ceil(sx + rx + 4)));
+                maxY = Math.max(maxY, Math.min(height, Math.ceil(sy + ry + 4)));
+                prevDirtyBox = maxX > minX && maxY > minY
+                    ? { x: minX, y: minY, w: maxX - minX, h: maxY - minY }
+                    : null;
+
+                ctx.globalAlpha = clamp01(flight.shadowAlpha);
+                ctx.drawImage(contactShadowSprite, sx - rx, sy - ry, rx * 2, ry * 2);
+                ctx.globalAlpha = 1;
             },
             dispose() {
                 window.removeEventListener('resize', resize);
@@ -911,15 +976,15 @@
         }
 
         let { width, height } = getSize();
-        let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        let dpr = 0.4;
 
         const resize = () => {
             const s = getSize();
             width = s.width;
             height = s.height;
-            dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-            canvas.width = Math.round(width * dpr);
-            canvas.height = Math.round(height * dpr);
+            dpr = 0.4;
+            canvas.width = Math.max(1, Math.round(width * dpr));
+            canvas.height = Math.max(1, Math.round(height * dpr));
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         };
 
@@ -939,19 +1004,39 @@
 
         const dustParticles = [];
         let spawnCarry = 0;
+        let isWashDirty = false;
+        let prevWashDirtyBox = null;
+
+        const clearDirtyWash = () => {
+            if (!isWashDirty) {
+                return;
+            }
+            if (prevWashDirtyBox) {
+                ctx.clearRect(prevWashDirtyBox.x, prevWashDirtyBox.y, prevWashDirtyBox.w, prevWashDirtyBox.h);
+            } else {
+                ctx.clearRect(0, 0, width, height);
+            }
+            prevWashDirtyBox = null;
+            isWashDirty = false;
+        };
 
         return {
             resize,
             reset() {
                 dustParticles.length = 0;
                 spawnCarry = 0;
-                ctx.clearRect(0, 0, width, height);
+                clearDirtyWash();
             },
             update(dt, nowSec, flight, vw) {
-                ctx.clearRect(0, 0, width, height);
-
-                const uiScale = Math.max(0.66, Math.min(1.22, vw / 1280));
                 const wash = flight.downwashIntensity;
+                if (wash <= 0.08 && dustParticles.length === 0) {
+                    clearDirtyWash();
+                    return;
+                }
+
+                clearDirtyWash();
+                isWashDirty = true;
+                const uiScale = Math.max(0.66, Math.min(1.22, vw / 1280));
                 const padX = flight.helipadX;
                 const padY = flight.helipadY;
                 const padRx = 152 * uiScale;
@@ -981,6 +1066,11 @@
                     }
                 }
 
+                let minX = width;
+                let minY = height;
+                let maxX = 0;
+                let maxY = 0;
+
                 for (let i = dustParticles.length - 1; i >= 0; i--) {
                     const p = dustParticles[i];
                     p.age += dt;
@@ -1000,11 +1090,18 @@
                     const alpha = p.peakAlpha * smoothstep(0, 0.14, frac) * (1 - Math.pow(frac, 1.3));
 
                     if (alpha > 0.002) {
+                        minX = Math.min(minX, Math.max(0, Math.floor(p.x - rx - 2)));
+                        minY = Math.min(minY, Math.max(0, Math.floor(p.y - ry - 2)));
+                        maxX = Math.max(maxX, Math.min(width, Math.ceil(p.x + rx + 2)));
+                        maxY = Math.max(maxY, Math.min(height, Math.ceil(p.y + ry + 2)));
                         ctx.globalAlpha = alpha;
                         ctx.drawImage(dustSprite, p.x - rx, p.y - ry, rx * 2, ry * 2);
                     }
                 }
                 ctx.globalAlpha = 1;
+                prevWashDirtyBox = maxX > minX && maxY > minY
+                    ? { x: minX, y: minY, w: maxX - minX, h: maxY - minY }
+                    : null;
             },
             dispose() {
                 dustParticles.length = 0;
@@ -1032,73 +1129,57 @@
         }
     }
 
-    function createSkyEnvironmentTexture(THREE) {
-        const c = document.createElement('canvas');
-        c.width = 512;
-        c.height = 256;
-        const ctx = c.getContext('2d');
-
-        const grad = ctx.createLinearGradient(0, 0, 0, c.height);
-        grad.addColorStop(0.0, '#4E97D4');
-        grad.addColorStop(0.35, '#9BD1F2');
-        grad.addColorStop(0.49, '#F4F9FD');
-        grad.addColorStop(0.54, '#839D6F');
-        grad.addColorStop(0.75, '#4F6D45');
-        grad.addColorStop(1.0, '#364A32');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, c.width, c.height);
-
-        const sunGrad = ctx.createRadialGradient(130, 74, 4, 130, 74, 90);
-        sunGrad.addColorStop(0, 'rgba(255, 250, 224, 1)');
-        sunGrad.addColorStop(0.35, 'rgba(255, 240, 196, 0.55)');
-        sunGrad.addColorStop(1, 'rgba(255, 240, 196, 0)');
-        ctx.fillStyle = sunGrad;
-        ctx.fillRect(0, 0, c.width, c.height * 0.55);
-
-        const tex = new THREE.CanvasTexture(c);
-        tex.mapping = THREE.EquirectangularReflectionMapping;
-        applySRGB(THREE, tex, false);
-        return tex;
-    }
-
     function createGltfHelicopterRenderer(canvas, glbUrl, getSize) {
         const THREE = window.THREE;
         const renderer = new THREE.WebGLRenderer({
             canvas,
             alpha: true,
             antialias: true,
-            powerPreference: 'high-performance',
+            stencil: false,
+            powerPreference: 'default',
         });
 
         let { width, height } = getSize();
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-        renderer.setSize(width, height, false);
+        const getTargetScreenWidthRatio = (w) => {
+            if (w >= 1024) {
+                return 0.21;
+            }
+            if (w >= 768) {
+                return 0.23;
+            }
+            return 0.28;
+        };
+
+        const computeBoxDims = (w, h) => {
+            const ratio = getTargetScreenWidthRatio(w);
+            const bw = Math.min(w, Math.max(260, Math.ceil(w * ratio * 1.55 + 110)));
+            const bh = Math.min(h, Math.max(190, Math.ceil(bw * 0.62)));
+            return { bw, bh };
+        };
+
+        let { bw: boxW, bh: boxH } = computeBoxDims(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setSize(boxW, boxH, true);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.08;
         applySRGB(THREE, renderer, true);
 
         const scene = new THREE.Scene();
 
-        const pmrem = new THREE.PMREMGenerator(renderer);
-        const envTexture = createSkyEnvironmentTexture(THREE);
-        const envRT = pmrem.fromEquirectangular(envTexture);
-        scene.environment = envRT.texture;
-        envTexture.dispose();
-        pmrem.dispose();
-
         const FOV = 35;
         const CAM_Z = 12;
         const camera = new THREE.PerspectiveCamera(FOV, width / height, 0.1, 80);
         camera.position.set(0, 0, CAM_Z);
 
-        const hemiLight = new THREE.HemisphereLight(0xf6fbff, 0x5c724c, 1.15);
+        // Crisp 3-light outdoor PBR rig rendered strictly on compact floating box
+        const hemiLight = new THREE.HemisphereLight(0xf6fbff, 0x5c724c, 1.38);
         scene.add(hemiLight);
 
         const sunLight = new THREE.DirectionalLight(0xfff4dc, 2.35);
         sunLight.position.set(-9, 10, 8);
         scene.add(sunLight);
 
-        const rimLight = new THREE.DirectionalLight(0xcbe8fa, 0.8);
+        const rimLight = new THREE.DirectionalLight(0xcbe8fa, 0.85);
         rimLight.position.set(8, -2, -5);
         scene.add(rimLight);
 
@@ -1155,15 +1236,13 @@
                                 mat.opacity = 0.56;
                                 mat.roughness = 0.08;
                                 mat.metalness = 0.22;
-                                mat.envMapIntensity = 1.85;
                                 mat.depthWrite = false;
                             } else {
-                                mat.envMapIntensity = 1.18;
                                 if (typeof mat.roughness === 'number') {
-                                    mat.roughness = Math.max(mat.roughness, 0.24);
+                                    mat.roughness = Math.max(mat.roughness, 0.28);
                                 }
                                 if (typeof mat.metalness === 'number') {
-                                    mat.metalness = Math.min(mat.metalness, 0.18);
+                                    mat.metalness = Math.min(mat.metalness, 0.14);
                                 }
                             }
                             mat.userData = mat.userData || {};
@@ -1178,7 +1257,6 @@
                         mainRotor.traverse((mNode) => {
                             if (mNode.isMesh && mNode.material) {
                                 mNode.material.roughness = 0.42;
-                                mNode.material.envMapIntensity = 0.95;
                             }
                         });
                     }
@@ -1192,7 +1270,6 @@
                             color: 0x323b44,
                             roughness: 0.36,
                             metalness: 0.22,
-                            envMapIntensity: 1.05,
                         });
                         tailBladeMat.userData = { baseOpacity: 1, baseTransparent: false };
                         trackedMaterials.push(tailBladeMat);
@@ -1201,7 +1278,6 @@
                             color: 0xf4c430,
                             roughness: 0.32,
                             metalness: 0.10,
-                            envMapIntensity: 1.05,
                         });
                         tailTipMat.userData = { baseOpacity: 1, baseTransparent: false };
                         trackedMaterials.push(tailTipMat);
@@ -1227,7 +1303,6 @@
                             color: 0x454f59,
                             roughness: 0.28,
                             metalness: 0.55,
-                            envMapIntensity: 1.35,
                         });
                         spinnerMat.userData = { baseOpacity: 1, baseTransparent: false };
                         trackedMaterials.push(spinnerMat);
@@ -1392,35 +1467,38 @@
                         const s = getSize();
                         width = s.width;
                         height = s.height;
-                        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-                        renderer.setSize(width, height, false);
+                        const nextDims = computeBoxDims(width, height);
+                        boxW = nextDims.bw;
+                        boxH = nextDims.bh;
+                        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+                        renderer.setSize(boxW, boxH, true);
                         camera.aspect = width / height;
+                        camera.clearViewOffset();
                         camera.updateProjectionMatrix();
                     };
 
                     window.addEventListener('resize', handleResize, { passive: true });
 
-                    const getTargetScreenWidthRatio = () => {
-                        if (width >= 1024) {
-                            return 0.21;
-                        }
-                        if (width >= 768) {
-                            return 0.23;
-                        }
-                        return 0.28;
-                    };
-
                     const fovRad = THREE.MathUtils.degToRad(FOV);
+                    let wasVisible = true;
 
                     resolve({
                         resize: handleResize,
                         update(flight, dt) {
                             if (flight.hasDisappeared || flight.opacity <= 0.01) {
-                                flightRig.visible = false;
-                                renderer.clear();
+                                if (wasVisible) {
+                                    flightRig.visible = false;
+                                    canvas.style.opacity = '0';
+                                    renderer.clear();
+                                    wasVisible = false;
+                                }
                                 return;
                             }
 
+                            if (!wasVisible) {
+                                canvas.style.opacity = '1';
+                            }
+                            wasVisible = true;
                             flightRig.visible = true;
 
                             const aspect = width / Math.max(1, height);
@@ -1429,8 +1507,9 @@
                             const halfW = halfH * aspect;
 
                             // GLB full length is ~11.0m (rotor-to-tail span ~12.27m)
+                            const ratio = getTargetScreenWidthRatio(width);
                             const baseHalfW = CAM_Z * Math.tan(fovRad / 2) * aspect;
-                            const baseWorldSpan = baseHalfW * 2 * getTargetScreenWidthRatio();
+                            const baseWorldSpan = baseHalfW * 2 * ratio;
                             const finalScale = (baseWorldSpan / 11.4) * flight.depthScale;
                             flightRig.scale.setScalar(finalScale);
 
@@ -1484,11 +1563,17 @@
                                 mat.opacity = mat.userData.baseOpacity * flight.opacity;
                             }
 
+                            // Track helicopter with compact floating WebGL sub-canvas so it never overlaps navbar/UI or lags hover
+                            const centerY = flight.screenY - width * ratio * flight.depthScale * 0.14;
+                            const boxLeft = Math.round(flight.screenX - boxW * 0.5);
+                            const boxTop = Math.round(centerY - boxH * 0.5);
+
+                            canvas.style.transform = `translate3d(${boxLeft}px, ${boxTop}px, 0)`;
+                            camera.setViewOffset(width, height, boxLeft, boxTop, boxW, boxH);
                             renderer.render(scene, camera);
                         },
                         dispose() {
                             window.removeEventListener('resize', handleResize);
-                            envRT.dispose();
                             beaconGlowTex.dispose();
                             scene.traverse((obj) => {
                                 if (obj.geometry) {

@@ -2,6 +2,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initStickyHeader();
     initMobileNav();
     initHeroSlider();
+    initHeroMountainParallax();
+    initHeroSearchTabs();
     initDestinationCoverflow();
     initCategorySlider();
     initSectionDots('guidesGrid', 'guideDots', 4);
@@ -162,6 +164,24 @@ function initHeroSlider() {
         });
     });
 
+    const dotsDrawer = document.getElementById('heroDotsDrawer');
+    const dotsHandle = document.getElementById('heroDotsHandle');
+    if (dotsDrawer && dotsHandle) {
+        dotsHandle.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = dotsDrawer.classList.toggle('is-open');
+            dotsHandle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!dotsDrawer.contains(e.target)) {
+                dotsDrawer.classList.remove('is-open');
+                dotsHandle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
+
     // Keyboard navigation
     slider.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowLeft') {
@@ -205,6 +225,107 @@ function initHeroSlider() {
     // Initialize first slide and keep stationary until manual interaction
     updateSlide(0);
     resetProgress();
+}
+
+function initHeroSearchTabs() {
+    const form = document.getElementById('heroSearchForm');
+    const tabs = Array.from(document.querySelectorAll('.search-tab-btn[data-search-tab]'));
+    const panels = Array.from(document.querySelectorAll('.hero-search-panels[data-search-panel]'));
+    const quickRadios = Array.from(document.querySelectorAll('.search-radio-pill[data-quick-tab]'));
+    const metaHint = document.getElementById('heroSearchMetaHint');
+
+    if (!form || !tabs.length || !panels.length) {
+        return;
+    }
+
+    const metaLabels = {
+        tours: 'Himalayan Departures',
+        hotels: 'Verified Mountain Stays',
+        cabs: 'Private Chauffeur Fleet',
+    };
+
+    const setActiveTab = (tabName) => {
+        const activeTab = tabs.find((btn) => btn.getAttribute('data-search-tab') === tabName);
+        if (!activeTab) {
+            return;
+        }
+
+        const actionUrl = activeTab.getAttribute('data-action');
+        if (actionUrl) {
+            form.setAttribute('action', actionUrl);
+        }
+
+        tabs.forEach((btn) => {
+            const isMatch = btn === activeTab;
+            btn.classList.toggle('is-active', isMatch);
+            btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+
+        panels.forEach((panel) => {
+            const isMatch = panel.getAttribute('data-search-panel') === tabName;
+            panel.hidden = !isMatch;
+            panel.querySelectorAll('select, input').forEach((control) => {
+                control.disabled = !isMatch;
+            });
+        });
+
+        quickRadios.forEach((pill) => {
+            const isMatch = pill.getAttribute('data-quick-tab') === tabName;
+            pill.hidden = !isMatch;
+        });
+
+        if (metaHint && metaLabels[tabName]) {
+            const labelEl = metaHint.querySelector('span');
+            if (labelEl) {
+                labelEl.textContent = metaLabels[tabName];
+            }
+            if (actionUrl) {
+                metaHint.setAttribute('href', actionUrl);
+            }
+        }
+    };
+
+    tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const tabName = btn.getAttribute('data-search-tab');
+            if (tabName) {
+                setActiveTab(tabName);
+            }
+        });
+    });
+
+    quickRadios.forEach((pill) => {
+        pill.addEventListener('click', () => {
+            const tabName = pill.getAttribute('data-quick-tab');
+            const targetSelector = pill.getAttribute('data-quick-target');
+            const targetValue = pill.getAttribute('data-quick-value') ?? '';
+            const targetSelect = targetSelector ? document.querySelector(targetSelector) : null;
+
+            if (targetSelect) {
+                targetSelect.value = targetValue;
+            }
+
+            quickRadios
+                .filter((item) => item.getAttribute('data-quick-tab') === tabName)
+                .forEach((item) => item.classList.toggle('is-active', item === pill));
+        });
+    });
+
+    // Keep quick radio pills synchronized when user edits dropdown directly
+    const syncedSelectors = ['#hero-duration', '#hero-hotel-rating', '#hero-cab-seats'];
+    syncedSelectors.forEach((selector) => {
+        const selectEl = document.querySelector(selector);
+        if (!selectEl) {
+            return;
+        }
+        selectEl.addEventListener('change', () => {
+            quickRadios
+                .filter((pill) => pill.getAttribute('data-quick-target') === selector)
+                .forEach((pill) => {
+                    pill.classList.toggle('is-active', (pill.getAttribute('data-quick-value') ?? '') === selectEl.value);
+                });
+        });
+    });
 }
 
 function initMobileNav() {
@@ -333,6 +454,8 @@ function initCategorySlider() {
     const viewport = slider.querySelector('.category-slider-viewport');
     const track = slider.querySelector('.category-slider-track');
     const dotsWrap = document.getElementById('categorySliderDots');
+    const prevBtn = document.getElementById('categoryPrevBtn');
+    const nextBtn = document.getElementById('categoryNextBtn');
     if (!viewport || !track) {
         return;
     }
@@ -343,12 +466,13 @@ function initCategorySlider() {
         return;
     }
 
-    // Clone slides for seamless infinite loop
+    // Clone slides in exact sequential order for seamless infinite loop
+    const firstOriginal = originalSlides[0];
     const CLONE_COUNT = Math.min(6, totalOriginal);
     for (let i = totalOriginal - CLONE_COUNT; i < totalOriginal; i++) {
         const clone = originalSlides[i].cloneNode(true);
         clone.classList.add('is-clone');
-        track.insertBefore(clone, track.firstChild);
+        track.insertBefore(clone, firstOriginal);
     }
     for (let i = 0; i < CLONE_COUNT; i++) {
         const clone = originalSlides[i].cloneNode(true);
@@ -361,18 +485,24 @@ function initCategorySlider() {
     let autoplayTimer = null;
     let isDragging = false;
     let dragged = false;
+    let suppressNextClick = false;
     let startX = 0;
     let currentDragX = 0;
-    const interval = parseInt(slider.getAttribute('data-interval'), 10) || 4000;
+    const interval = parseInt(slider.getAttribute('data-interval'), 10) || 4500;
+
+    // Prevent browser native HTML5 anchor/image drag from hijacking clicks
+    track.addEventListener('dragstart', (e) => {
+        e.preventDefault();
+    });
 
     const getSlotWidth = () => {
         if (allSlides.length === 0) {
-            return 264;
+            return 290;
         }
         const rect = allSlides[0].getBoundingClientRect();
         const style = window.getComputedStyle(allSlides[0]);
-        const mr = parseFloat(style.marginRight) || 44;
-        return (rect.width || 220) + mr;
+        const mr = parseFloat(style.marginRight) || 34;
+        return (rect.width || 256) + mr;
     };
 
     const updateDots = () => {
@@ -394,6 +524,9 @@ function initCategorySlider() {
 
         if (animate) {
             track.style.transition = 'transform 0.65s cubic-bezier(0.2, 0.9, 0.3, 1)';
+            if (typeof startWheelSync === 'function') {
+                startWheelSync(720);
+            }
         } else {
             track.style.transition = 'none';
         }
@@ -437,28 +570,33 @@ function initCategorySlider() {
         }
     }
 
-    // Click on slide to center it
-    allSlides.forEach((slide, idx) => {
-        const links = slide.querySelectorAll('a');
-        links.forEach((link) => {
-            link.addEventListener('click', (e) => {
-                if (dragged) {
-                    e.preventDefault();
-                    return;
-                }
-                if (idx !== currentIndex) {
-                    e.preventDefault();
-                    goTo(idx);
-                    startAutoplay();
-                }
-            });
+    if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+            goTo(currentIndex - 1);
+            startAutoplay();
         });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            goTo(currentIndex + 1);
+            startAutoplay();
+        });
+    }
+
+    // Allow clicking any category card directly unless the user actually dragged
+    track.addEventListener('click', (e) => {
+        if (suppressNextClick) {
+            e.preventDefault();
+            suppressNextClick = false;
+        }
     });
 
     // Touch & Mouse Drag
     const onPointerDown = (clientX) => {
         isDragging = true;
         dragged = false;
+        suppressNextClick = false;
         startX = clientX;
         currentDragX = clientX;
         track.classList.add('is-dragging');
@@ -470,7 +608,7 @@ function initCategorySlider() {
             return;
         }
         const deltaX = clientX - startX;
-        if (Math.abs(deltaX) > 6) {
+        if (Math.abs(deltaX) > 8) {
             dragged = true;
         }
 
@@ -488,14 +626,22 @@ function initCategorySlider() {
         isDragging = false;
         track.classList.remove('is-dragging');
 
+        if (dragged) {
+            suppressNextClick = true;
+            window.setTimeout(() => {
+                suppressNextClick = false;
+            }, 60);
+        }
+
         const deltaX = currentDragX - startX;
         if (deltaX < -45) {
             goTo(currentIndex + 1);
         } else if (deltaX > 45) {
             goTo(currentIndex - 1);
-        } else {
+        } else if (dragged) {
             goTo(currentIndex);
         }
+        dragged = false;
         startAutoplay();
     };
 
@@ -569,42 +715,74 @@ function initCategorySlider() {
         }
     });
 
+    // ==============================================================
+    // EXACT TOURM THEME CURVED WHEEL ALGORITHM (batched, on-demand only)
+    // ==============================================================
+    const multiplier = { translate: 0.075, rotate: 0.0085 };
+    const wheelCards = Array.from(track.querySelectorAll('.category-card.single'));
+    let wheelRafId = null;
+    let wheelStopAt = 0;
+
+    function calculateWheel() {
+        const centerX = window.innerWidth * 0.5;
+        const measurements = wheelCards.map((card) => {
+            const rect = card.getBoundingClientRect();
+            return { x: rect.x, width: rect.width };
+        });
+
+        for (let i = 0; i < wheelCards.length; i++) {
+            const card = wheelCards[i];
+            const m = measurements[i];
+            const r = centerX - (m.x + m.width * 0.5);
+            let ty = Math.abs(r) * multiplier.translate - m.width * multiplier.translate;
+            if (ty < 0) {
+                ty = 0;
+            }
+            const transformOrigin = r < 0 ? 'left top' : 'right top';
+            card.style.transform = `translate(0, ${ty.toFixed(2)}px) rotate(${(-r * multiplier.rotate).toFixed(2)}deg)`;
+            if (card.style.transformOrigin !== transformOrigin) {
+                card.style.transformOrigin = transformOrigin;
+            }
+        }
+    }
+
+    function wheelTick(now) {
+        wheelRafId = null;
+        calculateWheel();
+        if (isDragging || now < wheelStopAt) {
+            wheelRafId = window.requestAnimationFrame(wheelTick);
+        }
+    }
+
+    function startWheelSync(durationMs = 720) {
+        wheelStopAt = Math.max(wheelStopAt, performance.now() + durationMs);
+        if (wheelRafId === null) {
+            wheelRafId = window.requestAnimationFrame(wheelTick);
+        }
+    }
+
+    viewport.addEventListener('mousedown', () => startWheelSync(300));
+    viewport.addEventListener('touchstart', () => startWheelSync(300), { passive: true });
+    window.addEventListener('mousemove', () => {
+        if (isDragging && wheelRafId === null) {
+            startWheelSync(150);
+        }
+    }, { passive: true });
+    window.addEventListener('mouseup', () => startWheelSync(720), { passive: true });
+    window.addEventListener('touchend', () => startWheelSync(720), { passive: true });
+
     let resizeTimer = null;
     window.addEventListener('resize', () => {
         window.clearTimeout(resizeTimer);
         resizeTimer = window.setTimeout(() => {
             updateTrackPosition(false);
+            calculateWheel();
         }, 100);
     });
 
     updateTrackPosition(false);
+    calculateWheel();
     startAutoplay();
-
-    // ==============================================================
-    // EXACT TOURM THEME CURVED WHEEL ALGORITHM
-    // ==============================================================
-    const multiplier = { translate: 0.1, rotate: 0.01 };
-    function calculateWheel() {
-        const cards = track.querySelectorAll('.category-card.single');
-        const centerX = window.innerWidth * 0.5;
-        cards.forEach((card) => {
-            const rect = card.getBoundingClientRect();
-            const r = centerX - (rect.x + rect.width * 0.5);
-            let ty = Math.abs(r) * multiplier.translate - rect.width * multiplier.translate;
-            if (ty < 0) {
-                ty = 0;
-            }
-            const transformOrigin = r < 0 ? 'left top' : 'right top';
-            card.style.transform = `translate(0, ${ty}px) rotate(${-r * multiplier.rotate}deg)`;
-            card.style.transformOrigin = transformOrigin;
-        });
-    }
-
-    function raf() {
-        requestAnimationFrame(raf);
-        calculateWheel();
-    }
-    raf();
 }
 
 function initSectionDots(containerId, dotsId, pageSize) {
@@ -1041,6 +1219,58 @@ function initTourBookingGuestCalc() {
     cabSelect?.addEventListener('change', updateTotal);
     hotelSelect?.addEventListener('change', updateTotal);
     updateTotal();
+}
+
+function initHeroMountainParallax() {
+    const mountainImg = document.querySelector('.hero-mountain-divider img');
+    const heroSection = document.getElementById('heroSlider') || document.querySelector('.hero-section');
+    if (!mountainImg || !heroSection) {
+        return;
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        mountainImg.style.setProperty('--mountain-parallax-y', '0px');
+        return;
+    }
+
+    let currentY = 0;
+    let targetY = 0;
+    let rafId = null;
+
+    const updateTarget = () => {
+        const scrollY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+        const heroHeight = Math.max(heroSection.offsetHeight || 620, 420);
+        const progress = Math.min(scrollY / heroHeight, 1.35);
+        const maxShift = window.innerWidth <= 768 ? 28 : 48;
+        targetY = -(progress * maxShift);
+    };
+
+    const step = () => {
+        const delta = targetY - currentY;
+        if (Math.abs(delta) < 0.08) {
+            currentY = targetY;
+            mountainImg.style.setProperty('--mountain-parallax-y', `${currentY.toFixed(2)}px`);
+            rafId = null;
+            return;
+        }
+        currentY += delta * 0.14;
+        mountainImg.style.setProperty('--mountain-parallax-y', `${currentY.toFixed(2)}px`);
+        rafId = window.requestAnimationFrame(step);
+    };
+
+    const scheduleStep = () => {
+        updateTarget();
+        if (rafId === null) {
+            rafId = window.requestAnimationFrame(step);
+        }
+    };
+
+    updateTarget();
+    currentY = targetY;
+    mountainImg.style.setProperty('--mountain-parallax-y', `${currentY.toFixed(2)}px`);
+
+    window.addEventListener('scroll', scheduleStep, { passive: true });
+    window.addEventListener('resize', scheduleStep, { passive: true });
 }
 
 

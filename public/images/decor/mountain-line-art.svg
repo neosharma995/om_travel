@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" fill="none">
+  <g stroke="#113D48" stroke-linecap="round" stroke-linejoin="round" opacity="0.14">
+    <!-- Far Left Foothill Range -->
+    <path d="M18 338 L92 272 L138 296 L214 218 L278 274 L338 232" stroke-width="1.35"/>
+    <path d="M92 272 L106 312 L138 296" stroke-width="1"/>
+    <path d="M214 218 L196 292 L244 268 L278 274" stroke-width="1.1"/>
+    <!-- Central Towering Summit Behind Travelers -->
+    <path d="M254 294 L374 176 L422 214 L548 34 L636 168 L698 118 L818 278 L866 238 L912 296" stroke-width="1.6"/>
+    <!-- Interior Ridge Facets & Geological Contours -->
+    <path d="M548 34 L518 148 L566 226 L530 296" stroke-width="1.15"/>
+    <path d="M548 34 L596 154 L636 168" stroke-width="1.05"/>
+    <path d="M374 176 L354 252 L422 214" stroke-width="1.1"/>
+    <path d="M698 118 L668 214 L734 258 L818 278" stroke-width="1.1"/>
+    <path d="M466 150 L518 148 L486 218" stroke-width="0.95"/>
+    <path d="M770 214 L734 258 L788 294" stroke-width="0.95"/>
+    <!-- Foreground Lower Ridge Lines -->
+    <path d="M140 368 L286 266 L392 318 L478 248 L588 328" stroke-width="1.2"/>
+    <path d="M642 324 L748 244 L896 346" stroke-width="1.2"/>
+  </g>
+</svg>

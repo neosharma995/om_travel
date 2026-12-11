@@ -177,10 +177,7 @@
                                     <div class="photo-card-action">
                                         <span class="photo-action-hint">
                                             <span>Full Resolution</span>
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="12" height="12">
-                                                <line x1="5" y1="12" x2="19" y2="12"/>
-                                                <polyline points="12 5 19 12 12 19"/>
-                                            </svg>
+                                            <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                                         </span>
                                     </div>
                                 </div>
@@ -200,7 +197,7 @@
                 <div class="gallery-cta-actions">
                     <a href="{{ route('tours.index') }}" class="btn btn-cyan gallery-cta-primary">
                         <span>Explore Tour Packages</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                     </a>
                     <a href="{{ route('destinations.index') }}" class="btn btn-outline-white gallery-cta-secondary">
                         <span>Browse Destinations</span>

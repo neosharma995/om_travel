@@ -24,6 +24,8 @@
 html {
     margin: 0;
     padding: 0;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 body {
@@ -35,6 +37,13 @@ body {
     color: var(--pl-text);
     background: var(--pl-bg);
     overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
 }
 
 a {
@@ -290,13 +299,7 @@ body.is-placements-home .pl-header.is-scrolled,
     white-space: nowrap;
 }
 
-.pl-btn:hover {
-    
-}
 
-.pl-header .pl-btn:hover {
-    
-}
 
 .pl-btn-primary {
     background: var(--pl-teal);

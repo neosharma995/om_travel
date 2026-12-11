@@ -264,7 +264,7 @@
 
                             <button type="submit" class="btn btn-cyan tour-booking-submit-btn">
                                 <span>Request Room Reservation</span>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                             </button>
                         </form>
                     </div>
@@ -277,7 +277,7 @@
         <section class="page-section tours-discovery-section" style="padding-top: 20px;">
             <div class="container">
                 <div class="section-header" style="margin-bottom: 24px;">
-                    <span class="section-eyebrow">More Properties</span>
+                    <span class="section-script">More Properties</span>
                     <h2>Explore Other Stays Across Himachal</h2>
                 </div>
                 <div class="tours-grid-catalog tours-grid-3">
@@ -302,7 +302,7 @@
                                     </div>
                                     <a href="{{ route('hotels.show', $rel) }}" class="btn btn-outline-soft btn-tour-book">
                                         <span>View Stay</span>
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                                     </a>
                                 </div>
                             </div>

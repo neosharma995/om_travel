@@ -3,9 +3,6 @@
 @section('content')
     @php
         $heroBg = \App\Support\MediaUrl::resolve($siteSettings['hero_image'] ?? null, '/images/himachal/manali.jpg');
-        $aboutImg1 = \App\Support\MediaUrl::resolve($siteSettings['about_image_1'] ?? null, '/images/himachal/about-1.jpg');
-        $aboutImg2 = \App\Support\MediaUrl::resolve($siteSettings['about_image_2'] ?? null, '/images/himachal/about-2.jpg');
-        $aboutImg3 = \App\Support\MediaUrl::resolve($siteSettings['about_image_3'] ?? null, '/images/himachal/about-3.jpg');
 
         $heroSlides = [
             [
@@ -65,11 +62,7 @@
                     <div class="hero-overlay"></div>
                     <div class="container hero-slide-container">
                         <div class="hero-content">
-                            <div class="hero-kicker">
-                                <span class="hero-kicker-line"></span>
-                                <span class="hero-kicker-text">DISCOVER THE WORLD</span>
-                            </div>
-                            <span class="hero-script">{{ $slide['subtitle'] }}</span>
+                            <span class="hero-script">{{ $slide['subtitle'] ?: 'Begin Your Journey' }}</span>
                             <h1 class="hero-title">{{ $slide['title'] }}</h1>
                             @if (!empty($slide['description']))
                                 <p class="hero-desc">{{ $slide['description'] }}</p>
@@ -77,11 +70,11 @@
                             <div class="hero-actions">
                                 <a href="{{ $slide['primary_cta_url'] }}" class="btn btn-cyan hero-btn-main">
                                     <span>{{ $slide['primary_cta_text'] }}</span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                                 </a>
                                 <a href="{{ $slide['secondary_cta_url'] }}" class="btn btn-outline-white hero-btn-sub">
                                     <span>{{ $slide['secondary_cta_text'] }}</span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                                 </a>
                             </div>
                         </div>
@@ -98,24 +91,32 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
         </button> -->
 
-        {{-- Centered Pagination Dots Capsule --}}
-        <div class="hero-dots-capsule" id="heroDots" role="tablist" aria-label="Hero slider pagination">
-            @foreach ($heroSlides as $index => $slide)
-                <button type="button"
-                        class="hero-side-dot {{ $loop->first ? 'is-active' : '' }}"
-                        data-slide-to="{{ $index }}"
-                        role="tab"
-                        aria-selected="{{ $loop->first ? 'true' : 'false' }}"
-                        aria-label="Go to slide {{ $index + 1 }}">
-                </button>
-            @endforeach
-        </div>
+        {{-- Vertical Right-Side Collapsible Thumbnail Switcher Drawer --}}
+        <div class="hero-dots-drawer" id="heroDotsDrawer">
+            <button type="button"
+                    class="hero-dots-handle"
+                    id="heroDotsHandle"
+                    aria-label="Toggle slide thumbnails"
+                    aria-expanded="false"
+                    aria-controls="heroDots">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M2 12c0-.9.8-1.5 1.9-1.5h5.2L13.4 3h2.3l-2.1 7.5h4.7l1.8-2.4H22l-1 3.9 1 3.9h-1.9l-1.8-2.4h-4.7l2.1 7.5h-2.3l-4.3-7.5H3.9C2.8 13.5 2 12.9 2 12Z"/>
+                </svg>
+            </button>
 
-        {{-- Subtle bottom curved transition to white background --}}
-        <div class="hero-bottom-curve" aria-hidden="true">
-            <svg viewBox="0 0 1440 36" preserveAspectRatio="none" fill="none">
-                <path d="M0,0 C420,32 1020,32 1440,0 L1440,36 L0,36 Z" fill="#FFFFFF"/>
-            </svg>
+            <div class="hero-dots-capsule" id="heroDots" role="tablist" aria-label="Hero slider thumbnails">
+                @foreach ($heroSlides as $index => $slide)
+                    <button type="button"
+                            class="hero-side-dot {{ $loop->first ? 'is-active' : '' }}"
+                            data-slide-to="{{ $index }}"
+                            role="tab"
+                            aria-selected="{{ $loop->first ? 'true' : 'false' }}"
+                            aria-label="Go to slide {{ $index + 1 }}: {{ $slide['title'] }}"
+                            title="{{ $slide['title'] }}">
+                        <img src="{{ $slide['image'] }}" alt="{{ $slide['title'] }}" loading="eager">
+                    </button>
+                @endforeach
+            </div>
         </div>
 
         {{-- Slide Progress Bar --}}
@@ -124,81 +125,316 @@
         </div>
     </section>
 
+    {{-- Photorealistic Himalayan Mountain Range Transition --}}
+    <div class="hero-mountain-anchor" aria-hidden="true">
+        <div class="hero-mountain-divider">
+            <img src="{{ asset('images/hero-bottom-mountains.png') }}?v=5" alt="" loading="eager">
+        </div>
+    </div>
+
     <div class="hero-search-wrap">
         <div class="container">
-            <form action="{{ route('tours.index') }}" method="GET" class="hero-search-bar" id="heroSearchForm">
-                <div class="search-field">
-                    <span class="search-field-icon">
+            <div class="hero-search-shell">
+                {{-- Top Centered Folder-Tab Dock --}}
+                <div class="search-tabs-dock" role="tablist" aria-label="Search category">
+                    <button type="button"
+                            class="search-tab-btn is-active"
+                            data-search-tab="tours"
+                            data-action="{{ route('tours.index') }}"
+                            role="tab"
+                            aria-selected="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                        <span>Tours</span>
+                    </button>
+                    <button type="button"
+                            class="search-tab-btn"
+                            data-search-tab="hotels"
+                            data-action="{{ route('hotels.index') }}"
+                            role="tab"
+                            aria-selected="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14"/><path d="M3 16h18"/><path d="M7 16v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg>
+                        <span>Hotels</span>
+                    </button>
+                    <button type="button"
+                            class="search-tab-btn"
+                            data-search-tab="cabs"
+                            data-action="{{ route('cabs.index') }}"
+                            role="tab"
+                            aria-selected="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14v-5l-2-5H7L5 12v5Z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+                        <span>Cabs</span>
+                    </button>
+                    <a href="{{ route('destinations.index') }}" class="search-tab-btn search-tab-link">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    </span>
-                    <div class="search-field-body">
-                        <label for="hero-destination" class="search-field-label">Destination</label>
-                        <select id="hero-destination" name="destination">
-                            <option value="">All Destinations</option>
-                            @foreach ($allDestinations as $dest)
-                                <option value="{{ $dest->slug }}">{{ $dest->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
+                        <span>Destinations</span>
+                    </a>
                 </div>
 
-                <div class="search-field-divider" aria-hidden="true"></div>
+                {{-- Main Elevated Search Card --}}
+                <div class="hero-search-card">
+                    <div class="search-meta-bar">
+                        <div class="search-radio-group" id="heroSearchQuickRadios" role="radiogroup" aria-label="Quick trip filter">
+                            <button type="button" class="search-radio-pill is-active" data-quick-tab="tours" data-quick-target="#hero-duration" data-quick-value="">
+                                <span class="search-radio-dot" aria-hidden="true"></span>
+                                <span>All Trips</span>
+                            </button>
+                            <button type="button" class="search-radio-pill" data-quick-tab="tours" data-quick-target="#hero-duration" data-quick-value="short">
+                                <span class="search-radio-dot" aria-hidden="true"></span>
+                                <span>Weekend (1–3 Days)</span>
+                            </button>
+                            <button type="button" class="search-radio-pill" data-quick-tab="tours" data-quick-target="#hero-duration" data-quick-value="medium">
+                                <span class="search-radio-dot" aria-hidden="true"></span>
+                                <span>Extended (4–6 Days)</span>
+                            </button>
+                            <button type="button" class="search-radio-pill" data-quick-tab="tours" data-quick-target="#hero-duration" data-quick-value="long">
+                                <span class="search-radio-dot" aria-hidden="true"></span>
+                                <span>Grand (7+ Days)</span>
+                            </button>
 
-                <div class="search-field">
-                    <span class="search-field-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4" r="2"/><path d="m15 7-3 3-3-3"/><path d="M9 13l-2 8"/><path d="M15 13l2 8"/><path d="M8 10h8"/></svg>
-                    </span>
-                    <div class="search-field-body">
-                        <label for="hero-category" class="search-field-label">Trip Type</label>
-                        <select id="hero-category" name="category">
-                            <option value="">All Activities</option>
-                            @foreach ($categories as $cat)
-                                <option value="{{ $cat->slug }}">{{ $cat->name }}</option>
-                            @endforeach
-                        </select>
+                            <button type="button" class="search-radio-pill is-active" data-quick-tab="hotels" data-quick-target="#hero-hotel-rating" data-quick-value="" hidden>
+                                <span class="search-radio-dot" aria-hidden="true"></span>
+                                <span>All Stays</span>
+                            </button>
+                            <button type="button" class="search-radio-pill" data-quick-tab="hotels" data-quick-target="#hero-hotel-rating" data-quick-value="5" hidden>
+                                <span class="search-radio-dot" aria-hidden="true"></span>
+                                <span>5 Star Luxury</span>
+                            </button>
+                            <button type="button" class="search-radio-pill" data-quick-tab="hotels" data-quick-target="#hero-hotel-rating" data-quick-value="4" hidden>
+                                <span class="search-radio-dot" aria-hidden="true"></span>
+                                <span>4+ Star Premium</span>
+                            </button>
+                            <button type="button" class="search-radio-pill" data-quick-tab="hotels" data-quick-target="#hero-hotel-rating" data-quick-value="3" hidden>
+                                <span class="search-radio-dot" aria-hidden="true"></span>
+                                <span>3+ Star Comfort</span>
+                            </button>
+
+                            <button type="button" class="search-radio-pill is-active" data-quick-tab="cabs" data-quick-target="#hero-cab-seats" data-quick-value="" hidden>
+                                <span class="search-radio-dot" aria-hidden="true"></span>
+                                <span>All Cabs</span>
+                            </button>
+                            <button type="button" class="search-radio-pill" data-quick-tab="cabs" data-quick-target="#hero-cab-seats" data-quick-value="4" hidden>
+                                <span class="search-radio-dot" aria-hidden="true"></span>
+                                <span>4+ Seats</span>
+                            </button>
+                            <button type="button" class="search-radio-pill" data-quick-tab="cabs" data-quick-target="#hero-cab-seats" data-quick-value="6" hidden>
+                                <span class="search-radio-dot" aria-hidden="true"></span>
+                                <span>6+ Innova / SUV</span>
+                            </button>
+                            <button type="button" class="search-radio-pill" data-quick-tab="cabs" data-quick-target="#hero-cab-seats" data-quick-value="12" hidden>
+                                <span class="search-radio-dot" aria-hidden="true"></span>
+                                <span>12+ Tempo</span>
+                            </button>
+                        </div>
+
+                        <a href="{{ route('tours.index') }}" class="search-meta-pill" id="heroSearchMetaHint">
+                            <span>Himalayan Departures</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                        </a>
                     </div>
+
+                    <form action="{{ route('tours.index') }}" method="GET" class="hero-search-bar" id="heroSearchForm">
+                        {{-- Panel 1: Tours --}}
+                        <div class="hero-search-panels" data-search-panel="tours">
+                            <div class="search-field">
+                                <span class="search-field-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </span>
+                                <div class="search-field-body">
+                                    <label for="hero-destination" class="search-field-label">Destination</label>
+                                    <select id="hero-destination" name="destination">
+                                        <option value="">All Destinations</option>
+                                        @foreach ($allDestinations as $dest)
+                                            <option value="{{ $dest->slug }}">{{ $dest->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="search-field">
+                                <span class="search-field-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                                </span>
+                                <div class="search-field-body">
+                                    <label for="hero-category" class="search-field-label">Trip Type</label>
+                                    <select id="hero-category" name="category">
+                                        <option value="">All Activities</option>
+                                        @foreach ($categories as $cat)
+                                            <option value="{{ $cat->slug }}">{{ $cat->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="search-field">
+                                <span class="search-field-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                </span>
+                                <div class="search-field-body">
+                                    <label for="hero-duration" class="search-field-label">Duration</label>
+                                    <select id="hero-duration" name="duration">
+                                        <option value="">Any Duration</option>
+                                        <option value="short">1 - 3 Days</option>
+                                        <option value="medium">4 - 6 Days</option>
+                                        <option value="long">7+ Days</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="search-field">
+                                <span class="search-field-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                </span>
+                                <div class="search-field-body">
+                                    <label for="hero-budget" class="search-field-label">Budget</label>
+                                    <select id="hero-budget" name="max_price">
+                                        <option value="">Any Budget</option>
+                                        <option value="600">Up to $600</option>
+                                        <option value="950">Up to $950</option>
+                                        <option value="1300">Up to $1,300</option>
+                                        <option value="2000">Up to $2,000</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Panel 2: Hotels --}}
+                        <div class="hero-search-panels" data-search-panel="hotels" hidden>
+                            <div class="search-field">
+                                <span class="search-field-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </span>
+                                <div class="search-field-body">
+                                    <label for="hero-hotel-destination" class="search-field-label">Destination</label>
+                                    <select id="hero-hotel-destination" name="destination" disabled>
+                                        <option value="">All Destinations</option>
+                                        @foreach ($allDestinations as $dest)
+                                            <option value="{{ $dest->slug }}">{{ $dest->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="search-field">
+                                <span class="search-field-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 21V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14"/><path d="M3 16h18"/></svg>
+                                </span>
+                                <div class="search-field-body">
+                                    <label for="hero-hotel-type" class="search-field-label">Stay Type</label>
+                                    <select id="hero-hotel-type" name="property_type" disabled>
+                                        <option value="">All Stays</option>
+                                        @foreach (\App\Models\Hotel::PROPERTY_TYPES as $typeKey => $typeLabel)
+                                            <option value="{{ $typeKey }}">{{ $typeLabel }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="search-field">
+                                <span class="search-field-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                </span>
+                                <div class="search-field-body">
+                                    <label for="hero-hotel-rating" class="search-field-label">Star Rating</label>
+                                    <select id="hero-hotel-rating" name="star_rating" disabled>
+                                        <option value="">Any Rating</option>
+                                        <option value="5">5 Star Luxury</option>
+                                        <option value="4">4+ Star Premium</option>
+                                        <option value="3">3+ Star Comfort</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="search-field">
+                                <span class="search-field-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>
+                                </span>
+                                <div class="search-field-body">
+                                    <label for="hero-hotel-budget" class="search-field-label">Per Night</label>
+                                    <select id="hero-hotel-budget" name="max_price" disabled>
+                                        <option value="">Any Tariff</option>
+                                        <option value="4000">Up to ₹4,000</option>
+                                        <option value="7500">Up to ₹7,500</option>
+                                        <option value="12000">Up to ₹12,000</option>
+                                        <option value="20000">Up to ₹20,000</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Panel 3: Cabs --}}
+                        <div class="hero-search-panels" data-search-panel="cabs" hidden>
+                            <div class="search-field">
+                                <span class="search-field-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </span>
+                                <div class="search-field-body">
+                                    <label for="hero-cab-location" class="search-field-label">Pickup Hub</label>
+                                    <select id="hero-cab-location" name="location" disabled>
+                                        <option value="">All Pickup Hubs</option>
+                                        <option value="Shimla">Shimla</option>
+                                        <option value="Manali">Manali</option>
+                                        <option value="Dharamshala">Dharamshala</option>
+                                        <option value="Chandigarh">Chandigarh</option>
+                                        <option value="Dalhousie">Dalhousie</option>
+                                        <option value="Spiti">Spiti Valley</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="search-field">
+                                <span class="search-field-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 17h14v-5l-2-5H7L5 12v5Z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+                                </span>
+                                <div class="search-field-body">
+                                    <label for="hero-cab-category" class="search-field-label">Vehicle Type</label>
+                                    <select id="hero-cab-category" name="category" disabled>
+                                        <option value="">All Vehicles</option>
+                                        @foreach (\App\Models\Cab::CATEGORIES as $catKey => $catLabel)
+                                            <option value="{{ $catKey }}">{{ $catLabel }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="search-field">
+                                <span class="search-field-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                </span>
+                                <div class="search-field-body">
+                                    <label for="hero-cab-seats" class="search-field-label">Seats Needed</label>
+                                    <select id="hero-cab-seats" name="seats" disabled>
+                                        <option value="">Any Capacity</option>
+                                        <option value="4">4+ Seats (Sedan / SUV)</option>
+                                        <option value="6">6+ Seats (Innova / Ertiga)</option>
+                                        <option value="12">12+ Seats (Tempo Traveller)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="search-field">
+                                <span class="search-field-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></svg>
+                                </span>
+                                <div class="search-field-body">
+                                    <label for="hero-cab-budget" class="search-field-label">Daily Rate</label>
+                                    <select id="hero-cab-budget" name="max_price" disabled>
+                                        <option value="">Any Tariff</option>
+                                        <option value="3000">Up to ₹3,000 / day</option>
+                                        <option value="4500">Up to ₹4,500 / day</option>
+                                        <option value="6500">Up to ₹6,500 / day</option>
+                                        <option value="9000">Up to ₹9,000 / day</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="hero-search-submit" aria-label="Search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <span class="hero-search-submit-label">Search</span>
+                        </button>
+                    </form>
                 </div>
-
-                <div class="search-field-divider" aria-hidden="true"></div>
-
-                <div class="search-field">
-                    <span class="search-field-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    </span>
-                    <div class="search-field-body">
-                        <label for="hero-duration" class="search-field-label">When</label>
-                        <select id="hero-duration" name="duration">
-                            <option value="">Any Duration</option>
-                            <option value="short">1 - 3 Days</option>
-                            <option value="medium">4 - 6 Days</option>
-                            <option value="long">7+ Days</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="search-field-divider" aria-hidden="true"></div>
-
-                <div class="search-field">
-                    <span class="search-field-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    </span>
-                    <div class="search-field-body">
-                        <label for="hero-budget" class="search-field-label">People</label>
-                        <select id="hero-budget" name="max_price">
-                            <option value="">1 Adult(s)</option>
-                            <option value="600">2 Adult(s)</option>
-                            <option value="950">3 Adult(s)</option>
-                            <option value="1300">4+ Adult(s)</option>
-                            <option value="2000">Family Group</option>
-                        </select>
-                    </div>
-                </div>
-
-                <button type="submit" class="hero-search-submit">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <span>Search</span>
-                </button>
-            </form>
+            </div>
         </div>
     </div>
 
@@ -208,37 +444,51 @@
                 <span class="section-script">Wonderful Place For You</span>
                 <h2 class="section-title">Tour Categories</h2>
             </div>
-
-            @if ($sliderCategories->isNotEmpty())
-                <div class="categorySlider th-category-slider" id="categorySlider" data-interval="4000" tabindex="0">
-                    <div class="category-slider-viewport">
-                        <div class="category-slider-track">
-                            @foreach ($sliderCategories as $category)
-                                <div class="category-slide">
-                                    <div class="category-card single">
-                                        <div class="box-img global-img">
-                                            <a href="{{ route('tours.index', ['category' => $category->slug]) }}"
-                                               data-category-slug="{{ $category->slug }}"
-                                               aria-label="Explore {{ $category->name }} Tours">
-                                                <img src="{{ $category->imageUrl() }}" alt="{{ $category->name }}" loading="lazy">
-                                            </a>
-                                        </div>
-                                        <h3 class="box-title title">
-                                            <a href="{{ route('tours.index', ['category' => $category->slug]) }}"
-                                               data-category-slug="{{ $category->slug }}">{{ $category->name }}</a>
-                                        </h3>
-                                        <!-- <a class="line-btn" href="{{ route('tours.index', ['category' => $category->slug]) }}">See More</a> -->
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                    <div class="slider-pagination" id="categorySliderDots" role="tablist" aria-label="Tour categories pagination"></div>
-                </div>
-            @endif
         </div>
+
+        @if ($sliderCategories->isNotEmpty())
+            <div class="categorySlider th-category-slider" id="categorySlider" data-interval="4500" tabindex="0">
+                <div class="category-slider-viewport">
+                    <div class="category-slider-track">
+                        @foreach ($sliderCategories as $category)
+                            <div class="category-slide">
+                                <a href="{{ route('tours.index', ['category' => $category->slug]) }}"
+                                   class="category-card single"
+                                   data-category-slug="{{ $category->slug }}"
+                                   draggable="false"
+                                   aria-label="Explore {{ $category->name }} Tours">
+                                    <div class="box-img global-img">
+                                        <img src="{{ $category->imageUrl() }}" alt="{{ $category->name }}" loading="lazy" draggable="false">
+                                        <span class="category-tour-pill brush-pill">{{ $category->tours_count }} {{ $category->tours_count === 1 ? 'Tour' : 'Tours' }}</span>
+                                    </div>
+                                    <div class="category-card-caption">
+                                        <h3 class="box-title title">{{ $category->name }}</h3>
+                                        <span class="category-explore-link">
+                                            <span>Explore Tours</span>
+                                            <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
+                                        </span>
+                                    </div>
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+                <div class="category-slider-controls">
+                    <button type="button" class="category-nav-btn" id="categoryPrevBtn" aria-label="Previous tour categories">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="17" height="17" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                    </button>
+                    <div class="slider-pagination" id="categorySliderDots" role="tablist" aria-label="Tour categories pagination"></div>
+                    <button type="button" class="category-nav-btn" id="categoryNextBtn" aria-label="Next tour categories">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="17" height="17" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+            </div>
+        @endif
     </section>
     <section class="destinations-section" id="destinations" aria-label="Popular Destinations">
+        <div class="dest-decor-route" aria-hidden="true">
+            <img src="{{ asset('images/decor/location-route-line.png') }}" alt="" loading="lazy">
+        </div>
         <div class="container">
             <div class="section-head-split dest-head">
                 <div class="section-head-content">
@@ -246,9 +496,9 @@
                     <h2 class="section-title">Popular Destination</h2>
                 </div>
                 <div class="dest-head-meta">
-                    <a href="{{ route('tours.index') }}" class="btn dest-view-all-link">
+                    <a href="{{ route('destinations.index') }}" class="btn dest-view-all-link">
                         <span>Explore All Destinations</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                     </a>
                 </div>
             </div>
@@ -258,7 +508,7 @@
                     $featuredSlug = 'manali';
                     $featuredDestination = $popularDestinations->firstWhere('slug', $featuredSlug) ?? $popularDestinations->first();
                     $otherDestinations = $popularDestinations->reject(fn ($d) => $d->id === $featuredDestination?->id);
-                    $orderedDestinations = ($featuredDestination ? collect([$featuredDestination])->concat($otherDestinations) : $popularDestinations)->take(6);
+                    $orderedDestinations = ($featuredDestination ? collect([$featuredDestination])->concat($otherDestinations) : $popularDestinations)->take(5);
 
                     $destMeta = [
                         'manali' => [
@@ -352,17 +602,18 @@
                 <div class="editorial-dest-showcase" id="destShowcase">
                     @foreach ($orderedDestinations as $index => $destination)
                         @php
-                            $isFeatured = $loop->first;
+                            $isPrimaryLeft = $index === 0;
+                            $isSecondaryLarge = in_array($index, [2, 3], true);
+                            $isLargeCard = $isPrimaryLeft || $isSecondaryLarge;
                             $meta = $destMeta[$destination->slug] ?? [
                                 'region' => $destination->country ?? 'Global Journey',
                                 'tagline' => $destination->description ?? 'Bespoke travel itineraries crafted for discerning explorers.',
                                 'badge' => 'Top Pick',
                             ];
-                            $numFormatted = sprintf('%02d', $index + 1);
                         @endphp
 
                         <a href="{{ route('destinations.show', $destination) }}"
-                           class="editorial-dest-card"
+                           class="editorial-dest-card editorial-dest-card--bento-{{ $index }} {{ $isLargeCard ? 'is-bento-large' : 'is-bento-compact' }}"
                            data-destination-slug="{{ $destination->slug }}"
                            aria-label="Explore {{ $destination->name }}">
                             <div class="dest-card-media">
@@ -371,32 +622,26 @@
                             </div>
 
                             <div class="dest-card-header">
-                                <span class="dest-card-meta-pill">
-                                    <span class="dest-card-num">{{ $numFormatted }}</span>
-                                    <span class="dest-card-sep">/</span>
+                                <span class="dest-card-meta-pill brush-pill">
                                     <span class="dest-card-region">{{ $meta['region'] }}</span>
                                 </span>
-                                <span class="dest-card-listings-badge">
+                                <span class="dest-card-listings-badge brush-pill brush-pill--dark">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                                     <span>{{ $destination->displayListingsCount() }}</span>
                                 </span>
                             </div>
 
                             <div class="dest-card-body">
-                                @if (!empty($meta['badge']))
-                                    <span class="dest-card-kicker">{{ $meta['badge'] }}</span>
-                                @endif
-
                                 <h3 class="dest-card-name">{{ $destination->name }}</h3>
 
-                                @if (!empty($meta['tagline']))
+                                @if ($isPrimaryLeft && !empty($meta['tagline']))
                                     <p class="dest-card-tagline">{{ $meta['tagline'] }}</p>
                                 @endif
 
                                 <div class="dest-card-action">
-                                    <span class="dest-action-label">Explore Destination</span>
+                                    <span class="dest-action-label">{{ $isLargeCard ? 'Explore Destination' : 'Explore' }}</span>
                                     <span class="dest-action-arrow">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                                     </span>
                                 </div>
                             </div>
@@ -405,137 +650,71 @@
                 </div>
             @endif
         </div>
+        <div class="dest-decor-traveler" aria-hidden="true">
+            <img src="{{ asset('images/decor/traveler-girl-bag.png') }}" alt="" loading="lazy">
+        </div>
     </section>
 
     <section class="about-section ai-planner-section" id="plan-trip" aria-label="Plan Your Trip With Us">
+        <div class="plan-mountain-bg" aria-hidden="true">
+            <img src="{{ asset('images/decor/mountain-line-art.svg') }}" alt="" loading="lazy">
+        </div>
+        <div class="plan-girl-left-decor" aria-hidden="true">
+            <img src="{{ asset('images/decor/himachali-girl-dhattu.png') }}" alt="" loading="lazy">
+        </div>
+
         <div class="container">
-            {{-- 1. Editorial Header Bar with AI Highlight Badge --}}
-            <div class="plan-header-split">
-                <div class="plan-header-main">
-                    <div class="ai-planner-kicker-strip">
-                        <span class="ai-sparkle-pill">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg>
-                            <span>AI Trip Planner 2.0</span>
-                        </span>
-                        <span class="ai-kicker-meta">Instant Custom Itineraries &amp; Dedicated Concierge</span>
-                    </div>
-                    <span class="section-script">{{ $siteSettings['about_subtitle'] ?? "Let's Go Together" }}</span>
-                    <h2 class="section-title">{{ $siteSettings['about_title'] ?? 'Plan Your Trip With Us' }}</h2>
-                    <p class="plan-lead">{{ $siteSettings['about_description'] ?? 'From alpine peaks to hidden turquoise coves, our travel specialists design every itinerary around comfort, authentic local culture, and seamless logistics from touchdown to return.' }}</p>
-                </div>
-                <div class="plan-header-action">
-                    <div class="plan-stat-seal">
-                        <div class="stat-seal-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                        </div>
-                        <div class="stat-seal-content">
-                            <div class="stat-seal-num">
-                                <span>{{ $siteSettings['stat_1_value'] ?? '12' }}</span><span class="stat-seal-plus">+</span>
-                            </div>
-                            <span class="stat-seal-text">Years Crafting Journeys</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div class="plan-showcase-wrap">
+                <div class="plan-hero-row">
+                    <div class="plan-intro-col">
+                        <span class="section-script">{{ $siteSettings['about_subtitle'] ?? "Let's Go Together" }}</span>
+                        <h2 class="section-title plan-heading">{{ $siteSettings['about_title'] ?? 'Plan Your Trip With Us' }}</h2>
+                        <p class="plan-lead">{{ $siteSettings['about_description'] ?? 'From alpine peaks to hidden turquoise coves, our travel specialists design every itinerary around comfort, authentic local culture, and seamless logistics from touchdown to return.' }}</p>
 
-            {{-- 2. Interlocking Editorial Collage & Features Showcase --}}
-            <div class="plan-canvas-grid">
-                {{-- Asymmetrical Image Collage (3 Images) --}}
-                <div class="plan-collage-showcase">
-                    {{-- Main Image: Strong Visual Presence --}}
-                    <div class="plan-img-hero">
-                        <img src="{{ $aboutImg1 }}" alt="Scenic alpine exploration" loading="lazy">
-                        <div class="plan-img-vignette"></div>
-                        <div class="plan-img-hero-pill">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-                            <span>Curated Escapes</span>
+                        <div class="plan-action-bar">
+                            <a href="{{ route('contact.create') }}" class="btn btn-cyan plan-cta-btn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                <span>Contact Us</span>
+                            </a>
+                            <a href="{{ route('tours.index') }}" class="btn btn-outline-soft plan-explore-btn">
+                                <span>Explore Tours</span>
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
+                            </a>
+                        </div>
+
+                        <div class="plan-route-decor" aria-hidden="true">
+                            <img src="{{ asset('images/decor/location-route-line.png') }}" alt="" loading="lazy">
                         </div>
                     </div>
 
-                    {{-- Supporting Image 1: Lagoon boat voyage --}}
-                    <div class="plan-img-sub-top">
-                        <img src="{{ $aboutImg2 }}" alt="Lagoon boat voyage" loading="lazy">
-                        <div class="plan-sub-tag">Coastal Journeys</div>
-                    </div>
-
-                    {{-- Supporting Image 2: Mountain trail adventure --}}
-                    <div class="plan-img-sub-bottom">
-                        <img src="{{ $aboutImg3 }}" alt="Mountain trail adventure" loading="lazy">
-                        <div class="plan-sub-tag">Alpine Trails</div>
-                    </div>
-
-                    {{-- Floating Decorative Stamp --}}
-                    <div class="plan-floating-stamp" aria-hidden="true">
-                        <svg viewBox="0 0 100 100" class="rotating-text-svg">
-                            <path id="circlePathPlan" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"/>
-                            <text font-size="9.5" font-weight="700" letter-spacing="2" fill="#113D48">
-                                <textPath href="#circlePathPlan">OMTRAVEL • VERIFIED EXPEDITIONS •</textPath>
-                            </text>
-                        </svg>
-                        <div class="stamp-center-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/></svg>
+                    <div class="plan-visual-stage">
+                        <div class="plan-camera-decor" aria-hidden="true">
+                            <img src="{{ asset('images/decor/camera-route-line.png') }}" alt="" loading="lazy">
                         </div>
+                        <img src="{{ asset('images/decor/traveler-couple.png') }}?v=2"
+                             alt="Himachali mountain guides and travelers"
+                             class="plan-couple-img"
+                             loading="lazy">
                     </div>
                 </div>
 
-                {{-- 3. Features & Concierge Showcase --}}
-                <div class="plan-features-column">
-                    <div class="plan-feature-card">
-                        <div class="plan-feature-icon-wrap">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-                        </div>
-                        <div class="plan-feature-body">
-                            <div class="plan-feature-header">
-                                <span class="plan-feature-badge">Tailored Luxury</span>
-                                <h3 class="plan-feature-title">{{ $siteSettings['about_feature_1_title'] ?? 'Exclusive Trip' }}</h3>
-                            </div>
-                            <p class="plan-feature-text">{{ $siteSettings['about_feature_1_text'] ?? 'Handpicked boutique stays, private transfers, and flexible schedules tailored around your pace.' }}</p>
-                            <div class="plan-feature-perk">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                                <span>Private departures &amp; 100% custom pacing</span>
-                            </div>
-                        </div>
+                <div class="plan-pillars-grid">
+                    <div class="plan-pillar-item">
+                        <div class="plan-pillar-metric">{{ $siteSettings['stat_1_value'] ?? '12' }}<span class="plan-pillar-accent">+ Years</span></div>
+                        <div class="plan-pillar-label">Years Crafting Journeys</div>
+                        <p class="plan-pillar-desc">Smart pacing, seamless route logistics &amp; 100% handpicked boutique stays tailored around you.</p>
                     </div>
 
-                    <div class="plan-feature-card">
-                        <div class="plan-feature-icon-wrap plan-feature-icon-wrap--teal">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                        </div>
-                        <div class="plan-feature-body">
-                            <div class="plan-feature-header">
-                                <span class="plan-feature-badge">Expert Insights</span>
-                                <h3 class="plan-feature-title">{{ $siteSettings['about_feature_2_title'] ?? 'Professional Guide' }}</h3>
-                            </div>
-                            <p class="plan-feature-text">{{ $siteSettings['about_feature_2_text'] ?? 'Certified regional experts who unlock local stories, hidden viewpoints, and worry-free exploration.' }}</p>
-                            <div class="plan-feature-perk">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                                <span>Local storytellers &amp; 24/7 dedicated support</span>
-                            </div>
-                        </div>
+                    <div class="plan-pillar-item">
+                        <div class="plan-pillar-metric">{{ $siteSettings['about_feature_1_title'] ?? 'Curated Mountain Stays' }}</div>
+                        <div class="plan-pillar-label">Tailored Luxury • Private Departures</div>
+                        <p class="plan-pillar-desc">{{ $siteSettings['about_feature_1_text'] ?? 'Handpicked boutique stays, private transfers, and flexible schedules tailored around your pace.' }}</p>
                     </div>
 
-                    {{-- AI Planner Value Tags --}}
-                    <div class="ai-capabilities-strip">
-                        <div class="ai-capability-item">
-                            <span class="ai-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-                            <span>Smart Pacing &amp; Route Optimization</span>
-                        </div>
-                        <div class="ai-capability-item">
-                            <span class="ai-cap-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-                            <span>100% Handpicked Boutique Stays</span>
-                        </div>
-                    </div>
-
-                    <div class="plan-action-bar">
-                        <a href="{{ route('tours.index') }}" class="btn btn-cyan plan-cta-btn">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg>
-                            <span>Plan with AI Concierge</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                        </a>
-                        <a href="{{ route('contact.create') }}" class="plan-contact-link">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                            <span>Talk to an Expert</span>
-                        </a>
+                    <div class="plan-pillar-item">
+                        <div class="plan-pillar-metric">{{ $siteSettings['about_feature_2_title'] ?? 'Certified Mountain Guides' }}</div>
+                        <div class="plan-pillar-label">Expert Insights • 24/7 Local Support</div>
+                        <p class="plan-pillar-desc">{{ $siteSettings['about_feature_2_text'] ?? 'Certified regional experts who unlock local stories, hidden viewpoints, and worry-free exploration.' }}</p>
                     </div>
                 </div>
             </div>
@@ -556,7 +735,7 @@
                     </div>
                     <a href="{{ route('tours.index') }}" class="btn tours-all-link">
                         <span>View All Packages</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                     </a>
                 </div>
             </div>
@@ -702,7 +881,7 @@
                                     <a href="{{ route('tours.show', $tour) }}" class="package-book-btn" aria-label="Book {{ $tour->title }}">
                                         <span>Book Now</span>
                                         <span class="package-book-arrow">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                                         </span>
                                     </a>
                                 </div>
@@ -714,7 +893,7 @@
                 <div class="packages-bottom-bar">
                     <a href="{{ route('tours.index') }}" class="btn btn-cyan packages-explore-all-btn">
                         <span>Explore All Packages</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                     </a>
                 </div>
             @endif
@@ -1083,7 +1262,7 @@
                 </div>
                 <a href="{{ route('blog.index') }}" class="btn btn-outline-soft magazine-see-all-link">
                     <span>See More Articles</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                 </a>
             </div>
 
@@ -1133,7 +1312,7 @@
                             <div class="magazine-featured-action">
                                 <a href="{{ route('blog.show', $featuredPost) }}" class="btn btn-outline-soft magazine-cta-btn">
                                     <span>Read Full Story</span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                                 </a>
                             </div>
                         </div>
@@ -1175,7 +1354,7 @@
                                         <div class="magazine-dispatch-action">
                                             <a href="{{ route('blog.show', $post) }}" class="magazine-inline-link">
                                                 <span>Read Article</span>
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                                             </a>
                                         </div>
                                     </div>

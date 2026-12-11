@@ -32,7 +32,7 @@ test('homepage category slider shows at most twenty categories', function () {
         ->assertDontSee('data-category-slug="slider-category-22"', false);
 });
 
-test('homepage popular destinations section shows at most six cards', function () {
+test('homepage popular destinations section shows at most five cards', function () {
     foreach (range(1, 8) as $position) {
         Destination::factory()->create([
             'name' => sprintf('Popular Destination %02d', $position),
@@ -46,7 +46,8 @@ test('homepage popular destinations section shows at most six cards', function (
     $response = $this->get(route('home'));
 
     $response->assertOk()
-        ->assertSee('data-destination-slug="popular-destination-06"', false)
+        ->assertSee('data-destination-slug="popular-destination-05"', false)
+        ->assertDontSee('data-destination-slug="popular-destination-06"', false)
         ->assertDontSee('data-destination-slug="popular-destination-07"', false)
         ->assertDontSee('data-destination-slug="popular-destination-08"', false);
 });
