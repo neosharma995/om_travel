@@ -162,11 +162,17 @@
         </div>
     </header>
 
-        <main>
+        <main class="{{ request()->routeIs('home') ? '' : 'main-inner-space' }}">
             @yield('content')
         </main>
 
         <footer class="site-footer">
+            <div class="footer-mountain-anchor" aria-hidden="true">
+                <div class="footer-mountain-divider">
+                    <img src="{{ asset('images/footer-bottom-mountains.png') }}?v=4" alt="" width="1724" height="375" loading="lazy">
+                </div>
+            </div>
+
             <div class="container footer-grid">
                 {{-- Col 1: Brand & Socials --}}
                 <div class="footer-col footer-col-brand">

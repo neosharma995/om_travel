@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMobileNav();
     initHeroSlider();
     initHeroMountainParallax();
+    initFooterMountainParallax();
     initHeroSearchTabs();
     initDestinationCoverflow();
     initCategorySlider();
@@ -835,6 +836,7 @@ function initSectionDots(containerId, dotsId, pageSize) {
 function initTestimonialShowcase() {
     const grid = document.getElementById('testimonialsGrid');
     const dotsWrap = document.getElementById('testimonialDots');
+    const spotlightImg = document.getElementById('testimonialSpotlightImg');
     if (!grid || !dotsWrap) {
         return;
     }
@@ -844,24 +846,29 @@ function initTestimonialShowcase() {
         return;
     }
 
-    let centerIdx = Math.min(1, cards.length - 1);
+    let centerIdx = 0;
 
     const renderWindow = () => {
-        const total = cards.length;
-        const visibleIndices = new Set();
-
-        if (total <= 3) {
-            cards.forEach((_, idx) => visibleIndices.add(idx));
-        } else {
-            visibleIndices.add((centerIdx - 1 + total) % total);
-            visibleIndices.add(centerIdx);
-            visibleIndices.add((centerIdx + 1) % total);
-        }
+        const activeCard = cards[centerIdx];
 
         cards.forEach((card, idx) => {
-            card.classList.toggle('is-hidden-slide', !visibleIndices.has(idx));
-            card.classList.toggle('is-center-card', idx === centerIdx);
+            const isActive = (idx === centerIdx);
+            card.classList.toggle('is-hidden-slide', !isActive);
+            card.classList.toggle('is-center-card', isActive);
         });
+
+        if (spotlightImg && activeCard) {
+            const avatarSrc = activeCard.getAttribute('data-avatar-src');
+            const clientName = activeCard.getAttribute('data-client-name') || '';
+            if (avatarSrc && spotlightImg.getAttribute('src') !== avatarSrc) {
+                spotlightImg.style.opacity = '0.65';
+                spotlightImg.setAttribute('src', avatarSrc);
+                spotlightImg.setAttribute('alt', clientName);
+                window.setTimeout(() => {
+                    spotlightImg.style.opacity = '1';
+                }, 80);
+            }
+        }
 
         Array.from(dotsWrap.querySelectorAll('.carousel-dot')).forEach((dot, idx) => {
             dot.classList.toggle('is-active', idx === centerIdx);
@@ -1268,6 +1275,63 @@ function initHeroMountainParallax() {
     updateTarget();
     currentY = targetY;
     mountainImg.style.setProperty('--mountain-parallax-y', `${currentY.toFixed(2)}px`);
+
+    window.addEventListener('scroll', scheduleStep, { passive: true });
+    window.addEventListener('resize', scheduleStep, { passive: true });
+}
+
+function initFooterMountainParallax() {
+    const mountainImg = document.querySelector('.footer-mountain-divider img');
+    const footerEl = document.querySelector('.site-footer');
+    if (!mountainImg || !footerEl) {
+        return;
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        mountainImg.style.setProperty('--footer-mountain-y', '0px');
+        return;
+    }
+
+    let currentY = 32;
+    let targetY = 32;
+    let rafId = null;
+
+    const updateTarget = () => {
+        const rect = footerEl.getBoundingClientRect();
+        const vh = Math.max(window.innerHeight || 800, 480);
+        const footerH = Math.max(footerEl.offsetHeight || 360, 260);
+        const entryStart = vh + 20;
+        const travelDist = Math.max(footerH * 0.88, 220);
+        const rawProgress = (entryStart - rect.top) / travelDist;
+        const progress = Math.max(0, Math.min(1, rawProgress));
+        const maxDrop = window.innerWidth <= 768 ? 16 : 32;
+        const maxRise = window.innerWidth <= 768 ? 16 : 26;
+        targetY = maxDrop - (progress * (maxDrop + maxRise));
+    };
+
+    const step = () => {
+        const delta = targetY - currentY;
+        if (Math.abs(delta) < 0.08) {
+            currentY = targetY;
+            mountainImg.style.setProperty('--footer-mountain-y', `${currentY.toFixed(2)}px`);
+            rafId = null;
+            return;
+        }
+        currentY += delta * 0.14;
+        mountainImg.style.setProperty('--footer-mountain-y', `${currentY.toFixed(2)}px`);
+        rafId = window.requestAnimationFrame(step);
+    };
+
+    const scheduleStep = () => {
+        updateTarget();
+        if (rafId === null) {
+            rafId = window.requestAnimationFrame(step);
+        }
+    };
+
+    updateTarget();
+    currentY = targetY;
+    mountainImg.style.setProperty('--footer-mountain-y', `${currentY.toFixed(2)}px`);
 
     window.addEventListener('scroll', scheduleStep, { passive: true });
     window.addEventListener('resize', scheduleStep, { passive: true });
