@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSeoMetadata;
 use App\Support\MediaUrl;
 use Database\Factories\CabFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -15,6 +16,8 @@ class Cab extends Model
 {
     /** @use HasFactory<CabFactory> */
     use HasFactory;
+
+    use HasSeoMetadata;
 
     public const CATEGORIES = [
         'sedan' => 'Sedan (Dzire / Etios)',
@@ -54,6 +57,11 @@ class Cab extends Model
         'is_featured',
         'is_active',
         'sort_order',
+        'meta_title',
+        'meta_description',
+        'meta_keywords',
+        'og_image',
+        'robots',
     ];
 
     /**

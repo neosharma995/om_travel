@@ -3,10 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', ($siteSettings['site_name'] ?? 'OmTravel').' — '.($siteSettings['site_tagline'] ?? 'Explore World'))</title>
+    @include('partials.seo-head')
+    <link rel="icon" type="image/png" href="{{ asset('images/logos/omtravel-icon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logos/omtravel-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/website.css') }}?v={{ filemtime(public_path('css/website.css')) }}">
     @if (request()->routeIs('home'))
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -65,6 +67,18 @@
                 </a>
 
                 <nav class="nav-menu" id="navMenu">
+                    <div class="nav-drawer-header">
+                        <a href="{{ route('home') }}" class="nav-drawer-logo" title="{{ $siteSettings['site_name'] ?? 'OmTravel' }}">
+                            <img src="{{ asset('images/logos/omtravel-logo.png') }}" alt="{{ $siteSettings['site_name'] ?? 'OmTravel' }}">
+                        </a>
+                        <button type="button" class="nav-drawer-close" id="navDrawerClose" aria-label="Close navigation menu">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                    </div>
+                    <button type="button" class="nav-drawer-search-btn" id="navDrawerSearchTrigger" aria-label="Open search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <span>Search tours, cabs, hotels...</span>
+                    </button>
                     <ul class="nav-links">
                         <li>
                             <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'is-active' : '' }}">
@@ -122,7 +136,6 @@
                                 </a>
                             @else
                                 <a href="{{ route('login') }}" class="btn btn-outline-white nav-auth-btn">Sign In</a>
-                                <a href="{{ route('register') }}" class="btn btn-outline-white nav-auth-btn">Register</a>
                             @endauth
                             <a href="{{ route('tours.index') }}" class="btn btn-cyan nav-book-btn">
                                 <span>Book Now</span>
@@ -145,9 +158,9 @@
                     </div>
 
                     <div class="nav-actions">
-                        <a href="{{ route('tours.index') }}" class="nav-search-btn" aria-label="Search tours">
+                        <button type="button" class="nav-search-btn" id="navSearchTrigger" aria-label="Search tours, cabs, hotels, and destinations" aria-haspopup="dialog" aria-controls="globalSearchModal">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                        </a>
+                        </button>
                         <a href="{{ route('tours.index') }}" class="btn btn-cyan nav-book-btn">
                             <span>Book Now</span>
                             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
@@ -161,9 +174,14 @@
             </div>
         </div>
     </header>
+    <div class="nav-drawer-backdrop" id="navDrawerBackdrop" hidden></div>
 
         <main class="{{ request()->routeIs('home') ? '' : 'main-inner-space' }}">
-            @yield('content')
+            @hasSection('layout_content')
+                @yield('layout_content')
+            @else
+                @yield('content')
+            @endif
         </main>
 
         <footer class="site-footer">
@@ -291,6 +309,58 @@
                 <strong id="lightboxTitle"></strong>
                 <span id="lightboxLocation"></span>
             </div>
+        </div>
+    </div>
+
+    <div class="search-modal" id="globalSearchModal" role="dialog" aria-modal="true" aria-label="Search OmTravel" hidden>
+        <div class="search-modal-backdrop" data-search-close></div>
+        <div class="search-modal-dialog">
+            <form action="{{ route('search') }}" method="GET" class="search-modal-form" id="globalSearchForm">
+                <div class="search-modal-input-row">
+                    <span class="search-modal-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="20" height="20"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </span>
+                    <input type="search"
+                           name="q"
+                           id="globalSearchInput"
+                           class="search-modal-input"
+                           placeholder="Search Spiti, Manali, Innova, resorts, or guides..."
+                           autocomplete="off"
+                           aria-label="Search tours, destinations, cabs, hotels, and articles">
+                    <button type="button" class="search-modal-clear" id="globalSearchClear" aria-label="Clear search" hidden>&times;</button>
+                    <button type="button" class="search-modal-close" id="globalSearchClose" aria-label="Close search">Esc</button>
+                </div>
+
+                <div class="search-modal-tabs" role="tablist" aria-label="Filter search results">
+                    <button type="button" class="search-tab-pill is-active" data-search-type="all">All</button>
+                    <button type="button" class="search-tab-pill" data-search-type="Tour">Tours</button>
+                    <button type="button" class="search-tab-pill" data-search-type="Destination">Destinations</button>
+                    <button type="button" class="search-tab-pill" data-search-type="Cab">Cabs</button>
+                    <button type="button" class="search-tab-pill" data-search-type="Hotel">Hotels</button>
+                    <button type="button" class="search-tab-pill" data-search-type="Article">Articles</button>
+                </div>
+
+                <div class="search-modal-suggestions" id="globalSearchSuggestions">
+                    <span class="search-suggestions-label">Popular Searches:</span>
+                    <button type="button" class="search-suggestion-chip" data-search-suggest="Spiti">Spiti Valley</button>
+                    <button type="button" class="search-suggestion-chip" data-search-suggest="Manali">Manali</button>
+                    <button type="button" class="search-suggestion-chip" data-search-suggest="Shimla">Shimla</button>
+                    <button type="button" class="search-suggestion-chip" data-search-suggest="Innova">Innova</button>
+                    <button type="button" class="search-suggestion-chip" data-search-suggest="Glamping">Glamping</button>
+                </div>
+
+                <div class="search-modal-results" id="globalSearchResults" data-search-endpoint="{{ route('search') }}"></div>
+
+                <div class="search-modal-footer">
+                    <span>Press <kbd>Enter</kbd> to view all matching tours</span>
+                    <div class="search-modal-quick-links">
+                        <a href="{{ route('tours.index') }}">Tours</a>
+                        <a href="{{ route('cabs.index') }}">Cabs</a>
+                        <a href="{{ route('hotels.index') }}">Hotels</a>
+                        <a href="{{ route('destinations.index') }}">Destinations</a>
+                    </div>
+                </div>
+            </form>
         </div>
     </div>
 

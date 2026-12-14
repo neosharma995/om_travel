@@ -44,28 +44,6 @@
             <img src="{{ asset('images/decor/himachali-girl-dhattu.png') }}" alt="">
         </div>
         <div class="container">
-            {{-- Quick Property Type Pill Bar --}}
-            <div class="tours-quick-categories-wrap" aria-label="Property Types">
-                <div class="tours-quick-categories">
-                    <a href="{{ route('hotels.index', request()->except('property_type', 'page')) }}"
-                       class="quick-category-pill {{ empty($filters['property_type']) ? 'is-active' : '' }}">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                        <span>All Properties</span>
-                    </a>
-                    @foreach ($propertyTypes as $key => $label)
-                        @php
-                            $isActive = $filters['property_type'] === $key;
-                            $typeUrl = $isActive
-                                ? route('hotels.index', request()->except('property_type', 'page'))
-                                : route('hotels.index', array_merge(request()->except('page'), ['property_type' => $key]));
-                        @endphp
-                        <a href="{{ $typeUrl }}" class="quick-category-pill {{ $isActive ? 'is-active' : '' }}">
-                            <span>{{ $label }}</span>
-                        </a>
-                    @endforeach
-                </div>
-            </div>
-
             {{-- Mobile Filter Toggle Bar --}}
             <div class="tours-mobile-filter-bar">
                 <button type="button" class="btn btn-outline-soft tours-filter-toggle-btn" id="toursFilterToggle" aria-expanded="false" aria-controls="toursFilterSidebar">

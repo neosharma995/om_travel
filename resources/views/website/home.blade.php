@@ -1010,6 +1010,7 @@
         </div>
     </section>
 
+    {{-- Temporarily hidden: Tour Guides section
     <section class="guides-section" id="guides" aria-label="Tour Guides">
         <div class="guides-decor guides-decor--plane" aria-hidden="true">
             <img src="{{ asset('images/decor/gallery-plane-trail.png') }}" alt="" width="540" height="86" loading="lazy">
@@ -1067,6 +1068,7 @@
             @endif
         </div>
     </section>
+    --}}
 
     <section class="testimonials-section" id="testimonials" aria-label="Client Testimonials">
         <div class="testimonials-decor testimonials-decor--pin" aria-hidden="true">

@@ -1,12 +1,30 @@
 @extends('layouts.website')
 
 @section('title', $hotel->name.' — Hotel Booking — '.($siteSettings['site_name'] ?? 'OmTravel'))
+@section('meta_title', $hotel->seoTitle($hotel->name.' — '.$hotel->location, $siteSettings['site_name'] ?? 'OmTravel'))
+@section('meta_description', $hotel->seoDescription($hotel->summary ?: $hotel->description))
+@section('meta_keywords', $hotel->seoKeywords() ?? '')
+@section('meta_robots', $hotel->seoRobots())
+@section('og_image', $hotel->seoOgImageUrl())
+@section('og_type', 'product')
+
+@push('structured_data')
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'Hotel',
+    'name' => $hotel->name,
+    'description' => $hotel->seoDescription($hotel->summary ?: $hotel->description),
+    'image' => url($hotel->seoOgImageUrl()),
+    'url' => route('hotels.show', $hotel),
+    'address' => $hotel->location,
+    'priceRange' => '₹'.number_format((float) $hotel->price_per_night, 0).'/night',
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+</script>
+@endpush
 
 @section('content')
-    <section class="tour-detail-hero">
-        <div class="detail-hero-decor detail-hero-decor--cloud" aria-hidden="true">
-            <img src="{{ asset('images/decor/gallery-cloud.png') }}" alt="">
-        </div>
+    <section class="page-banner detail-page-banner" style="--hero-bg: url('{{ \App\Support\MediaUrl::resolve($hotel->image, asset('images/himachal/spiti.jpg')) }}');">
         <div class="container">
             <div class="tour-hero-top-nav">
                 <nav class="tour-breadcrumbs" aria-label="Breadcrumb">
@@ -16,14 +34,6 @@
                     <span class="crumb-sep">&rsaquo;</span>
                     <span class="crumb-current">{{ $hotel->name }}</span>
                 </nav>
-
-                <a href="{{ route('hotels.index') }}" class="tour-back-link">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
-                        <line x1="19" y1="12" x2="5" y2="12"/>
-                        <polyline points="12 19 5 12 12 5"/>
-                    </svg>
-                    <span>All Hotels &amp; Stays</span>
-                </a>
             </div>
 
             <div class="tour-hero-header-content">
@@ -49,8 +59,13 @@
                 @if ($hotel->summary)
                     <p class="tour-detail-summary-lead">{{ $hotel->summary }}</p>
                 @endif
+            </div>
+        </div>
+    </section>
 
-                <div class="tour-key-specs-ribbon">
+    <section class="tour-detail-showcase-strip">
+        <div class="container">
+            <div class="tour-key-specs-ribbon">
                     <div class="tour-spec-item">
                         <div class="tour-spec-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M2 17v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5"/><path d="M2 17h20"/></svg>
@@ -90,28 +105,6 @@
                             <strong class="tour-spec-value">Verified Partner Stay</strong>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <div class="tour-hero-gallery-wrap">
-                <div class="tour-hero-media-card"
-                     tabindex="0"
-                     role="button"
-                     aria-label="View {{ $hotel->name }} photo"
-                     data-lightbox-src="{{ $hotel->imageUrl() }}"
-                     data-lightbox-title="{{ $hotel->name }}"
-                     data-lightbox-location="{{ $hotel->location }}">
-
-                    <img src="{{ $hotel->imageUrl() }}" alt="{{ $hotel->name }}" class="tour-hero-cover-img">
-                    <div class="tour-hero-cover-overlay"></div>
-
-                    <div class="tour-hero-overlay-top">
-                        <span class="tour-hero-destination-pill">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                            <span>{{ $hotel->location }}</span>
-                        </span>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -120,6 +113,27 @@
         <div class="container">
             <div class="tour-detail-grid-layout">
                 <div class="tour-detail-content-area">
+                    <div class="tour-hero-gallery-wrap">
+                        <div class="tour-hero-media-card"
+                             tabindex="0"
+                             role="button"
+                             aria-label="View {{ $hotel->name }} photo"
+                             data-lightbox-src="{{ $hotel->imageUrl() }}"
+                             data-lightbox-title="{{ $hotel->name }}"
+                             data-lightbox-location="{{ $hotel->location }}">
+
+                            <img src="{{ $hotel->imageUrl() }}" alt="{{ $hotel->name }}" class="tour-hero-cover-img">
+                            <div class="tour-hero-cover-overlay"></div>
+
+                            <div class="tour-hero-overlay-top">
+                                <span class="tour-hero-destination-pill">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span>{{ $hotel->location }}</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="tour-section-block tour-overview-block">
                         <div class="tour-block-header">
                             <span class="tour-block-eyebrow">About the Property</span>
@@ -285,27 +299,37 @@
                 </div>
                 <div class="tours-grid-catalog tours-grid-3">
                     @foreach ($relatedHotels as $rel)
-                        <article class="discovery-tour-card tour-card">
-                            <a href="{{ route('hotels.show', $rel) }}" class="discovery-tour-thumb tour-card-thumb" aria-label="{{ $rel->name }}">
-                                <img src="{{ $rel->imageUrl() }}" alt="{{ $rel->name }}" loading="lazy">
-                                <div class="discovery-tour-badges">
-                                    <span class="tour-card-badge">{{ $rel->location }}</span>
-                                    <span class="tour-card-type-badge">{{ $rel->star_rating }}&#9733; {{ $rel->propertyTypeLabel() }}</span>
-                                </div>
+                        <article class="pkg-card discovery-tour-card tour-card">
+                            <a href="{{ route('hotels.show', $rel) }}" class="pkg-compact-media discovery-tour-thumb" aria-label="{{ $rel->name }}">
+                                <img src="{{ $rel->imageUrl() }}" alt="{{ $rel->name }}" loading="lazy" class="pkg-card-img">
+                                <span class="pkg-compact-dest brush-pill">{{ $rel->location }}</span>
+                                <span class="pkg-compact-rating brush-pill brush-pill--dark">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                    <span>{{ number_format((float) $rel->rating, 1) }}</span>
+                                </span>
                             </a>
-                            <div class="discovery-tour-body tour-card-body">
-                                <h3 class="discovery-tour-title tour-card-title"><a href="{{ route('hotels.show', $rel) }}">{{ $rel->name }}</a></h3>
-                                <div class="discovery-tour-footer tour-card-footer">
-                                    <div class="discovery-price-lockup tour-price-line">
-                                        <span class="price-eyebrow">From</span>
-                                        <div class="price-val-row">
-                                            <span class="price-amount">₹{{ number_format((float) $rel->price_per_night, 0) }}</span>
-                                            <span class="price-suffix">/ night</span>
+                            <div class="pkg-card-body discovery-tour-body">
+                                <div class="pkg-card-main">
+                                    <div class="pkg-card-meta">
+                                        <span class="pkg-duration">{{ $rel->star_rating }}&#9733; {{ $rel->propertyTypeLabel() }}</span>
+                                        <span class="pkg-meta-dot" aria-hidden="true"></span>
+                                        <span class="pkg-type">{{ $rel->room_type }}</span>
+                                    </div>
+                                    <h3 class="pkg-card-title discovery-tour-title">
+                                        <a href="{{ route('hotels.show', $rel) }}">{{ $rel->name }}</a>
+                                    </h3>
+                                </div>
+                                <div class="pkg-card-footer discovery-tour-footer">
+                                    <div class="pkg-price-group">
+                                        <div class="pkg-price-row">
+                                            <span class="pkg-currency">₹</span>
+                                            <span class="pkg-val">{{ number_format((float) $rel->price_per_night, 0) }}</span>
+                                            <span class="pkg-unit">/ night</span>
                                         </div>
                                     </div>
-                                    <a href="{{ route('hotels.show', $rel) }}" class="btn btn-outline-soft btn-tour-book">
+                                    <a href="{{ route('hotels.show', $rel) }}" class="pkg-book-link">
                                         <span>View Stay</span>
-                                        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
+                                        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                                     </a>
                                 </div>
                             </div>

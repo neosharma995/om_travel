@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSeoMetadata;
 use App\Support\MediaUrl;
 use Database\Factories\HotelFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -16,6 +17,8 @@ class Hotel extends Model
 {
     /** @use HasFactory<HotelFactory> */
     use HasFactory;
+
+    use HasSeoMetadata;
 
     public const PROPERTY_TYPES = [
         'resort' => 'Mountain Resort & Chalets',
@@ -44,6 +47,11 @@ class Hotel extends Model
         'is_featured',
         'is_active',
         'sort_order',
+        'meta_title',
+        'meta_description',
+        'meta_keywords',
+        'og_image',
+        'robots',
     ];
 
     /**

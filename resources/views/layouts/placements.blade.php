@@ -3,7 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Placements & Careers Portal — '.($siteSettings['site_name'] ?? 'OmTravel'))</title>
+    @include('partials.seo-head')
+    <link rel="icon" type="image/png" href="{{ asset('images/logos/placements-icon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/logos/placements-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500..800;1,500..700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -17,9 +19,28 @@
             </a>
 
             <nav class="pl-nav" id="plNavMenu" aria-label="Placements navigation">
-                <a href="{{ route('placements.index') }}" class="pl-nav-link {{ request()->routeIs('placements.index', 'placements.show') ? 'is-active' : '' }}">Open Positions</a>
-                <a href="{{ route('placements.apply') }}" class="pl-nav-link {{ request()->routeIs('placements.apply') ? 'is-active' : '' }}">Upload Resume</a>
-                <a href="{{ route('placements.track') }}" class="pl-nav-link {{ request()->routeIs('placements.track') ? 'is-active' : '' }}">Track Application</a>
+                <div class="pl-drawer-header">
+                    <a href="{{ route('placements.index') }}" class="pl-drawer-logo" title="Placements">
+                        <img src="{{ asset('images/logos/placements-logo.png') }}" alt="Placements">
+                    </a>
+                    <button type="button" class="pl-drawer-close" id="plNavDrawerClose" aria-label="Close placements menu">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+                <div class="pl-nav-links-group">
+                    <a href="{{ route('placements.index') }}" class="pl-nav-link {{ request()->routeIs('placements.index', 'placements.show') ? 'is-active' : '' }}">
+                        <span class="pl-nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+                        <span>Open Positions</span>
+                    </a>
+                    <a href="{{ route('placements.apply') }}" class="pl-nav-link {{ request()->routeIs('placements.apply') ? 'is-active' : '' }}">
+                        <span class="pl-nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg></span>
+                        <span>Upload Resume</span>
+                    </a>
+                    <a href="{{ route('placements.track') }}" class="pl-nav-link {{ request()->routeIs('placements.track') ? 'is-active' : '' }}">
+                        <span class="pl-nav-link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+                        <span>Track Application</span>
+                    </a>
+                </div>
 
                 <div class="pl-nav-mobile-actions">
                     @auth
@@ -72,6 +93,7 @@
             </div>
         </div>
     </header>
+    <div class="pl-drawer-backdrop" id="plNavDrawerBackdrop" hidden></div>
 
     <main>
         @if (session('success'))
@@ -135,10 +157,69 @@
 
             var toggle = document.getElementById('plNavToggle');
             var menu = document.getElementById('plNavMenu');
+            var closeBtn = document.getElementById('plNavDrawerClose');
+            var backdrop = document.getElementById('plNavDrawerBackdrop');
             if (toggle && menu) {
-                toggle.addEventListener('click', function () {
-                    var isOpen = menu.classList.toggle('is-open');
+                var setMenuOpen = function (open) {
+                    var isOpen = typeof open === 'boolean' ? open : !menu.classList.contains('is-open');
+                    menu.classList.toggle('is-open', isOpen);
                     toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                    if (backdrop) {
+                        backdrop.hidden = !isOpen;
+                    }
+                    document.body.style.overflow = isOpen ? 'hidden' : '';
+                };
+                toggle.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    setMenuOpen();
+                });
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', function () {
+                        setMenuOpen(false);
+                    });
+                }
+                if (backdrop) {
+                    backdrop.addEventListener('click', function () {
+                        setMenuOpen(false);
+                    });
+                }
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+                        setMenuOpen(false);
+                    }
+                });
+            }
+
+            var accTrigger = document.getElementById('plAccountMenuTrigger');
+            var accSidebar = document.getElementById('plAccountSidebar');
+            var accClose = document.getElementById('plAccountMenuClose');
+            var accBackdrop = document.getElementById('plAccountBackdrop');
+            if (accTrigger && accSidebar) {
+                var setAccOpen = function (open) {
+                    accSidebar.classList.toggle('is-open', open);
+                    accTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    if (accBackdrop) {
+                        accBackdrop.hidden = !open;
+                    }
+                    document.body.style.overflow = open ? 'hidden' : '';
+                };
+                accTrigger.addEventListener('click', function () {
+                    setAccOpen(true);
+                });
+                if (accClose) {
+                    accClose.addEventListener('click', function () {
+                        setAccOpen(false);
+                    });
+                }
+                if (accBackdrop) {
+                    accBackdrop.addEventListener('click', function () {
+                        setAccOpen(false);
+                    });
+                }
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && accSidebar.classList.contains('is-open')) {
+                        setAccOpen(false);
+                    }
                 });
             }
 

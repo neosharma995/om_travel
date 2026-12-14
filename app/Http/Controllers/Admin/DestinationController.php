@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\DestinationRequest;
 use App\Models\Destination;
 use App\Models\TrashItem;
 use App\Support\MediaUrl;
+use App\Support\SeoPayload;
 use App\Support\SlugGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -58,6 +59,7 @@ class DestinationController extends Controller
             'is_popular' => $request->boolean('is_popular'),
             'sort_order' => (int) ($validated['sort_order'] ?? 0),
             'is_active' => $request->boolean('is_active'),
+            ...SeoPayload::extract($validated),
         ]);
 
         return redirect()
@@ -109,6 +111,7 @@ class DestinationController extends Controller
             'is_popular' => $request->boolean('is_popular'),
             'sort_order' => (int) ($validated['sort_order'] ?? 0),
             'is_active' => $request->boolean('is_active'),
+            ...SeoPayload::extract($validated),
         ]);
 
         return redirect()

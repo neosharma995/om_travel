@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Support\SeoPayload;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -44,6 +45,7 @@ class TourRequest extends FormRequest
             'cab_ids.*' => ['integer', 'exists:cabs,id'],
             'hotel_ids' => ['nullable', 'array'],
             'hotel_ids.*' => ['integer', 'exists:hotels,id'],
+            ...SeoPayload::rules(),
         ];
     }
 }

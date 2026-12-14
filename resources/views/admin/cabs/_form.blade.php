@@ -101,3 +101,7 @@
     <label for="description" class="form-label">Vehicle Description</label>
     <textarea id="description" name="description" rows="4" class="form-control">{{ old('description', $cab->description) }}</textarea>
 </div>
+
+<div class="form-grid" style="margin-top: 16px;">
+    @include('admin.partials._seo_fields', ['seoModel' => $cab])
+</div>

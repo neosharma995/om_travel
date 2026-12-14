@@ -54,6 +54,8 @@
             <span>Published</span>
         </label>
     </div>
+
+    @include('admin.partials._seo_fields', ['seoModel' => $post])
 </div>
 
 <div class="form-actions">

@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\BlogPostRequest;
 use App\Models\BlogPost;
 use App\Models\TrashItem;
 use App\Support\MediaUrl;
+use App\Support\SeoPayload;
 use App\Support\SlugGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -60,6 +61,7 @@ class BlogPostController extends Controller
             'image' => $imagePath,
             'published_at' => $validated['published_at'] ?? ($isPublished ? now() : null),
             'is_published' => $isPublished,
+            ...SeoPayload::extract($validated),
         ]);
 
         return redirect()
@@ -103,6 +105,7 @@ class BlogPostController extends Controller
             'image' => $imagePath,
             'published_at' => $validated['published_at'] ?? ($isPublished ? ($blogPost->published_at ?? now()) : null),
             'is_published' => $isPublished,
+            ...SeoPayload::extract($validated),
         ]);
 
         return redirect()

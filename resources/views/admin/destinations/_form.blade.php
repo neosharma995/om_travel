@@ -54,6 +54,8 @@
             <span>Active</span>
         </label>
     </div>
+
+    @include('admin.partials._seo_fields', ['seoModel' => $destination])
 </div>
 
 <div class="form-actions">

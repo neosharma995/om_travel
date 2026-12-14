@@ -8,6 +8,7 @@ use App\Models\Destination;
 use App\Models\Hotel;
 use App\Models\TrashItem;
 use App\Support\MediaUrl;
+use App\Support\SeoPayload;
 use App\Support\SlugGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -78,6 +79,7 @@ class HotelController extends Controller
             'is_featured' => $request->boolean('is_featured'),
             'is_active' => $request->boolean('is_active'),
             'sort_order' => (int) ($validated['sort_order'] ?? 0),
+            ...SeoPayload::extract($validated),
         ]);
 
         return redirect()
@@ -135,6 +137,7 @@ class HotelController extends Controller
             'is_featured' => $request->boolean('is_featured'),
             'is_active' => $request->boolean('is_active'),
             'sort_order' => (int) ($validated['sort_order'] ?? 0),
+            ...SeoPayload::extract($validated),
         ]);
 
         return redirect()

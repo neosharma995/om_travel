@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSeoMetadata;
 use App\Support\MediaUrl;
 use Database\Factories\DestinationFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -14,6 +15,8 @@ class Destination extends Model
 {
     /** @use HasFactory<DestinationFactory> */
     use HasFactory;
+
+    use HasSeoMetadata;
 
     /**
      * @var list<string>
@@ -28,6 +31,11 @@ class Destination extends Model
         'is_popular',
         'sort_order',
         'is_active',
+        'meta_title',
+        'meta_description',
+        'meta_keywords',
+        'og_image',
+        'robots',
     ];
 
     /**

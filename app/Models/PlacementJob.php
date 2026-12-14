@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSeoMetadata;
 use Database\Factories\PlacementJobFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -13,6 +14,8 @@ class PlacementJob extends Model
 {
     /** @use HasFactory<PlacementJobFactory> */
     use HasFactory;
+
+    use HasSeoMetadata;
 
     public const STATUSES = [
         'open' => 'Open',
@@ -53,6 +56,11 @@ class PlacementJob extends Model
         'status',
         'is_featured',
         'sort_order',
+        'meta_title',
+        'meta_description',
+        'meta_keywords',
+        'og_image',
+        'robots',
     ];
 
     /**

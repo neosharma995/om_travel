@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\GalleryItem;
+use App\Models\PageSeo;
 use App\Models\SiteSetting;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -37,9 +38,10 @@ class AppServiceProvider extends ServiceProvider
             ));
         });
 
-        View::composer(['layouts.website', 'website.*', 'layouts.customer', 'auth.*'], function (BladeView $view): void {
+        View::composer(['layouts.website', 'website.*', 'layouts.placements', 'placements.*', 'layouts.customer', 'auth.*'], function (BladeView $view): void {
             $siteSettings = SiteSetting::defaults();
             $footerGallery = collect();
+            $pageSeo = null;
 
             if (Schema::hasTable('site_settings')) {
                 $siteSettings = SiteSetting::allKeyed();
@@ -53,9 +55,14 @@ class AppServiceProvider extends ServiceProvider
                     ->get();
             }
 
+            if (Schema::hasTable('page_seos')) {
+                $pageSeo = PageSeo::forRoute(request()->route()?->getName());
+            }
+
             $view->with([
                 'siteSettings' => $siteSettings,
                 'footerGallery' => $footerGallery,
+                'pageSeo' => $pageSeo,
             ]);
         });
     }

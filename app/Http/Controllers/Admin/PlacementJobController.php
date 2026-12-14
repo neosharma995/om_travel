@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\PlacementJobRequest;
 use App\Models\PlacementJob;
 use App\Models\TrashItem;
+use App\Support\SeoPayload;
 use App\Support\SlugGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -162,6 +163,7 @@ class PlacementJobController extends Controller
 
         return [
             ...$validated,
+            ...SeoPayload::extract($validated),
             'slug' => SlugGenerator::unique('placement_jobs', $sourceSlug, $existing?->id),
             'skills' => $skills,
             'is_featured' => $request->boolean('is_featured'),

@@ -115,3 +115,7 @@
     <textarea id="description" name="description" rows="5" class="form-control" required>{{ old('description', $hotel->description) }}</textarea>
     @error('description') <span class="field-error">{{ $message }}</span> @enderror
 </div>
+
+<div class="form-grid" style="margin-top: 16px;">
+    @include('admin.partials._seo_fields', ['seoModel' => $hotel])
+</div>

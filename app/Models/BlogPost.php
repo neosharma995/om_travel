@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSeoMetadata;
 use App\Support\MediaUrl;
 use Database\Factories\BlogPostFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -13,6 +14,8 @@ class BlogPost extends Model
 {
     /** @use HasFactory<BlogPostFactory> */
     use HasFactory;
+
+    use HasSeoMetadata;
 
     /**
      * @var list<string>
@@ -27,6 +30,11 @@ class BlogPost extends Model
         'image',
         'published_at',
         'is_published',
+        'meta_title',
+        'meta_description',
+        'meta_keywords',
+        'og_image',
+        'robots',
     ];
 
     /**

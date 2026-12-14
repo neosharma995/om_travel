@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\GalleryItemController as AdminGalleryItemControll
 use App\Http\Controllers\Admin\HotelBookingController as AdminHotelBookingController;
 use App\Http\Controllers\Admin\HotelController as AdminHotelController;
 use App\Http\Controllers\Admin\InquiryController as AdminInquiryController;
+use App\Http\Controllers\Admin\PageSeoController as AdminPageSeoController;
 use App\Http\Controllers\Admin\PlacementApplicationController as AdminPlacementApplicationController;
 use App\Http\Controllers\Admin\PlacementJobController as AdminPlacementJobController;
 use App\Http\Controllers\Admin\SiteSettingController;
@@ -39,10 +40,14 @@ use App\Http\Controllers\HotelBookingController;
 use App\Http\Controllers\HotelController;
 use App\Http\Controllers\LegalController;
 use App\Http\Controllers\PlacementsController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TourController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/search', [SearchController::class, 'index'])->name('search');
 Route::get('/tours', [TourController::class, 'index'])->name('tours.index');
 Route::get('/tours/{tour:slug}', [TourController::class, 'show'])->name('tours.show');
 Route::post('/tours/{tour:slug}/book', [BookingController::class, 'store'])->name('tours.book');
@@ -122,6 +127,9 @@ Route::prefix('admin')
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
         Route::get('/settings', [SiteSettingController::class, 'edit'])->name('settings.edit');
         Route::put('/settings', [SiteSettingController::class, 'update'])->name('settings.update');
+        Route::get('/seo', [AdminPageSeoController::class, 'index'])->name('seo.index');
+        Route::get('/seo/{pageSeo}/edit', [AdminPageSeoController::class, 'edit'])->name('seo.edit');
+        Route::put('/seo/{pageSeo}', [AdminPageSeoController::class, 'update'])->name('seo.update');
 
         Route::match(['get', 'post'], '/bookings/bulk-action', [AdminBookingController::class, 'bulkAction'])->name('bookings.bulk');
         Route::match(['get', 'post'], '/cabs/bulk-action', [AdminCabController::class, 'bulkAction'])->name('cabs.bulk');

@@ -152,6 +152,8 @@
             <span>Active (bookable)</span>
         </label>
     </div>
+
+    @include('admin.partials._seo_fields', ['seoModel' => $tour])
 </div>
 
 <div class="form-actions">

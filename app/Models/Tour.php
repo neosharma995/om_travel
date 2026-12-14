@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasSeoMetadata;
 use App\Support\MediaUrl;
 use Database\Factories\TourFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -17,6 +18,8 @@ class Tour extends Model
 {
     /** @use HasFactory<TourFactory> */
     use HasFactory;
+
+    use HasSeoMetadata;
 
     /**
      * @var list<string>
@@ -41,6 +44,11 @@ class Tour extends Model
         'is_featured',
         'sort_order',
         'is_active',
+        'meta_title',
+        'meta_description',
+        'meta_keywords',
+        'og_image',
+        'robots',
     ];
 
     /**

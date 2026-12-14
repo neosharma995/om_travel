@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use App\Models\PlacementJob;
+use App\Support\SeoPayload;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -40,6 +41,7 @@ class PlacementJobRequest extends FormRequest
             'status' => ['required', 'string', Rule::in(array_keys(PlacementJob::STATUSES))],
             'is_featured' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
+            ...SeoPayload::rules(),
         ];
     }
 }

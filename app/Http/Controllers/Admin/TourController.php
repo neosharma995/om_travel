@@ -13,6 +13,7 @@ use App\Models\TourCategory;
 use App\Models\TourType;
 use App\Models\TrashItem;
 use App\Support\MediaUrl;
+use App\Support\SeoPayload;
 use App\Support\SlugGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -85,6 +86,7 @@ class TourController extends Controller
             'is_featured' => $request->boolean('is_featured'),
             'sort_order' => (int) ($validated['sort_order'] ?? 0),
             'is_active' => $request->boolean('is_active'),
+            ...SeoPayload::extract($validated),
         ]);
 
         $this->syncCompatibleOptions(
@@ -154,6 +156,7 @@ class TourController extends Controller
             'is_featured' => $request->boolean('is_featured'),
             'sort_order' => (int) ($validated['sort_order'] ?? 0),
             'is_active' => $request->boolean('is_active'),
+            ...SeoPayload::extract($validated),
         ]);
 
         $this->syncCompatibleOptions(

@@ -125,6 +125,8 @@
         <textarea id="responsibilities" name="responsibilities" class="form-control" rows="4" placeholder="Each line becomes a bullet point on the job detail page...">{{ old('responsibilities', $job->responsibilities) }}</textarea>
         @error('responsibilities') <span class="field-error">{{ $message }}</span> @enderror
     </div>
+
+    @include('admin.partials._seo_fields', ['seoModel' => $job])
 </div>
 
 <div class="form-actions">

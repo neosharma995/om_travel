@@ -1,12 +1,33 @@
 @extends('layouts.website')
 
 @section('title', $cab->name.' — Cab Booking — '.($siteSettings['site_name'] ?? 'OmTravel'))
+@section('meta_title', $cab->seoTitle($cab->name.' — Cab Booking', $siteSettings['site_name'] ?? 'OmTravel'))
+@section('meta_description', $cab->seoDescription($cab->description ?: 'Chauffeur-driven '.$cab->name.' in '.$cab->base_location))
+@section('meta_keywords', $cab->seoKeywords() ?? '')
+@section('meta_robots', $cab->seoRobots())
+@section('og_image', $cab->seoOgImageUrl())
+@section('og_type', 'product')
+
+@push('structured_data')
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'Product',
+    'name' => $cab->name,
+    'description' => $cab->seoDescription($cab->description ?: 'Chauffeur-driven '.$cab->name),
+    'image' => url($cab->seoOgImageUrl()),
+    'url' => route('cabs.show', $cab),
+    'offers' => [
+        '@type' => 'Offer',
+        'price' => (float) $cab->price_per_day,
+        'priceCurrency' => 'INR',
+    ],
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+</script>
+@endpush
 
 @section('content')
-    <section class="tour-detail-hero">
-        <div class="detail-hero-decor detail-hero-decor--route" aria-hidden="true">
-            <img src="{{ asset('images/decor/location-route-line.png') }}" alt="">
-        </div>
+    <section class="page-banner detail-page-banner" style="--hero-bg: url('{{ \App\Support\MediaUrl::resolve($cab->image, asset('images/himachal/spiti.jpg')) }}');">
         <div class="container">
             <div class="tour-hero-top-nav">
                 <nav class="tour-breadcrumbs" aria-label="Breadcrumb">
@@ -16,14 +37,6 @@
                     <span class="crumb-sep">&rsaquo;</span>
                     <span class="crumb-current">{{ $cab->name }}</span>
                 </nav>
-
-                <a href="{{ route('cabs.index') }}" class="tour-back-link">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
-                        <line x1="19" y1="12" x2="5" y2="12"/>
-                        <polyline points="12 19 5 12 12 5"/>
-                    </svg>
-                    <span>All Fleet Cabs</span>
-                </a>
             </div>
 
             <div class="tour-hero-header-content">
@@ -41,8 +54,13 @@
 
                 <h1 class="tour-detail-heading">{{ $cab->name }}</h1>
                 <p class="tour-detail-summary-lead">Chauffeur-driven Himalayan transfer &amp; circuit vehicle equipped for comfortable mountain ascents and all-weather touring.</p>
+            </div>
+        </div>
+    </section>
 
-                <div class="tour-key-specs-ribbon">
+    <section class="tour-detail-showcase-strip">
+        <div class="container">
+            <div class="tour-key-specs-ribbon">
                     <div class="tour-spec-item">
                         <div class="tour-spec-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
@@ -82,28 +100,6 @@
                             <strong class="tour-spec-value">{{ $cab->has_ac ? 'Full Climate AC' : 'Mountain Vent' }}</strong>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <div class="tour-hero-gallery-wrap">
-                <div class="tour-hero-media-card"
-                     tabindex="0"
-                     role="button"
-                     aria-label="View {{ $cab->name }} photo"
-                     data-lightbox-src="{{ $cab->imageUrl() }}"
-                     data-lightbox-title="{{ $cab->name }}"
-                     data-lightbox-location="{{ $cab->base_location }}">
-
-                    <img src="{{ $cab->imageUrl() }}" alt="{{ $cab->name }}" class="tour-hero-cover-img">
-                    <div class="tour-hero-cover-overlay"></div>
-
-                    <div class="tour-hero-overlay-top">
-                        <span class="tour-hero-destination-pill">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                            <span>{{ $cab->base_location }}</span>
-                        </span>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -112,6 +108,27 @@
         <div class="container">
             <div class="tour-detail-grid-layout">
                 <div class="tour-detail-content-area">
+                    <div class="tour-hero-gallery-wrap">
+                        <div class="tour-hero-media-card"
+                             tabindex="0"
+                             role="button"
+                             aria-label="View {{ $cab->name }} photo"
+                             data-lightbox-src="{{ $cab->imageUrl() }}"
+                             data-lightbox-title="{{ $cab->name }}"
+                             data-lightbox-location="{{ $cab->base_location }}">
+
+                            <img src="{{ $cab->imageUrl() }}" alt="{{ $cab->name }}" class="tour-hero-cover-img">
+                            <div class="tour-hero-cover-overlay"></div>
+
+                            <div class="tour-hero-overlay-top">
+                                <span class="tour-hero-destination-pill">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span>{{ $cab->base_location }}</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="tour-section-block tour-overview-block">
                         <div class="tour-block-header">
                             <span class="tour-block-eyebrow">Vehicle Overview</span>
@@ -279,27 +296,36 @@
                 </div>
                 <div class="tours-grid-catalog tours-grid-3">
                     @foreach ($relatedCabs as $rel)
-                        <article class="discovery-tour-card tour-card">
-                            <a href="{{ route('cabs.show', $rel) }}" class="discovery-tour-thumb tour-card-thumb" aria-label="{{ $rel->name }}">
-                                <img src="{{ $rel->imageUrl() }}" alt="{{ $rel->name }}" loading="lazy">
-                                <div class="discovery-tour-badges">
-                                    <span class="tour-card-badge">{{ $rel->base_location }}</span>
-                                    <span class="tour-card-type-badge">{{ $rel->categoryLabel() }}</span>
-                                </div>
+                        <article class="pkg-card discovery-tour-card tour-card">
+                            <a href="{{ route('cabs.show', $rel) }}" class="pkg-compact-media discovery-tour-thumb" aria-label="{{ $rel->name }}">
+                                <img src="{{ $rel->imageUrl() }}" alt="{{ $rel->name }}" loading="lazy" class="pkg-card-img">
+                                <span class="pkg-compact-dest brush-pill">{{ $rel->base_location }}</span>
+                                <span class="pkg-compact-rating brush-pill brush-pill--dark">
+                                    <span>{{ $rel->seats }} Seats</span>
+                                </span>
                             </a>
-                            <div class="discovery-tour-body tour-card-body">
-                                <h3 class="discovery-tour-title tour-card-title"><a href="{{ route('cabs.show', $rel) }}">{{ $rel->name }}</a></h3>
-                                <div class="discovery-tour-footer tour-card-footer">
-                                    <div class="discovery-price-lockup tour-price-line">
-                                        <span class="price-eyebrow">From</span>
-                                        <div class="price-val-row">
-                                            <span class="price-amount">₹{{ number_format((float) $rel->price_per_day, 0) }}</span>
-                                            <span class="price-suffix">/ day</span>
+                            <div class="pkg-card-body discovery-tour-body">
+                                <div class="pkg-card-main">
+                                    <div class="pkg-card-meta">
+                                        <span class="pkg-duration">{{ $rel->categoryLabel() }}</span>
+                                        <span class="pkg-meta-dot" aria-hidden="true"></span>
+                                        <span class="pkg-type">{{ ucfirst($rel->transmission) }} &bull; {{ ucfirst($rel->fuel_type) }}</span>
+                                    </div>
+                                    <h3 class="pkg-card-title discovery-tour-title">
+                                        <a href="{{ route('cabs.show', $rel) }}">{{ $rel->name }}</a>
+                                    </h3>
+                                </div>
+                                <div class="pkg-card-footer discovery-tour-footer">
+                                    <div class="pkg-price-group">
+                                        <div class="pkg-price-row">
+                                            <span class="pkg-currency">₹</span>
+                                            <span class="pkg-val">{{ number_format((float) $rel->price_per_day, 0) }}</span>
+                                            <span class="pkg-unit">/ day</span>
                                         </div>
                                     </div>
-                                    <a href="{{ route('cabs.show', $rel) }}" class="btn btn-outline-soft btn-tour-book">
+                                    <a href="{{ route('cabs.show', $rel) }}" class="pkg-book-link">
                                         <span>View Cab</span>
-                                        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
+                                        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                                     </a>
                                 </div>
                             </div>

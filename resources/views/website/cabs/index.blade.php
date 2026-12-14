@@ -44,28 +44,6 @@
             <img src="{{ asset('images/decor/gallery-plane-trail.png') }}" alt="">
         </div>
         <div class="container">
-            {{-- Quick Vehicle Class Pill Bar --}}
-            <div class="tours-quick-categories-wrap" aria-label="Vehicle Classes">
-                <div class="tours-quick-categories">
-                    <a href="{{ route('cabs.index', request()->except('category', 'page')) }}"
-                       class="quick-category-pill {{ empty($filters['category']) ? 'is-active' : '' }}">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
-                        <span>All Vehicles</span>
-                    </a>
-                    @foreach ($categories as $key => $label)
-                        @php
-                            $isActive = $filters['category'] === $key;
-                            $catUrl = $isActive
-                                ? route('cabs.index', request()->except('category', 'page'))
-                                : route('cabs.index', array_merge(request()->except('page'), ['category' => $key]));
-                        @endphp
-                        <a href="{{ $catUrl }}" class="quick-category-pill {{ $isActive ? 'is-active' : '' }}">
-                            <span>{{ $label }}</span>
-                        </a>
-                    @endforeach
-                </div>
-            </div>
-
             {{-- Mobile Filter Toggle Bar --}}
             <div class="tours-mobile-filter-bar">
                 <button type="button" class="btn btn-outline-soft tours-filter-toggle-btn" id="toursFilterToggle" aria-expanded="false" aria-controls="toursFilterSidebar">

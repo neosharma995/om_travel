@@ -1,13 +1,31 @@
 @extends('layouts.website')
 
 @section('title', $post->title.' — '.($siteSettings['site_name'] ?? 'OmTravel'))
+@section('meta_title', $post->seoTitle($post->title, $siteSettings['site_name'] ?? 'OmTravel'))
+@section('meta_description', $post->seoDescription($post->excerpt ?: $post->content))
+@section('meta_keywords', $post->seoKeywords() ?? '')
+@section('meta_robots', $post->seoRobots())
+@section('og_image', $post->seoOgImageUrl())
+@section('og_type', 'article')
+
+@push('structured_data')
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'BlogPosting',
+    'headline' => $post->title,
+    'description' => $post->seoDescription($post->excerpt ?: $post->content),
+    'image' => url($post->seoOgImageUrl()),
+    'url' => route('blog.show', $post),
+    'datePublished' => ($post->published_at ?? $post->created_at)?->toAtomString(),
+    'dateModified' => $post->updated_at?->toAtomString(),
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+</script>
+@endpush
 
 @section('content')
     {{-- Editorial Article Header & Hero Banner --}}
-    <section class="article-header-section">
-        <div class="detail-hero-decor detail-hero-decor--balloon" aria-hidden="true">
-            <img src="{{ asset('images/decor/article-balloon-sketch.png') }}" alt="">
-        </div>
+    <section class="page-banner detail-page-banner" style="--hero-bg: url('{{ \App\Support\MediaUrl::resolve($post->image, asset('images/himachal/spiti.jpg')) }}');">
         <div class="container">
             <div class="article-header-inner">
                 {{-- Breadcrumbs Navigation --}}
@@ -79,7 +97,13 @@
                         </span>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
 
+    <section class="article-media-strip">
+        <div class="container">
+            <div class="article-header-inner">
                 {{-- Large Dramatic Cover Media --}}
                 <div class="article-hero-media">
                     <img src="{{ $post->imageUrl() }}" alt="{{ $post->title }}" class="article-hero-img">

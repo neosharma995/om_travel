@@ -1,13 +1,35 @@
 @extends('layouts.website')
 
 @section('title', $tour->title.' — '.($siteSettings['site_name'] ?? 'OmTravel'))
+@section('meta_title', $tour->seoTitle($tour->title, $siteSettings['site_name'] ?? 'OmTravel'))
+@section('meta_description', $tour->seoDescription($tour->summary ?: $tour->description))
+@section('meta_keywords', $tour->seoKeywords() ?? '')
+@section('meta_robots', $tour->seoRobots())
+@section('og_image', $tour->seoOgImageUrl())
+@section('og_type', 'product')
+
+@push('structured_data')
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'TouristTrip',
+    'name' => $tour->title,
+    'description' => $tour->seoDescription($tour->summary ?: $tour->description),
+    'image' => url($tour->seoOgImageUrl()),
+    'url' => route('tours.show', $tour),
+    'offers' => [
+        '@type' => 'Offer',
+        'price' => (float) $tour->price,
+        'priceCurrency' => 'INR',
+        'availability' => $tour->is_active ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    ],
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+</script>
+@endpush
 
 @section('content')
     {{-- Tour Package Hero Header --}}
-    <section class="tour-detail-hero">
-        <div class="detail-hero-decor detail-hero-decor--plane" aria-hidden="true">
-            <img src="{{ asset('images/decor/gallery-plane-trail.png') }}" alt="">
-        </div>
+    <section class="page-banner detail-page-banner" style="--hero-bg: url('{{ \App\Support\MediaUrl::resolve($tour->image, asset('images/himachal/spiti.jpg')) }}');">
         <div class="container">
             {{-- Top Navigation & Breadcrumbs --}}
             <div class="tour-hero-top-nav">
@@ -22,14 +44,6 @@
                     <span class="crumb-sep">&rsaquo;</span>
                     <span class="crumb-current">{{ \Illuminate\Support\Str::limit($tour->title, 36) }}</span>
                 </nav>
-
-                <a href="{{ route('tours.index') }}" class="tour-back-link">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
-                        <line x1="19" y1="12" x2="5" y2="12"/>
-                        <polyline points="12 19 5 12 12 5"/>
-                    </svg>
-                    <span>All Tour Packages</span>
-                </a>
             </div>
 
             {{-- Tour Badges & Main Title --}}
@@ -67,9 +81,14 @@
                 @if ($tour->summary)
                     <p class="tour-detail-summary-lead">{{ $tour->summary }}</p>
                 @endif
+            </div>
+        </div>
+    </section>
 
-                {{-- Key Package Highlights Ribbon --}}
-                <div class="tour-key-specs-ribbon">
+    <section class="tour-detail-showcase-strip">
+        <div class="container">
+            {{-- Key Package Highlights Ribbon --}}
+            <div class="tour-key-specs-ribbon">
                     <div class="tour-spec-item">
                         <div class="tour-spec-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
@@ -124,50 +143,6 @@
                             <strong class="tour-spec-value">Instant Reservation</strong>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            {{-- Large Hero Showcase Image & Gallery Frame --}}
-            <div class="tour-hero-gallery-wrap">
-                <div class="tour-hero-media-card"
-                     tabindex="0"
-                     role="button"
-                     aria-label="View {{ $tour->title }} cover image in high resolution"
-                     data-lightbox-src="{{ $tour->imageUrl() }}"
-                     data-lightbox-title="{{ $tour->title }}"
-                     data-lightbox-location="{{ $tour->location ?? ($tour->destination->name ?? 'Sanctuary Tour') }}">
-
-                    <img src="{{ $tour->imageUrl() }}" alt="{{ $tour->title }}" class="tour-hero-cover-img">
-                    <div class="tour-hero-cover-overlay"></div>
-
-                    {{-- Top Overlays --}}
-                    <div class="tour-hero-overlay-top">
-                        <span class="tour-hero-destination-pill">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                                <circle cx="12" cy="10" r="3"/>
-                            </svg>
-                            <span>{{ $tour->destination->name ?? ($tour->location ?? 'Global Journey') }}</span>
-                        </span>
-
-                        <span class="tour-hero-zoom-btn" title="View Full Photo">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
-                                <polyline points="15 3 21 3 21 9"/>
-                                <polyline points="9 21 3 21 3 15"/>
-                                <line x1="21" y1="3" x2="14" y2="10"/>
-                                <line x1="3" y1="21" x2="10" y2="14"/>
-                            </svg>
-                        </span>
-                    </div>
-
-                    {{-- Bottom Overlays --}}
-                    <div class="tour-hero-overlay-bottom">
-                        <div class="tour-hero-caption-note">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                            <span>Curated Field Photography &bull; Click to Expand</span>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -176,8 +151,51 @@
     <section class="page-section tour-detail-section">
         <div class="container">
             <div class="tour-detail-grid-layout">
-                {{-- Left Content Column (Overview, Highlights, Inclusions, Itinerary, Essentials) --}}
+                {{-- Left Content Column (Showcase Photo, Overview, Highlights, Inclusions, Itinerary, Essentials) --}}
                 <div class="tour-detail-content-area">
+                    {{-- Hero Showcase Image & Gallery Frame --}}
+                    <div class="tour-hero-gallery-wrap">
+                        <div class="tour-hero-media-card"
+                             tabindex="0"
+                             role="button"
+                             aria-label="View {{ $tour->title }} cover image in high resolution"
+                             data-lightbox-src="{{ $tour->imageUrl() }}"
+                             data-lightbox-title="{{ $tour->title }}"
+                             data-lightbox-location="{{ $tour->location ?? ($tour->destination->name ?? 'Sanctuary Tour') }}">
+
+                            <img src="{{ $tour->imageUrl() }}" alt="{{ $tour->title }}" class="tour-hero-cover-img">
+                            <div class="tour-hero-cover-overlay"></div>
+
+                            {{-- Top Overlays --}}
+                            <div class="tour-hero-overlay-top">
+                                <span class="tour-hero-destination-pill">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    <span>{{ $tour->destination->name ?? ($tour->location ?? 'Global Journey') }}</span>
+                                </span>
+
+                                <span class="tour-hero-zoom-btn" title="View Full Photo">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
+                                        <polyline points="15 3 21 3 21 9"/>
+                                        <polyline points="9 21 3 21 3 15"/>
+                                        <line x1="21" y1="3" x2="14" y2="10"/>
+                                        <line x1="3" y1="21" x2="10" y2="14"/>
+                                    </svg>
+                                </span>
+                            </div>
+
+                            {{-- Bottom Overlays --}}
+                            <div class="tour-hero-overlay-bottom">
+                                <div class="tour-hero-caption-note">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                                    <span>Curated Field Photography &bull; Click to Expand</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     {{-- 1. Expedition Overview --}}
                     <div class="tour-section-block tour-overview-block">
                         <div class="tour-block-header">
@@ -603,46 +621,56 @@
                         </a>
                     </div>
 
-                    <div class="tours-grid-3">
+                    <div class="tours-grid-catalog tours-grid-3">
                         @foreach ($relatedTours as $related)
-                            <article class="tour-card tour-detail-related-card">
-                                <a href="{{ route('tours.show', $related) }}" class="tour-card-thumb" aria-label="{{ $related->title }}">
-                                    <img src="{{ $related->imageUrl() }}" alt="{{ $related->title }}" loading="lazy">
-                                    @if ($related->category)
-                                        <span class="tour-card-badge">{{ $related->category->name }}</span>
+                            <article class="pkg-card discovery-tour-card tour-card">
+                                <a href="{{ route('tours.show', $related) }}" class="pkg-compact-media discovery-tour-thumb" aria-label="{{ $related->title }}">
+                                    <img src="{{ $related->imageUrl() }}" alt="{{ $related->title }}" loading="lazy" class="pkg-card-img">
+                                    @if ($related->destination)
+                                        <span class="pkg-compact-dest brush-pill">{{ $related->destination->name }}</span>
+                                    @elseif ($related->category)
+                                        <span class="pkg-compact-dest brush-pill">{{ $related->category->name }}</span>
                                     @endif
+                                    <span class="pkg-compact-rating brush-pill brush-pill--dark" aria-label="{{ number_format((float) $related->rating, 1) }} rating">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                        <span>{{ number_format((float) $related->rating, 1) }}</span>
+                                    </span>
                                 </a>
 
-                                <div class="tour-card-body">
-                                    <div class="tour-card-meta">
-                                        @if ($related->location)
-                                            <span class="tour-card-location">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                                <span>{{ $related->location }}</span>
+                                <div class="pkg-card-body discovery-tour-body">
+                                    <div class="pkg-card-main">
+                                        <div class="pkg-card-meta">
+                                            <span class="pkg-duration">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                                <span>{{ $related->displayDuration() }}</span>
                                             </span>
+                                            @if ($related->tourType || $related->category)
+                                                <span class="pkg-meta-dot" aria-hidden="true"></span>
+                                                <span class="pkg-type">{{ $related->tourType?->name ?? $related->category?->name }}</span>
+                                            @endif
+                                        </div>
+
+                                        <h3 class="pkg-card-title">
+                                            <a href="{{ route('tours.show', $related) }}">{{ $related->title }}</a>
+                                        </h3>
+
+                                        @if ($related->summary)
+                                            <p class="pkg-card-summary">{{ $related->summary }}</p>
                                         @endif
-                                        <span class="tour-card-rating">
-                                            <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                            <span>{{ number_format((float) $related->rating, 1) }}</span>
-                                        </span>
                                     </div>
 
-                                    <h3 class="tour-card-title">
-                                        <a href="{{ route('tours.show', $related) }}">{{ $related->title }}</a>
-                                    </h3>
+                                    <div class="pkg-card-footer">
+                                        <div class="pkg-price-group">
+                                            <div class="pkg-price-row">
+                                                <span class="pkg-currency">₹</span>
+                                                <span class="pkg-val">{{ number_format((float) $related->price, 0) }}</span>
+                                                <span class="pkg-unit">/ guest</span>
+                                            </div>
+                                        </div>
 
-                                    <div class="tour-price-line">
-                                        <span class="price-val">₹{{ number_format((float) $related->price, 2) }}</span>
-                                        <span class="price-unit">/ Person</span>
-                                    </div>
-
-                                    <div class="tour-card-footer">
-                                        <span class="tour-duration">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                                            <span>{{ $related->displayDuration() }}</span>
-                                        </span>
-                                        <a href="{{ route('tours.show', $related) }}" class="btn btn-outline-soft tour-card-btn">
-                                            <span>View Tour</span>
+                                        <a href="{{ route('tours.show', $related) }}" class="pkg-book-link">
+                                            <span>Book Now</span>
+                                            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                                         </a>
                                     </div>
                                 </div>

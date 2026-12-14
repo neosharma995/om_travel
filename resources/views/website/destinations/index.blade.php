@@ -20,23 +20,6 @@
                     <span>&rsaquo;</span>
                     <span>Destinations</span>
                 </div>
-
-                <div class="destinations-banner-stats">
-                    <div class="dest-banner-stat-item">
-                        <span class="dest-stat-val">{{ $destinations->count() }}</span>
-                        <span class="dest-stat-lbl">Curated Sanctuaries</span>
-                    </div>
-                    <div class="dest-banner-stat-divider"></div>
-                    <div class="dest-banner-stat-item">
-                        <span class="dest-stat-val">100%</span>
-                        <span class="dest-stat-lbl">Verified Guides</span>
-                    </div>
-                    <div class="dest-banner-stat-divider"></div>
-                    <div class="dest-banner-stat-item">
-                        <span class="dest-stat-val">Bespoke</span>
-                        <span class="dest-stat-lbl">Custom Itineraries</span>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
@@ -187,58 +170,48 @@
                         <span class="dest-mosaic-count-badge">{{ $remainingDestinations->count() }} Regions Available</span>
                     </div>
 
-                    <div class="destinations-mosaic-grid">
+                    <div class="tours-grid-catalog tours-grid-3">
                         @foreach ($remainingDestinations as $index => $destination)
-                            @php
-                                $cardVariant = $index % 5;
-                            @endphp
-
-                            <article class="dest-mosaic-card dest-mosaic-card--variant-{{ $cardVariant }}">
-                                <a href="{{ route('destinations.show', $destination) }}" class="dest-mosaic-thumb" aria-label="Explore {{ $destination->name }}">
-                                    <img src="{{ $destination->imageUrl() }}" alt="{{ $destination->name }}" loading="lazy">
-                                    <div class="dest-mosaic-overlay"></div>
-
-                                    <div class="dest-mosaic-badges">
-                                        @if ($destination->country)
-                                            <span class="dest-mosaic-pill dest-mosaic-pill--country">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                                {{ $destination->country }}
-                                            </span>
-                                        @endif
-                                        @if ($destination->is_popular)
-                                            <span class="dest-mosaic-pill dest-mosaic-pill--popular">
-                                                <svg viewBox="0 0 24 24" fill="currentColor" width="11" height="11"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                                Popular
-                                            </span>
-                                        @endif
-                                    </div>
-
-                                    <div class="dest-mosaic-listings-capsule">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <article class="pkg-card discovery-tour-card tour-card">
+                                <a href="{{ route('destinations.show', $destination) }}" class="pkg-compact-media discovery-tour-thumb" aria-label="Explore {{ $destination->name }}">
+                                    <img src="{{ $destination->imageUrl() }}" alt="{{ $destination->name }}" loading="lazy" class="pkg-card-img">
+                                    @if ($destination->country)
+                                        <span class="pkg-compact-dest brush-pill">{{ $destination->country }}</span>
+                                    @endif
+                                    <span class="pkg-compact-rating brush-pill brush-pill--dark">
                                         <span>{{ $destination->displayListingsCount() }}</span>
-                                    </div>
+                                    </span>
                                 </a>
 
-                                <div class="dest-mosaic-body">
-                                    <div class="dest-mosaic-meta">
-                                        <span class="dest-mosaic-index">Region {{ sprintf('%02d', $index + 1) }}</span>
+                                <div class="pkg-card-body discovery-tour-body">
+                                    <div class="pkg-card-main">
+                                        <div class="pkg-card-meta">
+                                            <span class="pkg-duration">Region {{ sprintf('%02d', $index + 1) }}</span>
+                                            @if ($destination->is_popular)
+                                                <span class="pkg-meta-dot" aria-hidden="true"></span>
+                                                <span class="pkg-type">Popular Sanctuary</span>
+                                            @endif
+                                        </div>
+
+                                        <h3 class="pkg-card-title discovery-tour-title">
+                                            <a href="{{ route('destinations.show', $destination) }}">{{ $destination->name }}</a>
+                                        </h3>
+
+                                        @if ($destination->description)
+                                            <p class="pkg-card-summary">{{ \Illuminate\Support\Str::limit($destination->description, 110) }}</p>
+                                        @endif
                                     </div>
 
-                                    <h3 class="dest-mosaic-title">
-                                        <a href="{{ route('destinations.show', $destination) }}">{{ $destination->name }}</a>
-                                    </h3>
+                                    <div class="pkg-card-footer discovery-tour-footer">
+                                        <div class="pkg-price-group">
+                                            <div class="pkg-price-row">
+                                                <span class="pkg-unit">{{ $destination->displayListingsCount() }}</span>
+                                            </div>
+                                        </div>
 
-                                    @if ($destination->description)
-                                        <p class="dest-mosaic-desc">{{ \Illuminate\Support\Str::limit($destination->description, 110) }}</p>
-                                    @endif
-
-                                    <div class="dest-mosaic-footer">
-                                        <a href="{{ route('destinations.show', $destination) }}" class="dest-mosaic-link">
-                                            <span>Explore {{ $destination->name }}</span>
-                                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
-                                        </a>
-                                        <a href="{{ route('tours.index', ['destination' => $destination->slug]) }}" class="dest-mosaic-tours-btn" title="View all tours in {{ $destination->name }}">
-                                            <span>{{ $destination->displayListingsCount() }}</span>
+                                        <a href="{{ route('destinations.show', $destination) }}" class="pkg-book-link">
+                                            <span>Explore</span>
+                                            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                                         </a>
                                     </div>
                                 </div>

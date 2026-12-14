@@ -1,6 +1,31 @@
 @extends('layouts.placements')
 
 @section('title', $job->title.' — '.($siteSettings['site_name'] ?? 'OmTravel').' Placements')
+@section('meta_title', $job->seoTitle($job->title.' — '.$job->company_name, $siteSettings['site_name'] ?? 'OmTravel'))
+@section('meta_description', $job->seoDescription($job->summary ?: $job->description))
+@section('meta_keywords', $job->seoKeywords() ?? '')
+@section('meta_robots', $job->seoRobots())
+@section('og_image', $job->seoOgImageUrl())
+
+@push('structured_data')
+<script type="application/ld+json">
+{!! json_encode([
+    '@context' => 'https://schema.org',
+    '@type' => 'JobPosting',
+    'title' => $job->title,
+    'description' => $job->seoDescription($job->summary ?: $job->description),
+    'hiringOrganization' => [
+        '@type' => 'Organization',
+        'name' => $job->company_name,
+    ],
+    'jobLocation' => [
+        '@type' => 'Place',
+        'address' => $job->location,
+    ],
+    'employmentType' => strtoupper(str_replace('-', '_', $job->job_type)),
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+</script>
+@endpush
 
 @section('content')
     <section class="pl-section">
