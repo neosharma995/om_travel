@@ -5,6 +5,12 @@
 @section('content')
     {{-- Editorial Hero Banner --}}
     <section class="page-banner blog-hero-banner">
+        <div class="page-banner-decor page-banner-decor--balloons" aria-hidden="true">
+            <img src="{{ asset('images/decor/article-balloons-color.png') }}" alt="">
+        </div>
+        <div class="page-banner-decor page-banner-decor--plane" aria-hidden="true">
+            <img src="{{ asset('images/decor/gallery-plane-trail.png') }}" alt="">
+        </div>
         <div class="container">
             <div class="blog-banner-content">
                 <span class="blog-banner-eyebrow">
@@ -42,6 +48,12 @@
 
     {{-- Main Blog Magazine Section --}}
     <section class="page-section blog-magazine-section">
+        <div class="page-section-decor page-section-decor--balloon-sketch" aria-hidden="true">
+            <img src="{{ asset('images/decor/article-balloon-sketch.png') }}" alt="">
+        </div>
+        <div class="page-section-decor page-section-decor--balloons-color" aria-hidden="true">
+            <img src="{{ asset('images/decor/article-balloons-color.png') }}" alt="">
+        </div>
         <div class="container">
             {{-- Category Filter & Editorial Navigation Toolbar --}}
             <div class="blog-nav-toolbar">

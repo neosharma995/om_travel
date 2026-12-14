@@ -16459,3 +16459,845 @@ a.pagination-btn:hover {
         font-size: 12px;
     }
 }
+
+/* ==========================================================================
+   INNER PAGES UNIFIED EDITORIAL DESIGN SYSTEM (Matches Finalized Homepage)
+   ========================================================================== */
+
+/* 1. Unified Dark Coastal Teal Page Banners + Mountain Silhouette Watermark */
+.page-banner,
+.tours-page-banner,
+.gallery-hero-banner,
+.blog-hero-banner,
+.destinations-hero-banner,
+.dest-detail-hero-banner,
+.legal-hero-banner,
+.contact-hero-banner {
+    background: linear-gradient(135deg, #09222B 0%, #0D3540 54%, #134A59 100%);
+    color: var(--white);
+    padding: 76px 0 68px;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-banner::after,
+.tours-page-banner::after,
+.gallery-hero-banner::after,
+.blog-hero-banner::after,
+.destinations-hero-banner::after,
+.dest-detail-hero-banner::after,
+.legal-hero-banner::after,
+.contact-hero-banner::after {
+    content: "";
+    position: absolute;
+    right: -40px;
+    bottom: -10px;
+    width: min(640px, 56vw);
+    height: 190px;
+    background: url("../images/decor/mountain-line-art.svg") no-repeat right bottom / contain;
+    filter: brightness(0) invert(1);
+    opacity: 0.085;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.page-banner > .container,
+.tours-page-banner > .container,
+.gallery-hero-banner > .container,
+.blog-hero-banner > .container,
+.destinations-hero-banner > .container,
+.dest-detail-hero-banner > .container,
+.legal-hero-banner > .container,
+.contact-hero-banner > .container {
+    position: relative;
+    z-index: 2;
+}
+
+.page-banner-decor {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    user-select: none;
+}
+
+.page-banner-decor img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.page-banner-decor--plane {
+    top: 26px;
+    right: 6%;
+    width: 195px;
+    opacity: 0.72;
+    filter: brightness(0) invert(1);
+    animation: hero-float-plane 5.6s ease-in-out infinite;
+}
+
+.page-banner-decor--route {
+    top: 22px;
+    right: 7%;
+    width: 180px;
+    opacity: 0.42;
+    filter: brightness(0) invert(1);
+    animation: hero-float-plane 6.4s ease-in-out infinite;
+}
+
+.page-banner-decor--cloud {
+    top: 24px;
+    right: 8%;
+    width: 190px;
+    opacity: 0.24;
+    filter: brightness(0) invert(1);
+}
+
+.page-banner-decor--camera {
+    bottom: 24px;
+    left: 4%;
+    width: 170px;
+    opacity: 0.36;
+    filter: brightness(0) invert(1);
+}
+
+.page-banner-decor--balloons {
+    top: 20px;
+    left: 5%;
+    width: 155px;
+    opacity: 0.78;
+    animation: hero-float-plane 6.2s ease-in-out infinite;
+}
+
+/* Handwritten Cyan Eyebrow & Playfair Display Banner Title */
+.tours-banner-eyebrow,
+.destinations-eyebrow,
+.dest-detail-eyebrow,
+.gallery-eyebrow,
+.blog-banner-eyebrow,
+.legal-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-script);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.15;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    color: #7FE0F4;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin-bottom: 10px;
+}
+
+.tours-banner-eyebrow svg,
+.destinations-eyebrow svg,
+.dest-detail-eyebrow svg,
+.gallery-eyebrow svg,
+.blog-banner-eyebrow svg,
+.legal-eyebrow svg {
+    color: #7FE0F4;
+    flex-shrink: 0;
+}
+
+.page-banner-title,
+.dest-detail-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 600;
+    line-height: 1.14;
+    color: var(--white);
+    letter-spacing: 0.005em;
+    margin-bottom: 12px;
+}
+
+.tours-banner-desc,
+.destinations-banner-desc,
+.gallery-banner-desc,
+.blog-banner-desc,
+.legal-hero-desc {
+    font-family: var(--font-sans);
+    font-size: 15.5px;
+    line-height: 1.72;
+    color: rgba(232, 246, 250, 0.88);
+    max-width: 680px;
+}
+
+.page-banner .breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #BCEAF5;
+    font-size: 13px;
+}
+
+.page-banner .breadcrumb a {
+    color: #FFFFFF;
+    transition: color 0.2s ease;
+}
+
+.page-banner .breadcrumb a:hover {
+    color: #7FE0F4;
+}
+
+.destinations-banner-stats,
+.gallery-meta-badge,
+.blog-hallmark-badge,
+.legal-meta-pill,
+.dest-stat-pill {
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+}
+
+/* 2. Inner Section Surfaces & Floating Decorative Visuals */
+.tours-discovery-section,
+.destinations-discovery-section,
+.dest-dossier-section,
+.dest-tours-section,
+.gallery-showcase-section,
+.blog-magazine-section,
+.contact-discovery-section,
+.legal-page-section,
+.auth-section {
+    background: linear-gradient(180deg, #EDF5F8 0%, #F7FBFC 68%, #FFFFFF 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.tours-discovery-section > .container,
+.destinations-discovery-section > .container,
+.dest-dossier-section > .container,
+.dest-tours-section > .container,
+.gallery-showcase-section > .container,
+.blog-magazine-section > .container,
+.contact-discovery-section > .container,
+.legal-page-section > .container,
+.auth-section > .container {
+    position: relative;
+    z-index: 2;
+}
+
+.page-section-decor {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    user-select: none;
+}
+
+.page-section-decor img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.page-section-decor--girl-right {
+    right: -12px;
+    top: 120px;
+    width: 165px;
+    opacity: 0.9;
+    animation: hero-float-plane 5.8s ease-in-out infinite;
+}
+
+.page-section-decor--dhattu-left {
+    left: -10px;
+    bottom: 90px;
+    width: 170px;
+    opacity: 0.9;
+    animation: hero-float-plane 6s ease-in-out infinite;
+}
+
+.page-section-decor--dhattu-right {
+    right: -10px;
+    top: 100px;
+    width: 165px;
+    opacity: 0.9;
+    animation: hero-float-plane 6s ease-in-out infinite;
+}
+
+.page-section-decor--route-left {
+    left: 16px;
+    top: 28px;
+    width: 175px;
+    opacity: 0.55;
+    animation: hero-float-plane 6.5s ease-in-out infinite;
+}
+
+.page-section-decor--plane-right {
+    right: 28px;
+    top: 26px;
+    width: 190px;
+    opacity: 0.52;
+    animation: hero-float-plane 5.4s ease-in-out infinite;
+}
+
+.page-section-decor--camera-left {
+    left: 10px;
+    top: 40px;
+    width: 145px;
+    opacity: 0.78;
+}
+
+.page-section-decor--cloud-right {
+    right: 24px;
+    top: 30px;
+    width: 185px;
+    opacity: 0.45;
+}
+
+.page-section-decor--balloon-sketch {
+    right: 20px;
+    top: 34px;
+    width: 145px;
+    opacity: 0.28;
+    animation: hero-float-plane 6.4s ease-in-out infinite;
+}
+
+.page-section-decor--balloons-color {
+    left: 18px;
+    top: 24px;
+    width: 155px;
+    opacity: 0.85;
+    animation: hero-float-plane 5.8s ease-in-out infinite;
+}
+
+.page-section-decor--couple-right {
+    right: -14px;
+    bottom: 30px;
+    width: 185px;
+    opacity: 0.92;
+}
+
+/* 3. Detail Hero Headers (Tours / Cabs / Hotels / Blog Articles) */
+.tour-detail-hero,
+.article-header-section {
+    background: linear-gradient(180deg, #E8F4F8 0%, #FFFFFF 100%);
+    border-bottom: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.tour-detail-hero > .container,
+.article-header-section > .container {
+    position: relative;
+    z-index: 2;
+}
+
+.detail-hero-decor {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.detail-hero-decor img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.detail-hero-decor--plane {
+    top: 24px;
+    right: 5%;
+    width: 195px;
+    opacity: 0.56;
+    animation: hero-float-plane 5.6s ease-in-out infinite;
+}
+
+.detail-hero-decor--route {
+    top: 24px;
+    right: 6%;
+    width: 180px;
+    opacity: 0.48;
+    animation: hero-float-plane 6.2s ease-in-out infinite;
+}
+
+.detail-hero-decor--cloud {
+    top: 20px;
+    right: 6%;
+    width: 205px;
+    opacity: 0.5;
+}
+
+.detail-hero-decor--balloon {
+    top: 24px;
+    right: 5%;
+    width: 155px;
+    opacity: 0.34;
+    animation: hero-float-plane 6.4s ease-in-out infinite;
+}
+
+/* 4. Frameless, Shadowless Editorial Cards + Playfair Display Titles + Smooth Scale Hover */
+.discovery-tour-card,
+.tour-card,
+.filter-sidebar-card,
+.tours-catalog-header,
+.destinations-toolbar,
+.dest-spotlight-card,
+.dest-mosaic-card,
+.dest-dossier-card,
+.dest-tour-card,
+.photo-card,
+.blog-lead-story,
+.blog-twin-card,
+.blog-catalog-card,
+.related-card,
+.blog-nav-toolbar,
+.gallery-nav-bar,
+.contact-form-card,
+.legal-toc-card,
+.legal-article-card,
+.tour-booking-card,
+.tour-section-block,
+.article-sidebar-dossier,
+.auth-form-card {
+    background-color: var(--white);
+    border: none;
+    box-shadow: none;
+    border-radius: 22px;
+}
+
+.contact-info-card,
+.tour-spec-item,
+.dest-perk-box,
+.article-nav-card {
+    background-color: #EFF5F7;
+    border: none;
+    box-shadow: none;
+    border-radius: 18px;
+}
+
+.discovery-tour-card:hover,
+.tour-card:hover,
+.dest-spotlight-card:hover,
+.dest-mosaic-card:hover,
+.dest-tour-card:hover,
+.photo-card:hover,
+.blog-lead-story:hover,
+.blog-twin-card:hover,
+.blog-catalog-card:hover,
+.related-card:hover {
+    border: none;
+    box-shadow: none;
+    transform: translateY(-2px);
+}
+
+/* Editorial Display Typography Across Cards & Detail Views */
+.discovery-tour-title,
+.tour-card-title,
+.dest-spotlight-title,
+.dest-mosaic-title,
+.dest-dossier-title,
+.dest-tour-title,
+.blog-lead-title,
+.blog-twin-title,
+.blog-catalog-title,
+.related-card-title,
+.tour-detail-heading,
+.article-main-title,
+.contact-form-card h3,
+.legal-section-heading,
+.legal-toc-title,
+.auth-panel-title,
+.auth-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.005em;
+}
+
+/* Smooth Homepage Ease-In Image Hover Zoom (1.022) */
+.discovery-tour-thumb img,
+.tour-card-thumb img,
+.dest-spotlight-media img,
+.dest-mosaic-thumb img,
+.dest-dossier-media img,
+.dest-tour-thumb img,
+.photo-card img,
+.blog-lead-media img,
+.blog-twin-media img,
+.blog-catalog-media img,
+.related-card-media img {
+    transition: transform 0.35s ease-in;
+}
+
+.discovery-tour-card:hover .discovery-tour-thumb img,
+.tour-card:hover .tour-card-thumb img,
+.dest-spotlight-card:hover .dest-spotlight-media img,
+.dest-mosaic-card:hover .dest-mosaic-thumb img,
+.dest-tour-card:hover .dest-tour-thumb img,
+.photo-card:hover img,
+.blog-lead-story:hover .blog-lead-media img,
+.blog-twin-card:hover .blog-twin-media img,
+.blog-catalog-card:hover .blog-catalog-media img,
+.related-card:hover .related-card-media img {
+    transform: scale(1.022);
+}
+
+/* 5. Dry-Brush Paint Swatch Badges Over Card Media */
+.tour-card-badge,
+.tour-card-featured-badge,
+.spotlight-badge--lead,
+.spotlight-badge--country,
+.dest-mosaic-pill,
+.dest-dossier-badge,
+.dest-tour-duration-badge {
+    --brush-bg: rgba(8, 28, 36, 0.9);
+    --brush-color: #FFFFFF;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    color: var(--brush-color);
+    padding: 6px 14px;
+    font-weight: 700;
+    isolation: isolate;
+}
+
+.tour-card-badge,
+.tour-card-featured-badge,
+.spotlight-badge--lead,
+.spotlight-badge--country,
+.dest-mosaic-pill,
+.dest-tour-duration-badge {
+    position: relative;
+}
+
+.dest-dossier-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 2;
+}
+
+.tour-card-featured-badge,
+.spotlight-badge--lead,
+.dest-mosaic-pill--popular,
+.dest-dossier-badge {
+    --brush-bg: rgba(28, 168, 203, 0.94);
+    --brush-color: #FFFFFF;
+}
+
+.tour-card-badge::before,
+.tour-card-featured-badge::before,
+.spotlight-badge--lead::before,
+.spotlight-badge--country::before,
+.dest-mosaic-pill::before,
+.dest-dossier-badge::before,
+.dest-tour-duration-badge::before {
+    content: "";
+    position: absolute;
+    inset: -3px -7px;
+    z-index: -1;
+    background-color: var(--brush-bg);
+    -webkit-mask-image: url("../images/shapes/brush-stroke-bg.png?v=1");
+    mask-image: url("../images/shapes/brush-stroke-bg.png?v=1");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-mode: alpha;
+    mask-mode: alpha;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 10px rgba(6, 20, 26, 0.22));
+}
+
+/* 6. Homepage-Matched Pill Filter Tabs & Filled Cyan Book Now Buttons */
+.quick-category-pill,
+.dest-filter-tab,
+.gallery-filter-pill,
+.blog-filter-pill {
+    border: none;
+    background: var(--white);
+    box-shadow: none;
+    border-radius: 999px;
+}
+
+.quick-category-pill.is-active,
+.quick-category-pill:hover,
+.dest-filter-tab.is-active,
+.dest-filter-tab:hover,
+.gallery-filter-pill.is-active,
+.gallery-filter-pill:hover,
+.blog-filter-pill.is-active,
+.blog-filter-pill:hover {
+    background: var(--primary-cyan);
+    color: var(--white);
+    border: none;
+}
+
+.btn-tour-book {
+    background: var(--primary-cyan);
+    color: var(--white);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+}
+
+.btn-tour-book svg {
+    width: 17px;
+    height: 17px;
+    transition: transform 0.25s ease;
+}
+
+.btn-tour-book:hover {
+    background: var(--primary-cyan-dark);
+    color: var(--white);
+}
+
+.btn-tour-book:hover svg {
+    transform: translateX(4px);
+}
+
+/* 7. Auth Pages Deep Coastal Stage + Serif Polish */
+.auth-info-panel {
+    background: linear-gradient(145deg, #09222B 0%, #0D3540 56%, #134A59 100%);
+    box-shadow: none;
+    border: none;
+}
+
+.auth-eyebrow {
+    font-family: var(--font-script);
+    font-size: 27px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    color: #7FE0F4;
+}
+
+.auth-submit-btn {
+    border-radius: 999px;
+    gap: 8px;
+}
+
+.auth-submit-btn svg {
+    transition: transform 0.25s ease;
+}
+
+.auth-submit-btn:hover svg {
+    transform: translateX(4px);
+}
+
+/* Hide edge floating illustrations on tablet/mobile so they never overlap cards */
+@media (max-width: 1240px) {
+    .page-section-decor,
+    .page-banner-decor--balloons,
+    .page-banner-decor--camera {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-banner,
+    .tours-page-banner,
+    .gallery-hero-banner,
+    .blog-hero-banner,
+    .destinations-hero-banner,
+    .dest-detail-hero-banner,
+    .legal-hero-banner,
+    .contact-hero-banner {
+        padding: 48px 0 42px;
+    }
+
+    .page-banner-decor,
+    .detail-hero-decor {
+        display: none;
+    }
+
+    .tours-banner-eyebrow,
+    .destinations-eyebrow,
+    .dest-detail-eyebrow,
+    .gallery-eyebrow,
+    .blog-banner-eyebrow,
+    .legal-eyebrow,
+    .auth-eyebrow {
+        font-size: 22px;
+    }
+}
+
+/* ==========================================================================
+   STREAMLINED COMPACT FILTER CONSOLE & HOMEPAGE-GRADE CATALOG CARDS
+   ========================================================================== */
+
+.tours-quick-categories-wrap {
+    margin-bottom: 18px;
+}
+
+aside.tours-filter-sidebar,
+.tours-filter-sidebar {
+    background: var(--white);
+    border: none;
+    box-shadow: none;
+    border-radius: 20px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+}
+
+.tours-filter-sidebar .filter-form-grid--compact {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+    gap: 12px 14px;
+    align-items: end;
+}
+
+.tours-filter-sidebar .filter-group {
+    gap: 5px;
+    margin-bottom: 0;
+}
+
+.tours-filter-sidebar .filter-label {
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    gap: 5px;
+}
+
+.tours-filter-sidebar .form-control {
+    height: 41px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border: 1px solid #DFECF0;
+    background-color: #F4F9FB;
+    font-size: 13.5px;
+    font-weight: 500;
+}
+
+.tours-filter-sidebar select.form-control {
+    padding-right: 34px;
+}
+
+.tours-filter-sidebar .form-control:focus {
+    background-color: var(--white);
+    border-color: var(--primary-cyan);
+}
+
+.filter-actions-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-actions-inline .filter-submit-btn {
+    flex: 1;
+    height: 41px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--primary-cyan);
+    white-space: nowrap;
+}
+
+.filter-actions-inline .filter-submit-btn svg {
+    transition: transform 0.25s ease;
+}
+
+.filter-actions-inline .filter-submit-btn:hover {
+    background: var(--primary-cyan-dark);
+}
+
+.filter-actions-inline .filter-submit-btn:hover svg {
+    transform: translateX(3px);
+}
+
+.filter-inline-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 41px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: #EFF5F7;
+    color: var(--primary-dark);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-inline-reset:hover {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+/* Featherlight Catalog Header (No Redundant Card Box) */
+.tours-catalog-header {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.tours-count-number {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.tours-guarantee-tag {
+    border: none;
+    background: var(--white);
+    color: var(--primary-dark);
+    padding: 6px 14px;
+}
+
+/* Inner Catalog Cards Adopting Clean Homepage .pkg-card Visual Craft */
+.discovery-tour-card.pkg-card {
+    background: var(--white);
+    border: none;
+    box-shadow: none;
+    border-radius: 20px;
+    padding: 13px;
+    transform: none;
+}
+
+.discovery-tour-card.pkg-card:hover {
+    transform: translateY(-2px);
+}
+
+.discovery-tour-card.pkg-card .pkg-compact-media {
+    height: 204px;
+    border-radius: 14px;
+}
+
+.discovery-tour-card.pkg-card .pkg-card-body {
+    padding: 14px 6px 4px;
+}
+
+.discovery-tour-card.pkg-card .pkg-card-title {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.discovery-tour-card.pkg-card .pkg-card-summary {
+    -webkit-line-clamp: 2;
+}
+
+.tours-grid-catalog.tours-grid-3 {
+    gap: 20px;
+}
+
+@media (max-width: 991px) {
+    .tours-filter-sidebar .filter-form-grid--compact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .tours-filter-sidebar .filter-form-grid--compact {
+        grid-template-columns: 1fr;
+    }
+}

@@ -4,6 +4,9 @@
 
 @section('content')
     <section class="page-banner destinations-hero-banner">
+        <div class="page-banner-decor page-banner-decor--route" aria-hidden="true">
+            <img src="{{ asset('images/decor/location-route-line.png') }}" alt="">
+        </div>
         <div class="container">
             <div class="destinations-banner-content">
                 <span class="destinations-eyebrow">
@@ -44,6 +47,12 @@
     @endphp
 
     <section class="page-section destinations-discovery-section">
+        <div class="page-section-decor page-section-decor--girl-right" aria-hidden="true">
+            <img src="{{ asset('images/decor/traveler-girl-bag.png') }}" alt="">
+        </div>
+        <div class="page-section-decor page-section-decor--dhattu-left" aria-hidden="true">
+            <img src="{{ asset('images/decor/himachali-girl-dhattu.png') }}" alt="">
+        </div>
         <div class="container">
             {{-- Interactive Discovery & Navigation Toolbar --}}
             <div class="destinations-toolbar">

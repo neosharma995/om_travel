@@ -5,6 +5,9 @@
 @section('content')
     {{-- Editorial Article Header & Hero Banner --}}
     <section class="article-header-section">
+        <div class="detail-hero-decor detail-hero-decor--balloon" aria-hidden="true">
+            <img src="{{ asset('images/decor/article-balloon-sketch.png') }}" alt="">
+        </div>
         <div class="container">
             <div class="article-header-inner">
                 {{-- Breadcrumbs Navigation --}}

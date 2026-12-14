@@ -5,6 +5,9 @@
 @section('content')
     {{-- 1. Premium Editorial Hero Banner --}}
     <section class="page-banner dest-detail-hero-banner">
+        <div class="page-banner-decor page-banner-decor--plane" aria-hidden="true">
+            <img src="{{ asset('images/decor/gallery-plane-trail.png') }}" alt="">
+        </div>
         <div class="container">
             <div class="dest-detail-banner-content">
                 <span class="dest-detail-eyebrow">
@@ -46,6 +49,9 @@
 
     {{-- 2. Destination Dossier Overview Section --}}
     <section class="page-section dest-dossier-section">
+        <div class="page-section-decor page-section-decor--route-left" aria-hidden="true">
+            <img src="{{ asset('images/decor/location-route-line.png') }}" alt="">
+        </div>
         <div class="container">
             <div class="dest-dossier-card">
                 <div class="dest-dossier-media">

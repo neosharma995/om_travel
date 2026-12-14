@@ -11,8 +11,9 @@
     --pl-muted: #536577;
     --pl-radius: 14px;
     --pl-shadow: 0 10px 28px rgba(11, 37, 58, 0.06);
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-script: 'Dancing Script', cursive;
 }
 
 *,
@@ -1162,5 +1163,165 @@ body.is-placements-home .pl-header.is-scrolled,
     .pl-job-card,
     .pl-app-card {
         padding: 16px;
+    }
+}
+
+/* ==========================================================================
+   PLACEMENTS EDITORIAL ALIGNMENT (Matches Main OmTravel Design System)
+   ========================================================================== */
+
+body {
+    background: linear-gradient(180deg, #EDF5F8 0%, #F7FBFC 100%);
+}
+
+.pl-hero {
+    overflow: hidden;
+}
+
+.pl-hero-decor {
+    position: absolute;
+    top: 96px;
+    right: 6%;
+    width: 210px;
+    opacity: 0.72;
+    filter: brightness(0) invert(1);
+    pointer-events: none;
+    z-index: 2;
+    animation: pl-float-plane 5.6s ease-in-out infinite;
+}
+
+.pl-hero-decor img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+@keyframes pl-float-plane {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.pl-hero-title,
+.pl-section-title,
+.pl-job-title,
+.pl-highlight-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.005em;
+}
+
+.pl-section-script {
+    display: inline-block;
+    font-family: var(--font-script);
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--pl-teal);
+    line-height: 1.15;
+    margin-bottom: 4px;
+}
+
+.pl-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.pl-section > .pl-container {
+    position: relative;
+    z-index: 2;
+}
+
+.pl-section-decor {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    user-select: none;
+}
+
+.pl-section-decor img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.pl-section-decor--dhattu {
+    right: -12px;
+    top: 84px;
+    width: 165px;
+    opacity: 0.9;
+    animation: pl-float-plane 6s ease-in-out infinite;
+}
+
+.pl-section-decor--bag {
+    left: -12px;
+    top: 64px;
+    width: 160px;
+    opacity: 0.9;
+    animation: pl-float-plane 5.8s ease-in-out infinite;
+}
+
+.pl-hero-search-bar,
+.pl-job-card,
+.pl-highlight-card,
+.pl-card,
+.pl-app-card {
+    border: none;
+    box-shadow: none;
+    border-radius: 22px;
+}
+
+.pl-hero-search-bar {
+    border-radius: 999px;
+}
+
+.pl-job-card,
+.pl-highlight-card {
+    transition: transform 0.3s ease;
+}
+
+.pl-job-card:hover,
+.pl-highlight-card:hover {
+    transform: translateY(-3px);
+}
+
+.pl-chip {
+    background: #EFF5F7;
+    border: none;
+    color: #0D3540;
+    border-radius: 999px;
+}
+
+.pl-btn,
+.pl-btn-hero-cyan,
+.pl-btn-hero-outline,
+.pl-hero-search-submit {
+    border-radius: 999px;
+}
+
+.pl-btn-hero-cyan svg,
+.pl-btn-hero-outline svg {
+    transition: transform 0.25s ease;
+}
+
+.pl-btn-hero-cyan:hover svg,
+.pl-btn-hero-outline:hover svg {
+    transform: translateX(4px);
+}
+
+.pl-footer {
+    background: linear-gradient(135deg, #09222B 0%, #0D3540 60%, #134A59 100%);
+}
+
+@media (max-width: 1240px) {
+    .pl-section-decor,
+    .pl-hero-decor {
+        display: none;
     }
 }

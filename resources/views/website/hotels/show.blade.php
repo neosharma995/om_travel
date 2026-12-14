@@ -4,6 +4,9 @@
 
 @section('content')
     <section class="tour-detail-hero">
+        <div class="detail-hero-decor detail-hero-decor--cloud" aria-hidden="true">
+            <img src="{{ asset('images/decor/gallery-cloud.png') }}" alt="">
+        </div>
         <div class="container">
             <div class="tour-hero-top-nav">
                 <nav class="tour-breadcrumbs" aria-label="Breadcrumb">

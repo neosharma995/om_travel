@@ -4,6 +4,12 @@
 
 @section('content')
     <section class="auth-section">
+        <div class="page-section-decor page-section-decor--route-left" aria-hidden="true">
+            <img src="{{ asset('images/decor/location-route-line.png') }}" alt="">
+        </div>
+        <div class="page-section-decor page-section-decor--dhattu-right" aria-hidden="true">
+            <img src="{{ asset('images/decor/himachali-girl-dhattu.png') }}" alt="">
+        </div>
         <div class="container">
             <div class="auth-grid">
                 <div class="auth-info-panel">
@@ -79,7 +85,10 @@
                             <input type="password" id="password_confirmation" name="password_confirmation" class="form-control" autocomplete="new-password" required>
                         </div>
 
-                        <button type="submit" class="btn btn-cyan auth-submit-btn">Create Account</button>
+                        <button type="submit" class="btn btn-cyan auth-submit-btn">
+                            <span>Create Account</span>
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
+                        </button>
                     </form>
 
                     <div class="auth-footer-links">

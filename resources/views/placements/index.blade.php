@@ -5,6 +5,9 @@
 @section('content')
     <section class="pl-hero" style="background-image: url('{{ asset('images/himachal/manali.jpg') }}');">
         <div class="pl-hero-overlay" aria-hidden="true"></div>
+        <div class="pl-hero-decor" aria-hidden="true">
+            <img src="{{ asset('images/decor/gallery-plane-trail.png') }}" alt="">
+        </div>
 
         <div class="pl-container pl-hero-container">
             <div class="pl-hero-grid">
@@ -21,11 +24,11 @@
                     <div class="pl-hero-cta">
                         <a href="#open-positions" class="pl-btn-hero-cyan">
                             <span>Explore Open Drives</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                         </a>
                         <a href="{{ route('placements.apply') }}" class="pl-btn-hero-outline">
                             <span>Submit Resume / Apply Now</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                         </a>
                     </div>
                 </div>
@@ -53,7 +56,7 @@
 
         <div class="pl-hero-bottom-curve" aria-hidden="true">
             <svg viewBox="0 0 1440 36" preserveAspectRatio="none" fill="none">
-                <path d="M0,0 C420,32 1020,32 1440,0 L1440,36 L0,36 Z" fill="#F4F7FA"/>
+                <path d="M0,0 C420,32 1020,32 1440,0 L1440,36 L0,36 Z" fill="#EDF5F8"/>
             </svg>
         </div>
     </section>
@@ -125,9 +128,13 @@
     </div>
 
     <section class="pl-section" id="open-positions">
+        <div class="pl-section-decor pl-section-decor--dhattu" aria-hidden="true">
+            <img src="{{ asset('images/decor/himachali-girl-dhattu.png') }}" alt="">
+        </div>
         <div class="pl-container">
             <div class="pl-section-head">
                 <div>
+                    <span class="pl-section-script">Verified Mountain Careers</span>
                     <h2 class="pl-section-title">Open Placement Positions</h2>
                     <p class="pl-section-sub">Filter by department, employment type, or work mode to find your match.</p>
                 </div>
@@ -198,9 +205,13 @@
 
     @if ($placedHighlights->isNotEmpty())
         <section class="pl-section pl-section-alt">
+            <div class="pl-section-decor pl-section-decor--bag" aria-hidden="true">
+                <img src="{{ asset('images/decor/traveler-girl-bag.png') }}" alt="">
+            </div>
             <div class="pl-container">
                 <div class="pl-section-head">
                     <div>
+                        <span class="pl-section-script">Alumni Stories</span>
                         <h2 class="pl-section-title">Recent Placement Successes</h2>
                         <p class="pl-section-sub">Candidates successfully placed through the OmTravel Placement Cell.</p>
                     </div>

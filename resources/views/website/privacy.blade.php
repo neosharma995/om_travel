@@ -5,6 +5,9 @@
 @section('content')
     {{-- Hero Banner --}}
     <section class="page-banner legal-hero-banner">
+        <div class="page-banner-decor page-banner-decor--cloud" aria-hidden="true">
+            <img src="{{ asset('images/decor/gallery-cloud.png') }}" alt="">
+        </div>
         <div class="container">
             <div class="legal-hero-content">
                 <span class="legal-eyebrow">
@@ -39,6 +42,9 @@
 
     {{-- Main Document Layout --}}
     <section class="page-section legal-page-section">
+        <div class="page-section-decor page-section-decor--route-left" aria-hidden="true">
+            <img src="{{ asset('images/decor/location-route-line.png') }}" alt="">
+        </div>
         <div class="container">
             <div class="legal-layout">
                 {{-- Left Sticky Sidebar / Table of Contents --}}

@@ -5,6 +5,12 @@
 @section('content')
     {{-- Editorial Hero Banner --}}
     <section class="page-banner gallery-hero-banner">
+        <div class="page-banner-decor page-banner-decor--camera" aria-hidden="true">
+            <img src="{{ asset('images/decor/camera-route-line.png') }}" alt="">
+        </div>
+        <div class="page-banner-decor page-banner-decor--plane" aria-hidden="true">
+            <img src="{{ asset('images/decor/gallery-plane-trail.png') }}" alt="">
+        </div>
         <div class="container">
             <div class="gallery-banner-content">
                 <span class="gallery-eyebrow">
@@ -42,6 +48,12 @@
 
     {{-- Editorial Photo Showcase Section --}}
     <section class="page-section gallery-showcase-section">
+        <div class="page-section-decor page-section-decor--camera-left" aria-hidden="true">
+            <img src="{{ asset('images/decor/gallery-hand-camera.png') }}" alt="">
+        </div>
+        <div class="page-section-decor page-section-decor--cloud-right" aria-hidden="true">
+            <img src="{{ asset('images/decor/gallery-cloud.png') }}" alt="">
+        </div>
         <div class="container">
             {{-- Category Navigation & Filter Bar --}}
             <div class="gallery-nav-bar">

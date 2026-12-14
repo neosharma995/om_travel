@@ -5,6 +5,9 @@
 @section('content')
     {{-- Tour Package Hero Header --}}
     <section class="tour-detail-hero">
+        <div class="detail-hero-decor detail-hero-decor--plane" aria-hidden="true">
+            <img src="{{ asset('images/decor/gallery-plane-trail.png') }}" alt="">
+        </div>
         <div class="container">
             {{-- Top Navigation & Breadcrumbs --}}
             <div class="tour-hero-top-nav">
