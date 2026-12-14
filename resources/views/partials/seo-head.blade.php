@@ -2,28 +2,34 @@
     $siteName = $siteSettings['site_name'] ?? 'OmTravel';
     $siteTagline = $siteSettings['site_tagline'] ?? 'Curated Himachal Expeditions';
 
-    $resolvedTitle = trim((string) View::yieldContent('meta_title'))
-        ?: ($pageSeo?->meta_title ?: trim((string) View::yieldContent('title', $siteName.' — '.$siteTagline)));
+    $yieldPlain = static function (string $section, string $default = ''): string {
+        $raw = trim((string) View::yieldContent($section, $default));
 
-    $resolvedDescription = trim((string) View::yieldContent('meta_description'))
+        return html_entity_decode($raw, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    };
+
+    $resolvedTitle = $yieldPlain('meta_title')
+        ?: ($pageSeo?->meta_title ?: $yieldPlain('title', $siteName.' — '.$siteTagline));
+
+    $resolvedDescription = $yieldPlain('meta_description')
         ?: ($pageSeo?->meta_description ?: ($siteSettings['footer_about'] ?? 'Explore handcrafted Himachal tour packages, chauffeur-driven cabs, and mountain stays with '.$siteName.'.'));
 
-    $resolvedKeywords = trim((string) View::yieldContent('meta_keywords'))
+    $resolvedKeywords = $yieldPlain('meta_keywords')
         ?: ($pageSeo?->meta_keywords ?: '');
 
-    $resolvedRobots = trim((string) View::yieldContent('meta_robots'))
+    $resolvedRobots = $yieldPlain('meta_robots')
         ?: ($pageSeo?->robots ?: 'index, follow');
 
-    $resolvedCanonical = trim((string) View::yieldContent('canonical_url'))
+    $resolvedCanonical = $yieldPlain('canonical_url')
         ?: ($pageSeo?->canonical_url ?: url()->current());
 
-    $resolvedOgType = trim((string) View::yieldContent('og_type')) ?: 'website';
-    $resolvedOgTitle = trim((string) View::yieldContent('og_title'))
+    $resolvedOgType = $yieldPlain('og_type') ?: 'website';
+    $resolvedOgTitle = $yieldPlain('og_title')
         ?: ($pageSeo?->og_title ?: $resolvedTitle);
-    $resolvedOgDescription = trim((string) View::yieldContent('og_description'))
+    $resolvedOgDescription = $yieldPlain('og_description')
         ?: ($pageSeo?->og_description ?: $resolvedDescription);
 
-    $rawOgImage = trim((string) View::yieldContent('og_image'))
+    $rawOgImage = $yieldPlain('og_image')
         ?: ($pageSeo ? $pageSeo->ogImageUrl() : asset('images/himachal/spiti.jpg'));
     $resolvedOgImage = str_starts_with($rawOgImage, 'http://') || str_starts_with($rawOgImage, 'https://')
         ? $rawOgImage

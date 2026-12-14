@@ -104,28 +104,15 @@
                     </a>
                 </div>
 
-                {{-- Asymmetric Editorial Masonry Showcase --}}
-                <div class="photo-editorial-masonry" id="photoEditorialMasonry">
+                {{-- Uniform Framed Gallery Grid --}}
+                <div class="tours-grid-catalog tours-grid-3" id="photoEditorialMasonry">
                     @foreach ($galleryItems as $index => $item)
                         @php
-                            // Extract country or primary region keyword for categorization
                             $locParts = explode(',', $item->location);
                             $regionName = trim(end($locParts));
-
-                            // Modifiers to give varied editorial proportions
-                            $cardModifiers = [
-                                'photo-card--tall',       // 3:4 portrait
-                                'photo-card--wide',       // 16:10 landscape
-                                'photo-card--vertical',   // 4:5 vertical
-                                'photo-card--cinema',     // 16:9 cinema
-                                'photo-card--square',     // 1:1 square
-                                'photo-card--tall',       // 3:4 portrait
-                                'photo-card--panoramic',  // 16:10 panoramic
-                            ];
-                            $proportionClass = $cardModifiers[$index % count($cardModifiers)];
                         @endphp
 
-                        <article class="photo-masonry-card {{ $proportionClass }}"
+                        <article class="pkg-card discovery-tour-card tour-card photo-masonry-card"
                                  tabindex="0"
                                  role="button"
                                  aria-label="View {{ $item->title }} in high-resolution preview"
@@ -134,49 +121,40 @@
                                  data-lightbox-location="{{ $item->location }}"
                                  data-photo-category="{{ strtolower($regionName) }}"
                                  data-photo-location="{{ strtolower($item->location) }}"
-                                 data-photo-title="{{ strtolower($item->title) }}">
+                                 data-photo-title="{{ strtolower($item->title) }}"
+                                 style="cursor: pointer;">
 
-                            <div class="photo-card-media">
+                            <div class="pkg-compact-media discovery-tour-thumb">
                                 <img src="{{ $item->imageUrl() }}"
                                      alt="{{ $item->title }} &mdash; {{ $item->location }}"
                                      loading="lazy"
-                                     class="photo-card-img">
+                                     class="pkg-card-img">
+                                <span class="pkg-compact-dest brush-pill">{{ $item->location }}</span>
+                                <span class="pkg-compact-rating brush-pill brush-pill--dark">
+                                    <span>Plate {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                                </span>
+                            </div>
 
-                                <div class="photo-card-overlay"></div>
-
-                                {{-- Top Meta Strip --}}
-                                <div class="photo-card-top">
-                                    <span class="photo-badge-location">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="12" height="12">
-                                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                                            <circle cx="12" cy="10" r="3"/>
-                                        </svg>
-                                        <span>{{ $item->location }}</span>
-                                    </span>
-
-                                    <span class="photo-zoom-button" aria-hidden="true" title="Open preview">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
-                                            <polyline points="15 3 21 3 21 9"/>
-                                            <polyline points="9 21 3 21 3 15"/>
-                                            <line x1="21" y1="3" x2="14" y2="10"/>
-                                            <line x1="3" y1="21" x2="10" y2="14"/>
-                                        </svg>
-                                    </span>
+                            <div class="pkg-card-body discovery-tour-body">
+                                <div class="pkg-card-main">
+                                    <div class="pkg-card-meta">
+                                        <span class="pkg-duration">{{ $regionName }}</span>
+                                        <span class="pkg-meta-dot" aria-hidden="true"></span>
+                                        <span class="pkg-type">Field Capture</span>
+                                    </div>
+                                    <h2 class="pkg-card-title discovery-tour-title">{{ $item->title }}</h2>
                                 </div>
 
-                                {{-- Bottom Editorial Details --}}
-                                <div class="photo-card-bottom">
-                                    <div class="photo-card-caption">
-                                        <span class="photo-index-number">Plate {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                                        <h2 class="photo-card-title">{{ $item->title }}</h2>
+                                <div class="pkg-card-footer discovery-tour-footer">
+                                    <div class="pkg-price-group">
+                                        <div class="pkg-price-row">
+                                            <span class="pkg-unit">Click to Expand</span>
+                                        </div>
                                     </div>
-
-                                    <div class="photo-card-action">
-                                        <span class="photo-action-hint">
-                                            <span>Full Resolution</span>
-                                            <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
-                                        </span>
-                                    </div>
+                                    <span class="pkg-book-link">
+                                        <span>View Photo</span>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                                    </span>
                                 </div>
                             </div>
                         </article>

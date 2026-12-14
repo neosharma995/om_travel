@@ -24,12 +24,11 @@
 @endpush
 
 @section('content')
-    {{-- Editorial Article Header & Hero Banner --}}
+    {{-- Editorial Article Hero Header (Matched Detail Banner Symmetry) --}}
     <section class="page-banner detail-page-banner" style="--hero-bg: url('{{ \App\Support\MediaUrl::resolve($post->image, asset('images/himachal/spiti.jpg')) }}');">
         <div class="container">
-            <div class="article-header-inner">
-                {{-- Breadcrumbs Navigation --}}
-                <nav class="article-breadcrumbs" aria-label="Breadcrumb">
+            <div class="tour-hero-top-nav">
+                <nav class="tour-breadcrumbs" aria-label="Breadcrumb">
                     <a href="{{ route('home') }}">Home</a>
                     <span class="crumb-sep">&rsaquo;</span>
                     <a href="{{ route('blog.index') }}">Blog</a>
@@ -40,92 +39,76 @@
                     <span class="crumb-sep">&rsaquo;</span>
                     <span class="crumb-current">{{ \Illuminate\Support\Str::limit($post->title, 40) }}</span>
                 </nav>
+            </div>
 
-                {{-- Category Pill --}}
-                @if ($post->category)
-                    <div class="article-category-wrap">
-                        <a href="{{ route('blog.index', ['category' => $post->category]) }}" class="article-category-pill">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12">
-                                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
-                                <line x1="7" y1="7" x2="7.01" y2="7"/>
-                            </svg>
-                            <span>{{ $post->category }}</span>
+            <div class="tour-hero-header-content">
+                <div class="tour-hero-badges-strip">
+                    @if ($post->category)
+                        <a href="{{ route('blog.index', ['category' => $post->category]) }}" class="tour-badge tour-badge--category" style="text-decoration: none;">
+                            {{ $post->category }}
                         </a>
-                    </div>
-                @endif
-
-                {{-- Headline --}}
-                <h1 class="article-main-title">{{ $post->title }}</h1>
-
-                {{-- Editorial Standfirst / Introduction --}}
-                @if ($post->excerpt)
-                    <p class="article-standfirst-desc">{{ $post->excerpt }}</p>
-                @endif
-
-                {{-- Publication Metadata Strip --}}
-                <div class="article-meta-toolbar">
-                    <div class="article-author-block">
-                        <div class="article-author-avatar" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                                <circle cx="12" cy="7" r="4"/>
-                            </svg>
-                        </div>
-                        <div class="article-author-text">
-                            <span class="article-author-name">{{ $siteSettings['site_name'] ?? 'OmTravel' }} Editorial</span>
-                            <span class="article-author-byline">Field Correspondent</span>
-                        </div>
-                    </div>
-
-                    <div class="article-meta-stats">
-                        <span class="article-meta-stat">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                                <line x1="16" y1="2" x2="16" y2="6"/>
-                                <line x1="8" y1="2" x2="8" y2="6"/>
-                                <line x1="3" y1="10" x2="21" y2="10"/>
-                            </svg>
-                            <span>{{ ($post->published_at ?? $post->created_at)->format('F d, Y') }}</span>
-                        </span>
-                        <span class="article-meta-dot">&bull;</span>
-                        <span class="article-meta-stat">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14">
-                                <circle cx="12" cy="12" r="10"/>
-                                <polyline points="12 6 12 12 16 14"/>
-                            </svg>
-                            <span>{{ $post->read_time }}</span>
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="article-media-strip">
-        <div class="container">
-            <div class="article-header-inner">
-                {{-- Large Dramatic Cover Media --}}
-                <div class="article-hero-media">
-                    <img src="{{ $post->imageUrl() }}" alt="{{ $post->title }}" class="article-hero-img">
-                    <div class="article-hero-overlay"></div>
-                    <div class="article-hero-badge">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
-                            <circle cx="12" cy="12" r="10"/>
-                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                    @endif
+                    <span class="tour-badge tour-badge--location">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
                         </svg>
-                        <span>Field Archive &bull; {{ $post->category ?? 'Sanctuary Guide' }}</span>
-                    </div>
+                        <span>{{ ($post->published_at ?? $post->created_at)->format('M d, Y') }}</span>
+                    </span>
+                    <span class="tour-badge tour-badge--type">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <span>{{ $post->read_time }}</span>
+                    </span>
                 </div>
+
+                <h1 class="tour-detail-heading">{{ $post->title }}</h1>
+
+                @if ($post->excerpt)
+                    <p class="tour-detail-summary-lead">{{ $post->excerpt }}</p>
+                @endif
             </div>
         </div>
     </section>
 
-    {{-- Main Article Reading Experience --}}
-    <section class="article-reading-section">
+    {{-- Main Article Reading Experience (Matched 2-Column Detail Symmetry) --}}
+    <section class="page-section article-reading-section">
         <div class="container">
             <div class="article-reading-layout">
                 {{-- Primary Editorial Content Column --}}
                 <main class="article-prose-column">
+                    <div class="tour-hero-gallery-wrap" style="margin-top: 0; margin-bottom: 26px;">
+                        <div class="tour-hero-media-card"
+                             tabindex="0"
+                             role="button"
+                             aria-label="View {{ $post->title }} cover photo"
+                             data-lightbox-src="{{ $post->imageUrl() }}"
+                             data-lightbox-title="{{ $post->title }}"
+                             data-lightbox-location="{{ $post->category ?? 'Field Archive' }}"
+                             style="height: 380px;">
+                            <img src="{{ $post->imageUrl() }}" alt="{{ $post->title }}" class="tour-hero-cover-img">
+                            <div class="tour-hero-cover-overlay"></div>
+                            <div class="tour-hero-overlay-top">
+                                <span class="tour-hero-destination-pill">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                                    <span>{{ $post->category ?? 'Sanctuary Guide' }}</span>
+                                </span>
+                                <span class="tour-hero-zoom-btn" title="View Full Photo">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
+                                        <polyline points="15 3 21 3 21 9"/>
+                                        <polyline points="9 21 3 21 3 15"/>
+                                        <line x1="21" y1="3" x2="14" y2="10"/>
+                                        <line x1="3" y1="21" x2="10" y2="14"/>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
                     @php
                         // Split content by paragraph boundaries for elegant typography
                         $paragraphs = array_filter(array_map('trim', preg_split('/\r\n\r\n|\n\n/', $post->content)));
@@ -146,7 +129,7 @@
                         <cite>&mdash; OmTravel Expedition Dispatch Bureau</cite>
                     </div>
 
-                    {{-- Article Footer Tags & Actions --}}
+                    {{-- Article Footer Tags --}}
                     <div class="article-footer-tags">
                         <div class="article-tags-left">
                             <span class="article-tag-label">Filed Under:</span>
@@ -158,21 +141,11 @@
                             <span class="article-tag-link">#GlobalExploration</span>
                             <span class="article-tag-link">#TravelNotes</span>
                         </div>
-
-                        <div class="article-share-actions">
-                            <a href="{{ route('blog.index') }}" class="btn btn-outline-soft article-return-btn">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="14" height="14">
-                                    <line x1="19" y1="12" x2="5" y2="12"/>
-                                    <polyline points="12 19 5 12 12 5"/>
-                                </svg>
-                                <span>Back to All Articles</span>
-                            </a>
-                        </div>
                     </div>
 
                     {{-- Next / Previous Editorial Navigation --}}
-                    @if (isset($prevPost) || isset($nextPost))
-                        <nav class="article-sequence-nav" aria-label="Article sequence">
+                    @if ($prevPost || $nextPost)
+                        <nav class="article-sequence-nav {{ ($prevPost && $nextPost) ? '' : 'article-sequence-nav--single' }}" aria-label="Article sequence">
                             @if ($prevPost)
                                 <a href="{{ route('blog.show', $prevPost) }}" class="article-nav-card article-nav-card--prev">
                                     <span class="article-nav-direction">
@@ -181,8 +154,6 @@
                                     </span>
                                     <strong class="article-nav-title">{{ $prevPost->title }}</strong>
                                 </a>
-                            @else
-                                <div class="article-nav-card article-nav-card--empty"></div>
                             @endif
 
                             @if ($nextPost)
@@ -245,57 +216,66 @@
     @if ($recentPosts->isNotEmpty())
         <section class="article-related-section">
             <div class="container">
-                <div class="article-related-header">
-                    <div class="related-header-copy">
-                        <span class="related-script">Further Reading</span>
-                        <h2 class="related-title">Related Stories &amp; Further Reading</h2>
+                <div class="tour-related-packages-section" style="margin-top: 0; padding-top: 0; border-top: none;">
+                    <div class="tour-related-header">
+                        <div class="related-copy">
+                            <span class="related-eyebrow">Further Reading</span>
+                            <h2 class="related-main-heading">Related Stories &amp; Further Reading</h2>
+                        </div>
+                        <a href="{{ route('blog.index') }}" class="btn btn-outline-soft related-view-link">
+                            <span>All Dispatches</span>
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
+                        </a>
                     </div>
-                    <a href="{{ route('blog.index') }}" class="btn btn-outline-soft related-view-all">
-                        <span>All Dispatches</span>
-                        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
-                    </a>
-                </div>
 
-                <div class="article-related-grid">
-                    @foreach ($recentPosts as $recent)
-                        <article class="article-related-card">
-                            <a href="{{ route('blog.show', $recent) }}" class="related-card-media" aria-label="{{ $recent->title }}">
-                                <img src="{{ $recent->imageUrl() }}" alt="{{ $recent->title }}" loading="lazy" class="related-card-img">
-                                @if ($recent->category)
-                                    <span class="related-card-category">{{ $recent->category }}</span>
-                                @endif
-                            </a>
-
-                            <div class="related-card-body">
-                                <div class="related-card-meta">
-                                    <span class="related-meta-item">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="12" height="12"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                        <span>{{ ($recent->published_at ?? $recent->created_at)->format('M d, Y') }}</span>
-                                    </span>
-                                    <span class="related-meta-sep">&bull;</span>
-                                    <span class="related-meta-item">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="12" height="12"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <div class="tours-grid-catalog tours-grid-3">
+                        @foreach ($recentPosts as $recent)
+                            <article class="pkg-card discovery-tour-card tour-card">
+                                <a href="{{ route('blog.show', $recent) }}" class="pkg-compact-media discovery-tour-thumb" aria-label="{{ $recent->title }}">
+                                    <img src="{{ $recent->imageUrl() }}" alt="{{ $recent->title }}" loading="lazy" class="pkg-card-img">
+                                    @if ($recent->category)
+                                        <span class="pkg-compact-dest brush-pill">{{ $recent->category }}</span>
+                                    @endif
+                                    <span class="pkg-compact-rating brush-pill brush-pill--dark">
                                         <span>{{ $recent->read_time }}</span>
                                     </span>
+                                </a>
+
+                                <div class="pkg-card-body discovery-tour-body">
+                                    <div class="pkg-card-main">
+                                        <div class="pkg-card-meta">
+                                            <span class="pkg-duration">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                                <span>{{ ($recent->published_at ?? $recent->created_at)->format('M d, Y') }}</span>
+                                            </span>
+                                            <span class="pkg-meta-dot" aria-hidden="true"></span>
+                                            <span class="pkg-type">{{ $recent->read_time }}</span>
+                                        </div>
+
+                                        <h3 class="pkg-card-title discovery-tour-title">
+                                            <a href="{{ route('blog.show', $recent) }}">{{ $recent->title }}</a>
+                                        </h3>
+
+                                        @if ($recent->excerpt)
+                                            <p class="pkg-card-summary">{{ \Illuminate\Support\Str::limit($recent->excerpt, 100) }}</p>
+                                        @endif
+                                    </div>
+
+                                    <div class="pkg-card-footer discovery-tour-footer">
+                                        <div class="pkg-price-group">
+                                            <div class="pkg-price-row">
+                                                <span class="pkg-unit">Field Guide</span>
+                                            </div>
+                                        </div>
+                                        <a href="{{ route('blog.show', $recent) }}" class="pkg-book-link">
+                                            <span>Read Story</span>
+                                            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
+                                        </a>
+                                    </div>
                                 </div>
-
-                                <h3 class="related-card-title">
-                                    <a href="{{ route('blog.show', $recent) }}">{{ $recent->title }}</a>
-                                </h3>
-
-                                @if ($recent->excerpt)
-                                    <p class="related-card-excerpt">{{ \Illuminate\Support\Str::limit($recent->excerpt, 100) }}</p>
-                                @endif
-
-                                <div class="related-card-footer">
-                                    <a href="{{ route('blog.show', $recent) }}" class="related-read-link">
-                                        <span>Read Story</span>
-                                        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
-                                    </a>
-                                </div>
-                            </div>
-                        </article>
-                    @endforeach
+                            </article>
+                        @endforeach
+                    </div>
                 </div>
             </div>
         </section>

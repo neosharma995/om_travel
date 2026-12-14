@@ -16710,6 +16710,23 @@ a.pagination-btn:hover {
     flex-shrink: 0;
 }
 
+.gallery-hero-banner,
+.blog-hero-banner {
+    text-align: left;
+}
+
+.gallery-banner-content,
+.blog-banner-content {
+    margin: 0;
+    text-align: left;
+}
+
+.gallery-banner-desc,
+.blog-banner-desc {
+    margin-left: 0;
+    margin-right: 0;
+}
+
 .page-banner-title,
 .dest-detail-hero-title {
     font-family: var(--font-display);
@@ -17763,7 +17780,8 @@ aside.tours-filter-sidebar,
 }
 
 .dest-spotlight-card,
-.dest-dossier-card {
+.dest-dossier-card,
+.blog-lead-story {
     padding: 13px;
     border-radius: 20px;
     border: none;
@@ -17771,9 +17789,100 @@ aside.tours-filter-sidebar,
 }
 
 .dest-spotlight-card .dest-spotlight-media,
-.dest-dossier-card .dest-dossier-media {
+.dest-dossier-card .dest-dossier-media,
+.blog-lead-story .blog-lead-media {
     border-radius: 14px;
     overflow: hidden;
+    position: relative;
+}
+
+.blog-lead-story .blog-lead-title {
+    font-size: clamp(21px, 2vw, 25px);
+    line-height: 1.28;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+.article-reading-section {
+    background: var(--white);
+    padding: 44px 0 64px;
+}
+
+.article-reading-layout {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 36px;
+    max-width: none;
+    align-items: start;
+}
+
+.article-prose-column {
+    max-width: none;
+}
+
+.article-sidebar-dossier {
+    background: linear-gradient(180deg, #F4F8FA 0%, #EDF3F6 100%);
+    border: none;
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.article-sidebar-cta {
+    border-radius: 20px;
+    border: none;
+}
+
+.article-nav-card {
+    background: linear-gradient(180deg, #F4F8FA 0%, #EDF3F6 100%);
+    border: none;
+    border-radius: 18px;
+}
+
+.article-nav-card--empty {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.article-sequence-nav--single {
+    grid-template-columns: 1fr;
+}
+
+.article-sequence-nav--single .article-nav-card--next {
+    text-align: left;
+    align-items: flex-start;
+}
+
+.article-nav-card:hover {
+    background: linear-gradient(180deg, #EEF5F8 0%, #E6EFF3 100%);
+    border: none;
+    box-shadow: 0 8px 22px rgba(17, 61, 72, 0.06);
+    transform: none;
+}
+
+.article-related-section {
+    background: var(--white);
+    border-top: 1px solid #E5EFF4;
+    padding: 56px 0 72px;
+}
+
+@media (max-width: 1024px) {
+    .article-reading-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+}
+
+.article-editorial-quote {
+    background: linear-gradient(180deg, #F4F8FA 0%, #EDF3F6 100%);
+    border: none;
+    border-left: 3px solid var(--primary-cyan);
+    border-radius: 0 18px 18px 0;
+}
+
+.article-tag-link {
+    background: #EFF5F8;
+    border: none;
+    border-radius: 999px;
 }
 
 .dest-dossier-card .dest-perk-box {

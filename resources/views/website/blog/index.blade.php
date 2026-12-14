@@ -102,17 +102,12 @@
                     <article class="blog-lead-story">
                         <a href="{{ route('blog.show', $leadPost) }}" class="blog-lead-media" aria-label="{{ $leadPost->title }}">
                             <img src="{{ $leadPost->imageUrl() }}" alt="{{ $leadPost->title }}" loading="lazy" class="blog-lead-img">
-                            <div class="blog-lead-overlay"></div>
-
-                            <div class="blog-lead-badges">
-                                <span class="blog-badge blog-badge--lead">
-                                    <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                                    Cover Story
+                            <span class="pkg-compact-dest brush-pill">Cover Story</span>
+                            @if ($leadPost->category)
+                                <span class="pkg-compact-rating brush-pill brush-pill--dark">
+                                    <span>{{ $leadPost->category }}</span>
                                 </span>
-                                @if ($leadPost->category)
-                                    <span class="blog-badge blog-badge--category">{{ $leadPost->category }}</span>
-                                @endif
-                            </div>
+                            @endif
                         </a>
 
                         <div class="blog-lead-content">
@@ -153,106 +148,64 @@
                     </article>
                 @endif
 
-                {{-- 2. Remaining Articles: Creative Multi-Cadence Magazine Layout --}}
+                {{-- 2. Remaining Articles: Uniform 3-Column Catalog Grid --}}
                 @if ($otherPosts->isNotEmpty())
                     <div class="blog-archive-header">
                         <div class="blog-archive-label">
-                            <span class="blog-archive-script">Latest Dispatches</span>
-                            <h3 class="blog-archive-title">Recent Travel Stories &amp; Field Guides</h3>
+                            <span class="section-script">Latest Dispatches</span>
+                            <h2 class="section-title">Recent Travel Stories &amp; Field Guides</h2>
                         </div>
-                        <div class="blog-archive-rule"></div>
                     </div>
 
-                    {{-- Twin Secondary Features (Side-by-Side 2-Column Spread) --}}
-                    @if ($twinFeatures->isNotEmpty())
-                        <div class="blog-twin-grid">
-                            @foreach ($twinFeatures as $post)
-                                <article class="blog-twin-card">
-                                    <a href="{{ route('blog.show', $post) }}" class="blog-twin-media" aria-label="{{ $post->title }}">
-                                        <img src="{{ $post->imageUrl() }}" alt="{{ $post->title }}" loading="lazy" class="blog-twin-img">
-                                        <div class="blog-twin-overlay"></div>
-                                        @if ($post->category)
-                                            <span class="blog-twin-category">{{ $post->category }}</span>
-                                        @endif
-                                    </a>
+                    <div class="tours-grid-catalog tours-grid-3">
+                        @foreach ($otherPosts as $post)
+                            <article class="pkg-card discovery-tour-card tour-card">
+                                <a href="{{ route('blog.show', $post) }}" class="pkg-compact-media discovery-tour-thumb" aria-label="{{ $post->title }}">
+                                    <img src="{{ $post->imageUrl() }}" alt="{{ $post->title }}" loading="lazy" class="pkg-card-img">
+                                    @if ($post->category)
+                                        <span class="pkg-compact-dest brush-pill">{{ $post->category }}</span>
+                                    @endif
+                                    <span class="pkg-compact-rating brush-pill brush-pill--dark">
+                                        <span>{{ $post->read_time }}</span>
+                                    </span>
+                                </a>
 
-                                    <div class="blog-twin-body">
-                                        <div class="blog-meta-strip">
-                                            <span class="blog-meta-item">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="13" height="13"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                                <span>{{ ($post->published_at ?? $post->created_at)->format('F d, Y') }}</span>
+                                <div class="pkg-card-body discovery-tour-body">
+                                    <div class="pkg-card-main">
+                                        <div class="pkg-card-meta">
+                                            <span class="pkg-duration">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                                <span>{{ ($post->published_at ?? $post->created_at)->format('M d, Y') }}</span>
                                             </span>
-                                            <span class="blog-meta-sep"></span>
-                                            <span class="blog-meta-item">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="13" height="13"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                                                <span>{{ $post->read_time }}</span>
-                                            </span>
+                                            <span class="pkg-meta-dot" aria-hidden="true"></span>
+                                            <span class="pkg-type">{{ $post->read_time }}</span>
                                         </div>
 
-                                        <h3 class="blog-twin-title">
+                                        <h3 class="pkg-card-title discovery-tour-title">
                                             <a href="{{ route('blog.show', $post) }}">{{ $post->title }}</a>
                                         </h3>
 
                                         @if ($post->excerpt)
-                                            <p class="blog-twin-excerpt">{{ \Illuminate\Support\Str::limit($post->excerpt, 150) }}</p>
+                                            <p class="pkg-card-summary">{{ \Illuminate\Support\Str::limit($post->excerpt, 120) }}</p>
                                         @endif
-
-                                        <div class="blog-card-action-bar">
-                                            <a href="{{ route('blog.show', $post) }}" class="blog-inline-link">
-                                                <span>Read Article</span>
-                                                <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
-                                            </a>
-                                        </div>
                                     </div>
-                                </article>
-                            @endforeach
-                        </div>
-                    @endif
 
-                    {{-- Standard Supporting Catalog Grid (for 3rd, 4th, 5th+ posts) --}}
-                    @if ($standardPosts->isNotEmpty())
-                        <div class="blog-catalog-grid">
-                            @foreach ($standardPosts as $post)
-                                <article class="blog-catalog-card">
-                                    <a href="{{ route('blog.show', $post) }}" class="blog-catalog-media" aria-label="{{ $post->title }}">
-                                        <img src="{{ $post->imageUrl() }}" alt="{{ $post->title }}" loading="lazy" class="blog-catalog-img">
-                                        @if ($post->category)
-                                            <span class="blog-catalog-category">{{ $post->category }}</span>
-                                        @endif
-                                    </a>
-
-                                    <div class="blog-catalog-body">
-                                        <div class="blog-meta-strip blog-meta-strip--sm">
-                                            <span class="blog-meta-item">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="12" height="12"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                                                <span>{{ ($post->published_at ?? $post->created_at)->format('M d, Y') }}</span>
-                                            </span>
-                                            <span class="blog-meta-sep"></span>
-                                            <span class="blog-meta-item">
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="12" height="12"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                                                <span>{{ $post->read_time }}</span>
-                                            </span>
+                                    <div class="pkg-card-footer discovery-tour-footer">
+                                        <div class="pkg-price-group">
+                                            <div class="pkg-price-row">
+                                                <span class="pkg-unit">Field Guide</span>
+                                            </div>
                                         </div>
 
-                                        <h4 class="blog-catalog-title">
-                                            <a href="{{ route('blog.show', $post) }}">{{ $post->title }}</a>
-                                        </h4>
-
-                                        @if ($post->excerpt)
-                                            <p class="blog-catalog-excerpt">{{ \Illuminate\Support\Str::limit($post->excerpt, 110) }}</p>
-                                        @endif
-
-                                        <div class="blog-catalog-action">
-                                            <a href="{{ route('blog.show', $post) }}" class="blog-inline-link">
-                                                <span>Read Story</span>
-                                                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
-                                            </a>
-                                        </div>
+                                        <a href="{{ route('blog.show', $post) }}" class="pkg-book-link">
+                                            <span>Read Story</span>
+                                            <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
+                                        </a>
                                     </div>
-                                </article>
-                            @endforeach
-                        </div>
-                    @endif
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
                 @endif
 
                 {{-- Editorial Newsletter Callout Strip --}}
