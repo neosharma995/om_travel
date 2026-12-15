@@ -10,9 +10,6 @@
     $placementsProfileUrl = $user
         ? ($user->isAdmin() ? route('admin.dashboard') : route('placements.my-applications'))
         : route('login');
-    $tripsUrl = $user
-        ? ($user->isAdmin() ? route('admin.bookings.index') : route('customer.bookings.index'))
-        : route('tours.index');
 @endphp
 
 <nav class="m-bottom-nav" aria-label="Mobile Primary Navigation">
@@ -101,8 +98,8 @@
             </span>
             <span>Explore</span>
         </a>
-        <a href="{{ $tripsUrl }}"
-            class="m-bottom-tab {{ request()->routeIs('tours.*', 'cabs.*', 'hotels.*', 'customer.bookings.*', 'customer.cab-bookings.*', 'customer.hotel-bookings.*') ? 'is-active' : '' }}">
+        <a href="{{ route('tours.index') }}"
+            class="m-bottom-tab {{ request()->routeIs('tours.*', 'cabs.*', 'hotels.*') ? 'is-active' : '' }}">
             <span class="m-bottom-tab-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
                     stroke-linejoin="round" width="22" height="22">
@@ -111,7 +108,7 @@
                     <path d="M9 11v5.5M15 11v5.5" />
                 </svg>
             </span>
-            <span>Trips</span>
+            <span>Tours</span>
         </a>
         <a href="{{ route('blog.index') }}"
             class="m-bottom-tab {{ request()->routeIs('blog.*', 'gallery.*') ? 'is-active' : '' }}">
@@ -127,7 +124,7 @@
             <span>Stories</span>
         </a>
         <a href="{{ $profileUrl }}"
-            class="m-bottom-tab {{ request()->routeIs('customer.dashboard', 'customer.profile.*', 'customer.inquiries.*', 'login', 'register') ? 'is-active' : '' }}">
+            class="m-bottom-tab {{ request()->routeIs('customer.*', 'login', 'register') ? 'is-active' : '' }}">
             <span class="m-bottom-tab-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
                     stroke-linejoin="round" width="22" height="22">
