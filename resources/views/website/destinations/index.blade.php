@@ -37,6 +37,56 @@
             <img src="{{ asset('images/decor/himachali-girl-dhattu.png') }}" alt="">
         </div>
         <div class="container">
+            {{-- Native Mobile Explore Destinations Screen --}}
+            <div class="m-only m-explore-screen">
+                <form action="{{ route('destinations.index') }}" method="GET" class="m-inline-search-form" style="margin-bottom: 10px;">
+                    @if ($isPopularFilter)
+                        <input type="hidden" name="filter" value="popular">
+                    @endif
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="18" height="18" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7.5"/>
+                        <path d="M20 20L16.65 16.65"/>
+                    </svg>
+                    <input type="text" name="search" value="{{ $filters['search'] }}" placeholder="Search destinations..." aria-label="Search destinations">
+                    @if ($hasSearch)
+                        <a href="{{ route('destinations.index', $isPopularFilter ? ['filter' => 'popular'] : []) }}" class="m-inline-clear" aria-label="Clear search">&times;</a>
+                    @endif
+                </form>
+
+                @php
+                    $mobileDestPills = [
+                        ['label' => 'All', 'href' => route('destinations.index'), 'active' => ! $isPopularFilter && ! $hasSearch],
+                        ['label' => 'Popular', 'href' => route('destinations.index', ['filter' => 'popular']), 'active' => $isPopularFilter],
+                        ['label' => 'Tours', 'href' => route('tours.index'), 'active' => false],
+                        ['label' => 'Hotels', 'href' => route('hotels.index'), 'active' => false],
+                        ['label' => 'Cabs', 'href' => route('cabs.index'), 'active' => false],
+                    ];
+                @endphp
+                <x-mobile.filter-pills :items="$mobileDestPills" style="margin-bottom: 10px;" />
+
+                @if ($destinations->isEmpty())
+                    <div class="m-pl-empty-card">
+                        <h3>No destinations found</h3>
+                        <p>Try another search term or explore all destinations.</p>
+                        <a href="{{ route('destinations.index') }}" class="m-primary-btn">View All Destinations</a>
+                    </div>
+                @else
+                    <div class="m-explore-count">{{ $destinations->count() }} {{ \Illuminate\Support\Str::plural('Destination', $destinations->count()) }}</div>
+                    <div class="m-photo-grid">
+                        @foreach ($destinations as $dest)
+                            <x-mobile.photo-tile
+                                :href="route('destinations.show', $dest)"
+                                :image="$dest->imageUrl()"
+                                :title="$dest->name"
+                                :badge="$dest->displayListingsCount()"
+                                :tall="true"
+                            />
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+
+            <div class="m-hide-mobile">
             {{-- Interactive Discovery & Navigation Toolbar --}}
             <div class="destinations-toolbar">
                 <div class="destinations-filter-tabs">
@@ -220,6 +270,7 @@
                     </div>
                 @endif
             @endif
+            </div>
         </div>
     </section>
 @endsection

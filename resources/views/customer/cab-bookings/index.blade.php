@@ -4,7 +4,95 @@
 @section('page_title', 'My Cab Reservations')
 
 @section('content')
-    <div class="panel-card">
+    @php
+        $cabFilterPills = collect([
+            ['label' => 'All', 'href' => route('customer.cab-bookings.index'), 'active' => $status === ''],
+        ])->merge(
+            collect(\App\Models\CabBooking::STATUSES)->map(fn ($label, $key) => [
+                'label' => $label,
+                'href' => route('customer.cab-bookings.index', ['status' => $key]),
+                'active' => $status === $key,
+            ])
+        )->all();
+    @endphp
+
+    {{-- Native Mobile App View --}}
+    <div class="m-only m-acc-page">
+        <div class="m-acc-head">
+            <h2 class="m-acc-heading">Cab Reservations</h2>
+            <a href="{{ route('cabs.index') }}" class="m-acc-cta-pill">+ Book Cab</a>
+        </div>
+
+        <x-mobile.filter-pills :items="$cabFilterPills" />
+
+        <div class="m-acc-list">
+            @forelse ($bookings as $booking)
+                <article class="m-acc-card">
+                    <div class="m-acc-card-top m-acc-card-top--no-thumb">
+                        <div class="m-acc-card-info">
+                            <div class="m-acc-title-row">
+                                <span class="m-acc-code">{{ $booking->booking_code }}</span>
+                                <span class="badge {{ $booking->status === 'confirmed' || $booking->status === 'completed' ? 'badge-success' : ($booking->status === 'cancelled' ? 'badge-danger' : 'badge-warning') }}">
+                                    {{ $booking->statusLabel() }}
+                                </span>
+                            </div>
+                            <h3>{{ $booking->cab?->name ?? 'Removed Cab' }}</h3>
+                            <p class="m-acc-sub">{{ $booking->pickup_location }} &rarr; {{ $booking->dropoff_location }} &bull; {{ $booking->tripTypeLabel() }} &bull; {{ $booking->passengers }} pax</p>
+                        </div>
+                    </div>
+
+                    <div class="m-acc-meta-grid">
+                        <div class="m-acc-meta-cell">
+                            <span>Schedule</span>
+                            <strong>
+                                {{ $booking->pickup_date->format('M d, Y') }}
+                                @if ($booking->return_date)
+                                    &ndash; {{ $booking->return_date->format('M d') }}
+                                @endif
+                            </strong>
+                            <small>{{ $booking->days_count }} day(s){{ $booking->pickup_time ? ' • '.$booking->pickup_time : '' }}</small>
+                        </div>
+                        <div class="m-acc-meta-cell">
+                            <span>Driver &amp; Vehicle</span>
+                            @if ($booking->assigned_driver_name)
+                                <strong>{{ $booking->assigned_driver_name }}</strong>
+                                <small>{{ $booking->vehicle_number ?: $booking->assigned_driver_phone }}</small>
+                            @else
+                                <strong>Pending dispatch</strong>
+                                <small>Details shared before pickup</small>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="m-acc-card-foot">
+                        <div class="m-acc-price">₹{{ number_format((float) $booking->total_price, 0) }}</div>
+                        <div class="m-acc-actions">
+                            @if ($booking->status === 'pending')
+                                <form action="{{ route('customer.cab-bookings.cancel', $booking) }}" method="POST" onsubmit="return confirm('Cancel this cab booking?')">
+                                    @csrf
+                                    <button type="submit" class="m-acc-btn m-acc-btn--danger">Cancel</button>
+                                </form>
+                            @elseif ($booking->cab)
+                                <a href="{{ route('cabs.show', $booking->cab) }}" class="m-acc-btn m-acc-btn--outline">View Cab</a>
+                            @endif
+                        </div>
+                    </div>
+                </article>
+            @empty
+                <div class="m-acc-empty">
+                    <h3>No cab bookings found</h3>
+                    <p>Book a private chauffeur-driven cab for your next mountain trip.</p>
+                    <a href="{{ route('cabs.index') }}" class="m-acc-cta-pill">Browse Cabs</a>
+                </div>
+            @endforelse
+        </div>
+
+        @if ($bookings->hasPages())
+            <div class="m-acc-pagination">{{ $bookings->links() }}</div>
+        @endif
+    </div>
+
+    <div class="panel-card m-hide-mobile">
         <div class="panel-header">
             <h2 class="panel-title">Cab Reservations</h2>
             <div class="table-actions">

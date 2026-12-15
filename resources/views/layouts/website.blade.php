@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/website.css') }}?v={{ filemtime(public_path('css/website.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/mobile-app.css') }}?v={{ filemtime(public_path('css/mobile-app.css')) }}">
     @if (request()->routeIs('home'))
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
         <link rel="preload" as="image" href="{{ asset('images/loader/himalayan-helipad-bg.jpg') }}">
@@ -18,6 +19,18 @@
     @endif
 </head>
 <body class="{{ request()->routeIs('home') ? 'is-home-page' : '' }}">
+    @php
+        $mobileBarTitle = trim(preg_replace('/\s*[—–-]\s*[^—–-]+$/u', '', html_entity_decode(trim($__env->yieldContent('title', 'OmTravel')), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+        if ($mobileBarTitle === '') {
+            $mobileBarTitle = $siteSettings['site_name'] ?? 'OmTravel';
+        }
+    @endphp
+    <x-mobile.app-bar
+        :variant="request()->routeIs('home') ? 'home' : 'inner'"
+        :title="$mobileBarTitle"
+        portal="travel"
+    />
+
     <div class="top-bar">
         <div class="container-wide top-bar-inner">
             <div class="top-bar-info">
@@ -301,7 +314,9 @@
 
     <div class="lightbox-modal" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Gallery preview">
         <div class="lightbox-dialog">
-            <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+            <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
             <div class="lightbox-image-wrap">
                 <img id="lightboxImage" src="" alt="Gallery preview">
             </div>
@@ -363,6 +378,8 @@
             </form>
         </div>
     </div>
+
+    <x-mobile.bottom-nav portal="travel" />
 
     <script src="{{ asset('js/website.js') }}?v={{ filemtime(public_path('js/website.js')) }}"></script>
     @if (request()->routeIs('home'))

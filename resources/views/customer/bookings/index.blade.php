@@ -4,7 +4,92 @@
 @section('page_title', 'My Tour Bookings')
 
 @section('content')
-    <div class="panel-card">
+    @php
+        $bookingFilterPills = [
+            ['label' => 'All', 'href' => route('customer.bookings.index'), 'active' => $currentStatus === ''],
+            ['label' => 'Pending', 'href' => route('customer.bookings.index', ['status' => 'pending']), 'active' => $currentStatus === 'pending'],
+            ['label' => 'Confirmed', 'href' => route('customer.bookings.index', ['status' => 'confirmed']), 'active' => $currentStatus === 'confirmed'],
+            ['label' => 'Cancelled', 'href' => route('customer.bookings.index', ['status' => 'cancelled']), 'active' => $currentStatus === 'cancelled'],
+        ];
+    @endphp
+
+    {{-- Native Mobile App View --}}
+    <div class="m-only m-acc-page">
+        <div class="m-acc-head">
+            <h2 class="m-acc-heading">Reservation History</h2>
+            <a href="{{ route('tours.index') }}" class="m-acc-cta-pill">+ Book Tour</a>
+        </div>
+
+        <x-mobile.filter-pills :items="$bookingFilterPills" />
+
+        <div class="m-acc-list">
+            @forelse ($bookings as $booking)
+                <article class="m-acc-card">
+                    <div class="m-acc-card-top">
+                        @if ($booking->tour)
+                            <img src="{{ $booking->tour->imageUrl() }}" alt="{{ $booking->tour->title }}" class="m-acc-thumb" loading="lazy">
+                        @endif
+                        <div class="m-acc-card-info">
+                            <div class="m-acc-title-row">
+                                <h3>{{ $booking->tour?->title ?? 'Tour Package' }}</h3>
+                                <span class="badge {{ $booking->status === 'confirmed' ? 'badge-success' : ($booking->status === 'cancelled' ? 'badge-danger' : 'badge-warning') }}">
+                                    {{ ucfirst($booking->status) }}
+                                </span>
+                            </div>
+                            @if ($booking->tour?->destination)
+                                <p class="m-acc-sub">{{ $booking->tour->destination->name }}</p>
+                            @endif
+                            @if ($booking->cab || $booking->hotel)
+                                <p class="m-acc-addon">
+                                    @if ($booking->cab) + {{ $booking->cabVehiclesCount() }}&times; {{ $booking->cab->name }} @endif
+                                    @if ($booking->cab && $booking->hotel) &bull; @endif
+                                    @if ($booking->hotel) + {{ $booking->hotelRoomsCount() }} rm &bull; {{ $booking->hotel->name }} @endif
+                                </p>
+                            @endif
+                        </div>
+                    </div>
+
+                    <div class="m-acc-meta-grid">
+                        <div class="m-acc-meta-cell">
+                            <span>Travel Date</span>
+                            <strong>{{ $booking->travel_date->format('M d, Y') }}</strong>
+                        </div>
+                        <div class="m-acc-meta-cell">
+                            <span>Guests</span>
+                            <strong>{{ $booking->guests }} {{ \Illuminate\Support\Str::plural('Guest', $booking->guests) }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="m-acc-card-foot">
+                        <div class="m-acc-price">₹{{ number_format((float) $booking->total_price, 0) }}</div>
+                        <div class="m-acc-actions">
+                            @if ($booking->status === 'pending')
+                                <form action="{{ route('customer.bookings.cancel', $booking) }}" method="POST" onsubmit="return confirm('Cancel booking #{{ $booking->id }}?')">
+                                    @csrf
+                                    <button type="submit" class="m-acc-btn m-acc-btn--danger">Cancel</button>
+                                </form>
+                            @endif
+                            @if ($booking->tour)
+                                <a href="{{ route('tours.show', $booking->tour) }}" class="m-acc-btn m-acc-btn--outline">View Tour</a>
+                            @endif
+                        </div>
+                    </div>
+                </article>
+            @empty
+                <div class="m-acc-empty">
+                    <h3>No tour bookings found</h3>
+                    <p>You don't have any reservations matching this filter yet.</p>
+                    <a href="{{ route('tours.index') }}" class="m-acc-cta-pill">Explore Tours</a>
+                </div>
+            @endforelse
+        </div>
+
+        @if ($bookings->hasPages())
+            <div class="m-acc-pagination">{{ $bookings->links() }}</div>
+        @endif
+    </div>
+
+    <div class="panel-card m-hide-mobile">
         <div class="panel-header">
             <h2 class="panel-title">Reservation History</h2>
             <div class="filter-tabs">

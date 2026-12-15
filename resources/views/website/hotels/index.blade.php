@@ -44,10 +44,26 @@
             <img src="{{ asset('images/decor/himachali-girl-dhattu.png') }}" alt="">
         </div>
         <div class="container">
+            {{-- Mobile App Property Type Pills --}}
+            @php
+                $mobileHotelPills = collect([
+                    ['label' => 'All Stays', 'href' => route('hotels.index'), 'active' => empty($filters['property_type'])],
+                ])->merge(
+                    collect(\App\Models\Hotel::PROPERTY_TYPES)->map(fn ($label, $key) => [
+                        'label' => $label,
+                        'href' => route('hotels.index', array_merge($filters, ['property_type' => $key])),
+                        'active' => ($filters['property_type'] ?? '') === $key,
+                    ])->values()
+                )->all();
+            @endphp
+            <div class="m-only m-catalog-top-pills">
+                <x-mobile.filter-pills :items="$mobileHotelPills" />
+            </div>
+
             {{-- Mobile Filter Toggle Bar --}}
             <div class="tours-mobile-filter-bar">
-                <button type="button" class="btn btn-outline-soft tours-filter-toggle-btn" id="toursFilterToggle" aria-expanded="false" aria-controls="toursFilterSidebar">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                <button type="button" class="btn btn-outline-soft tours-filter-toggle-btn" id="toursFilterToggle" aria-expanded="false" aria-controls="toursFilterSidebar" aria-label="Open filters">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
                     <span>Filter Stays</span>
                     @if ($hasActiveFilters)
                         <span class="filter-count-badge">{{ $activeCount }}</span>

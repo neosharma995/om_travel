@@ -150,6 +150,101 @@
     {{-- Main Tour Experience & Reservation Layout --}}
     <section class="page-section tour-detail-section">
         <div class="container">
+            {{-- Native Mobile Package Details Hero, Sheet & Interactive Tabs --}}
+            <div class="m-only m-tour-detail-top">
+                <div class="m-detail-hero"
+                     tabindex="0"
+                     role="button"
+                     aria-label="View {{ $tour->title }} cover photo"
+                     data-lightbox-src="{{ $tour->imageUrl() }}"
+                     data-lightbox-title="{{ $tour->title }}"
+                     data-lightbox-location="{{ $tour->location ?? ($tour->destination->name ?? 'Himachal Journey') }}">
+                    <img src="{{ $tour->imageUrl() }}" alt="{{ $tour->title }}">
+                    <div class="m-detail-hero-overlay"></div>
+                    @if ($tour->destination || $tour->category)
+                        <span class="m-detail-hero-badge">{{ $tour->destination->name ?? $tour->category->name }}</span>
+                    @endif
+                    <span class="m-detail-hero-zoom" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="15" height="15">
+                            <polyline points="15 3 21 3 21 9"/>
+                            <polyline points="9 21 3 21 3 15"/>
+                            <line x1="21" y1="3" x2="14" y2="10"/>
+                            <line x1="3" y1="21" x2="10" y2="14"/>
+                        </svg>
+                    </span>
+                </div>
+
+                <div class="m-detail-sheet">
+                    <h1 class="m-detail-title">{{ $tour->title }}</h1>
+
+                    <div class="m-detail-subrow">
+                        @if ($tour->location || $tour->destination)
+                            <span class="m-detail-subitem">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                <span>{{ $tour->location ?? $tour->destination->name }}</span>
+                            </span>
+                        @endif
+                        <span class="m-detail-subitem m-detail-subitem--rating">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <span>{{ number_format((float) $tour->rating, 1) }}</span>
+                            <span style="color: #6B828E; font-weight: 500;">({{ $tour->reviews_count }})</span>
+                        </span>
+                    </div>
+
+                    <div class="m-detail-specs">
+                        <div class="m-detail-spec">
+                            <span class="m-detail-spec-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </span>
+                            <span class="m-detail-spec-label">{{ $tour->displayDuration() }}</span>
+                        </div>
+                        <div class="m-detail-spec">
+                            <span class="m-detail-spec-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                            </span>
+                            <span class="m-detail-spec-label">Boutique Stay</span>
+                        </div>
+                        <div class="m-detail-spec">
+                            <span class="m-detail-spec-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+                            </span>
+                            <span class="m-detail-spec-label">Transfers</span>
+                        </div>
+                        <div class="m-detail-spec">
+                            <span class="m-detail-spec-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </span>
+                            <span class="m-detail-spec-label">Guided</span>
+                        </div>
+                    </div>
+
+                    <div class="m-detail-price-row">
+                        <div class="m-detail-price-main">
+                            <span>₹{{ number_format((float) $tour->price, 0) }}</span>
+                            <span class="m-price-unit-icon" aria-label="per person">
+                                <span class="m-price-unit-slash">/</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="13" height="13" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </span>
+                        </div>
+                        <span class="m-detail-verified-pill">Available Now</span>
+                    </div>
+
+                    <a href="#tourBookingCard" class="m-primary-btn">
+                        <span>Book Now</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="m-detail-tabs" data-m-detail-tabs role="tablist" aria-label="Tour details sections">
+                    <button type="button" class="m-detail-tab is-active" data-m-detail-tab="overview" role="tab" aria-selected="true">Overview</button>
+                    <button type="button" class="m-detail-tab" data-m-detail-tab="itinerary" role="tab" aria-selected="false">Itinerary</button>
+                    <button type="button" class="m-detail-tab" data-m-detail-tab="inclusions" role="tab" aria-selected="false">Inclusions</button>
+                    <button type="button" class="m-detail-tab" data-m-detail-tab="essentials" role="tab" aria-selected="false">Essentials</button>
+                </div>
+            </div>
+
             <div class="tour-detail-grid-layout">
                 {{-- Left Content Column (Showcase Photo, Overview, Highlights, Inclusions, Itinerary, Essentials) --}}
                 <div class="tour-detail-content-area">
@@ -197,7 +292,7 @@
                     </div>
 
                     {{-- 1. Expedition Overview --}}
-                    <div class="tour-section-block tour-overview-block">
+                    <div class="tour-section-block tour-overview-block" data-m-detail-panel="overview">
                         <div class="tour-block-header">
                             <span class="tour-block-eyebrow">The Journey Narrative</span>
                             <h2 class="tour-block-title">Expedition Overview</h2>
@@ -219,7 +314,7 @@
 
                     {{-- 2. Curated Highlights & Inclusions Presentation --}}
                     @if (count($tour->highlightsList()) > 0)
-                        <div class="tour-section-block tour-highlights-block">
+                        <div class="tour-section-block tour-highlights-block" data-m-detail-panel="overview">
                             <div class="tour-block-header">
                                 <span class="tour-block-eyebrow">Signature Experiences</span>
                                 <h3 class="tour-block-title">Key Tour Highlights</h3>
@@ -244,7 +339,7 @@
                     @endif
 
                     @if ($availableCabs->isNotEmpty() || $availableHotels->isNotEmpty())
-                        <div class="tour-section-block tour-package-addons-block">
+                        <div class="tour-section-block tour-package-addons-block" data-m-detail-panel="overview">
                             <div class="tour-block-header">
                                 <span class="tour-block-eyebrow">Package-Matched Upgrades</span>
                                 <h3 class="tour-block-title">Compatible Cabs &amp; Stays for This Tour</h3>
@@ -285,7 +380,7 @@
                     @endif
 
                     {{-- 3. Comprehensive Inclusions & Exclusions Matrix --}}
-                    <div class="tour-section-block tour-inclusions-block">
+                    <div class="tour-section-block tour-inclusions-block" data-m-detail-panel="inclusions">
                         <div class="tour-block-header">
                             <span class="tour-block-eyebrow">Package Scope</span>
                             <h3 class="tour-block-title">What is Included &amp; Excluded</h3>
@@ -364,7 +459,7 @@
                     </div>
 
                     {{-- 4. Well-Organized Itinerary Track --}}
-                    <div class="tour-section-block tour-itinerary-block">
+                    <div class="tour-section-block tour-itinerary-block" data-m-detail-panel="itinerary">
                         <div class="tour-block-header">
                             <span class="tour-block-eyebrow">Day-by-Day Flow</span>
                             <h3 class="tour-block-title">Journey Itinerary Timeline</h3>
@@ -405,7 +500,7 @@
                     </div>
 
                     {{-- 5. Supporting Travel Information Essentials --}}
-                    <div class="tour-section-block tour-essentials-block">
+                    <div class="tour-section-block tour-essentials-block" data-m-detail-panel="essentials">
                         <div class="tour-block-header">
                             <span class="tour-block-eyebrow">Practical Guidance</span>
                             <h3 class="tour-block-title">Important Traveler Essentials</h3>
@@ -467,7 +562,12 @@
                         {{-- Estimated Total Ribbon --}}
                         <div class="booking-est-total-strip">
                             <div class="est-total-label">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true">
+                                    <rect x="2" y="5.5" width="20" height="13" rx="2.5" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
+                                    <circle cx="12" cy="12" r="2.7" fill="#16A34A"/>
+                                    <circle cx="6.2" cy="12" r="1" fill="#16A34A"/>
+                                    <circle cx="17.8" cy="12" r="1" fill="#16A34A"/>
+                                </svg>
                                 <span>Estimated Total:</span>
                             </div>
                             <strong class="est-total-value" id="liveBookingTotal">₹{{ number_format((float) $tour->price * (int) old('guests', 2), 2) }}</strong>
@@ -502,21 +602,21 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="customer_email" class="form-label">Email Address <span class="req-star">*</span></label>
+                                <label for="customer_phone" class="form-label">Phone Number <span class="req-star">*</span></label>
                                 <div class="form-input-icon-wrap">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                                    <input type="email" id="customer_email" name="customer_email" value="{{ old('customer_email', auth()->user()?->email) }}" class="form-control @error('customer_email') is-invalid @enderror" placeholder="name@example.com" required>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    <input type="tel" id="customer_phone" name="customer_phone" value="{{ old('customer_phone') }}" class="form-control @error('customer_phone') is-invalid @enderror" placeholder="+91 98765 43210" required>
                                 </div>
-                                @error('customer_email') <span class="field-error">{{ $message }}</span> @enderror
+                                @error('customer_phone') <span class="field-error">{{ $message }}</span> @enderror
                             </div>
 
                             <div class="form-group">
-                                <label for="customer_phone" class="form-label">Phone Number</label>
+                                <label for="customer_email" class="form-label">Email Address</label>
                                 <div class="form-input-icon-wrap">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                                    <input type="text" id="customer_phone" name="customer_phone" value="{{ old('customer_phone') }}" class="form-control @error('customer_phone') is-invalid @enderror" placeholder="+1 (555) 000-0000">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                    <input type="email" id="customer_email" name="customer_email" value="{{ old('customer_email', auth()->user()?->email) }}" class="form-control @error('customer_email') is-invalid @enderror" placeholder="name@example.com">
                                 </div>
-                                @error('customer_phone') <span class="field-error">{{ $message }}</span> @enderror
+                                @error('customer_email') <span class="field-error">{{ $message }}</span> @enderror
                             </div>
 
                             <div class="form-row-2">

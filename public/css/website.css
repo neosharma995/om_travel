@@ -8053,7 +8053,7 @@ a.pagination-btn:hover {
     .container,
     .container-wide,
     .tours-shell {
-        padding: 20px 18px;
+        padding: 0 12px;
     }
 
     .hero-title {
@@ -15285,7 +15285,7 @@ a.pagination-btn:hover {
     .container,
     .container-wide,
     .tours-shell {
-        padding: 20px 16px 0px 16px;
+        padding: 0 12px;
     }
 
     .hero-slide {
@@ -18929,4 +18929,27 @@ aside.tours-filter-sidebar,
     .my-account-main .form-grid {
         grid-template-columns: 1fr;
     }
+}
+
+.dest-concierge-title {
+    font-size: 22px;
+    margin: 4px 0 10px;
+}
+
+.dest-concierge-desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-body);
+    margin-bottom: 18px;
+}
+
+.dest-concierge-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dest-concierge-btn {
+    width: 100%;
+    justify-content: center;
 }

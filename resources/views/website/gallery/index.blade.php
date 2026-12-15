@@ -40,6 +40,61 @@
             <img src="{{ asset('images/decor/gallery-cloud.png') }}" alt="">
         </div>
         <div class="container">
+            {{-- Native Mobile App Gallery Screen --}}
+            <div class="m-only m-gallery-screen">
+                @php
+                    $mobileGalleryPills = collect([
+                        [
+                            'label' => 'All',
+                            'href' => route('gallery.index'),
+                            'active' => empty($selectedCategory) || strtolower($selectedCategory) === 'all',
+                        ],
+                    ])->merge(
+                        collect($categories ?? [])->map(fn ($cat) => [
+                            'label' => $cat,
+                            'href' => route('gallery.index', ['category' => $cat]),
+                            'active' => strtolower((string) $selectedCategory) === strtolower($cat),
+                        ])
+                    )->all();
+                @endphp
+                <x-mobile.filter-pills :items="$mobileGalleryPills" style="margin-bottom: 10px;" />
+
+                @if ($galleryItems->isEmpty())
+                    <div class="m-pl-empty-card">
+                        <h3>No photographs found</h3>
+                        <p>Try another category or explore all captures.</p>
+                        <a href="{{ route('gallery.index') }}" class="m-primary-btn">View All Captures</a>
+                    </div>
+                @else
+                    <div class="m-gallery-meta-row">
+                        <span class="m-explore-count" style="margin: 0;">{{ $galleryItems->count() }} {{ \Illuminate\Support\Str::plural('Photo', $galleryItems->count()) }}</span>
+                        <span class="m-gallery-tap-hint">Tap to preview</span>
+                    </div>
+
+                    <div class="m-gallery-grid">
+                        @foreach ($galleryItems as $item)
+                            <div class="m-gallery-tile"
+                                 tabindex="0"
+                                 role="button"
+                                 aria-label="View {{ $item->title }}"
+                                 data-lightbox-src="{{ $item->imageUrl() }}"
+                                 data-lightbox-title="{{ $item->title }}"
+                                 data-lightbox-location="{{ $item->location }}">
+                                <img src="{{ $item->imageUrl() }}" alt="{{ $item->title }}" loading="lazy">
+                                <div class="m-photo-tile-overlay"></div>
+                                @if ($item->location)
+                                    <span class="m-photo-tile-badge">{{ $item->location }}</span>
+                                @endif
+                                <div class="m-gallery-tile-caption">
+                                    <h3>{{ $item->title }}</h3>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+
+            <div class="m-hide-mobile">
             {{-- Category Navigation & Filter Bar --}}
             <div class="gallery-nav-bar">
                 <div class="gallery-category-tabs" role="tablist" aria-label="Photo regions">
@@ -178,6 +233,7 @@
                         <span>Browse Destinations</span>
                     </a>
                 </div>
+            </div>
             </div>
         </div>
     </section>

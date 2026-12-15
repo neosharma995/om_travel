@@ -4,7 +4,7 @@
 @section('page_title', 'Profile & Security')
 
 @section('content')
-    <div class="panel-card" style="max-width: 780px;">
+    <div class="panel-card m-acc-profile-card" style="max-width: 780px;">
         <div class="panel-header">
             <h2 class="panel-title">Account Details</h2>
         </div>

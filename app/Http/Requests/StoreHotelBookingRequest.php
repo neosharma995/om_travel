@@ -21,7 +21,7 @@ class StoreHotelBookingRequest extends FormRequest
     {
         return [
             'customer_name' => ['required', 'string', 'max:120'],
-            'customer_email' => ['required', 'email', 'max:160'],
+            'customer_email' => ['nullable', 'email', 'max:160'],
             'customer_phone' => ['required', 'string', 'max:40'],
             'check_in_date' => ['required', 'date', 'after_or_equal:today'],
             'check_out_date' => ['required', 'date', 'after:check_in_date'],

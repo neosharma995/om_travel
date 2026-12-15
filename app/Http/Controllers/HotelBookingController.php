@@ -29,7 +29,7 @@ class HotelBookingController extends Controller
             'user_id' => $request->user()?->id,
             'booking_code' => HotelBooking::generateBookingCode(),
             'customer_name' => $validated['customer_name'],
-            'customer_email' => $validated['customer_email'],
+            'customer_email' => $validated['customer_email'] ?? null,
             'customer_phone' => $validated['customer_phone'],
             'check_in_date' => $validated['check_in_date'],
             'check_out_date' => $validated['check_out_date'],

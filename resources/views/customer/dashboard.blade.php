@@ -1,10 +1,179 @@
 @extends('layouts.customer')
 
-@section('title', 'My Dashboard')
+@section('title', request()->query('view') === 'dashboard' ? 'Overview' : 'My Account')
 @section('page_title', 'Traveller Dashboard')
 
 @section('content')
-    <div class="customer-hero-banner">
+    {{-- Native Mobile App Overview View --}}
+    <div class="m-only m-acc-page">
+        <div class="m-acc-welcome-card">
+            <div class="m-acc-welcome-copy">
+                <h2>Welcome back, {{ explode(' ', trim($user->name))[0] }}!</h2>
+                <p>Track your upcoming trips, cab dispatches, hotel stays, and concierge requests.</p>
+            </div>
+            <a href="{{ route('tours.index') }}" class="m-acc-welcome-cta">
+                <span>Explore Tours</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6" />
+                </svg>
+            </a>
+        </div>
+
+        <div class="m-pl-kpi-grid m-acc-kpi-grid">
+            <div class="m-pl-kpi-card">
+                <strong>{{ $stats['totalBookings'] }}</strong>
+                <span>Tour Bookings</span>
+            </div>
+            <div class="m-pl-kpi-card">
+                <strong>{{ $stats['cabBookingsCount'] }}</strong>
+                <span>Cab Bookings</span>
+            </div>
+            <div class="m-pl-kpi-card">
+                <strong>{{ $stats['hotelBookingsCount'] }}</strong>
+                <span>Hotel Stays</span>
+            </div>
+            <div class="m-pl-kpi-card">
+                <strong>₹{{ number_format($stats['totalSpent'], 0) }}</strong>
+                <span>Total Spend</span>
+            </div>
+        </div>
+
+        {{-- Recent Tour Bookings --}}
+        <section class="m-acc-block">
+            <div class="m-acc-head">
+                <h3 class="m-acc-heading">Recent Tour Bookings</h3>
+                <a href="{{ route('customer.bookings.index') }}" class="m-section-link">View All</a>
+            </div>
+            <div class="m-acc-list">
+                @forelse ($recentBookings as $booking)
+                    <article class="m-acc-card">
+                        <div class="m-acc-card-top m-acc-card-top--no-thumb">
+                            <div class="m-acc-card-info">
+                                <div class="m-acc-title-row">
+                                    <h3>{{ $booking->tour?->title ?? 'Tour Package' }}</h3>
+                                    <span class="badge {{ $booking->status === 'confirmed' ? 'badge-success' : ($booking->status === 'cancelled' ? 'badge-danger' : 'badge-warning') }}">
+                                        {{ ucfirst($booking->status) }}
+                                    </span>
+                                </div>
+                                <p class="m-acc-sub">{{ $booking->travel_date->format('M d, Y') }} &bull; {{ $booking->guests }} {{ \Illuminate\Support\Str::plural('guest', $booking->guests) }}</p>
+                            </div>
+                        </div>
+                        <div class="m-acc-card-foot">
+                            <div class="m-acc-price">₹{{ number_format((float) $booking->total_price, 0) }}</div>
+                            <div class="m-acc-actions">
+                                @if ($booking->status === 'pending')
+                                    <form action="{{ route('customer.bookings.cancel', $booking) }}" method="POST" onsubmit="return confirm('Cancel this booking?')">
+                                        @csrf
+                                        <button type="submit" class="m-acc-btn m-acc-btn--danger">Cancel</button>
+                                    </form>
+                                @elseif ($booking->tour)
+                                    <a href="{{ route('tours.show', $booking->tour) }}" class="m-acc-btn m-acc-btn--outline">View Tour</a>
+                                @endif
+                            </div>
+                        </div>
+                    </article>
+                @empty
+                    <div class="m-acc-empty m-acc-empty--compact">
+                        <p>No tour bookings yet. <a href="{{ route('tours.index') }}">Browse tours</a></p>
+                    </div>
+                @endforelse
+            </div>
+        </section>
+
+        {{-- Recent Cab Reservations --}}
+        <section class="m-acc-block">
+            <div class="m-acc-head">
+                <h3 class="m-acc-heading">Cab Reservations</h3>
+                <a href="{{ route('customer.cab-bookings.index') }}" class="m-section-link">View All</a>
+            </div>
+            <div class="m-acc-list">
+                @forelse ($recentCabBookings as $booking)
+                    <article class="m-acc-card">
+                        <div class="m-acc-card-top m-acc-card-top--no-thumb">
+                            <div class="m-acc-card-info">
+                                <div class="m-acc-title-row">
+                                    <span class="m-acc-code">{{ $booking->booking_code }}</span>
+                                    <span class="badge {{ $booking->status === 'confirmed' || $booking->status === 'completed' ? 'badge-success' : ($booking->status === 'cancelled' ? 'badge-danger' : 'badge-warning') }}">
+                                        {{ $booking->statusLabel() }}
+                                    </span>
+                                </div>
+                                <h3>{{ $booking->cab?->name ?? 'Cab' }}</h3>
+                                <p class="m-acc-sub">
+                                    {{ $booking->pickup_date->format('M d, Y') }} &bull;
+                                    {{ $booking->assigned_driver_name ? $booking->assigned_driver_name.' ('.$booking->vehicle_number.')' : 'Awaiting dispatch' }}
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                @empty
+                    <div class="m-acc-empty m-acc-empty--compact">
+                        <p>No cab bookings yet. <a href="{{ route('cabs.index') }}">Book a cab</a></p>
+                    </div>
+                @endforelse
+            </div>
+        </section>
+
+        {{-- Recent Hotel Stays --}}
+        <section class="m-acc-block">
+            <div class="m-acc-head">
+                <h3 class="m-acc-heading">Hotel Stays</h3>
+                <a href="{{ route('customer.hotel-bookings.index') }}" class="m-section-link">View All</a>
+            </div>
+            <div class="m-acc-list">
+                @forelse ($recentHotelBookings as $booking)
+                    <article class="m-acc-card">
+                        <div class="m-acc-card-top m-acc-card-top--no-thumb">
+                            <div class="m-acc-card-info">
+                                <div class="m-acc-title-row">
+                                    <span class="m-acc-code">{{ $booking->booking_code }}</span>
+                                    <span class="badge {{ $booking->status === 'confirmed' || $booking->status === 'checked_in' ? 'badge-success' : ($booking->status === 'cancelled' ? 'badge-danger' : 'badge-warning') }}">
+                                        {{ $booking->statusLabel() }}
+                                    </span>
+                                </div>
+                                <h3>{{ $booking->hotel?->name ?? 'Hotel Stay' }}</h3>
+                                <p class="m-acc-sub">Check-in {{ $booking->check_in_date->format('M d, Y') }} &bull; {{ $booking->room_allocation ?: 'Awaiting room' }}</p>
+                            </div>
+                        </div>
+                    </article>
+                @empty
+                    <div class="m-acc-empty m-acc-empty--compact">
+                        <p>No hotel stays yet. <a href="{{ route('hotels.index') }}">Explore stays</a></p>
+                    </div>
+                @endforelse
+            </div>
+        </section>
+
+        {{-- Recent Inquiries --}}
+        <section class="m-acc-block">
+            <div class="m-acc-head">
+                <h3 class="m-acc-heading">Recent Inquiries</h3>
+                <a href="{{ route('customer.inquiries.index') }}" class="m-section-link">View All</a>
+            </div>
+            <div class="m-acc-list">
+                @forelse ($recentInquiries as $inquiry)
+                    <article class="m-acc-card">
+                        <div class="m-acc-card-top m-acc-card-top--no-thumb">
+                            <div class="m-acc-card-info">
+                                <div class="m-acc-title-row">
+                                    <h3>{{ $inquiry->subject }}</h3>
+                                    <span class="badge {{ $inquiry->status === 'replied' ? 'badge-success' : ($inquiry->status === 'new' ? 'badge-warning' : 'badge-neutral') }}">
+                                        {{ ucfirst($inquiry->status) }}
+                                    </span>
+                                </div>
+                                <p class="m-acc-sub">Sent {{ $inquiry->created_at->format('M d, Y') }}</p>
+                            </div>
+                        </div>
+                    </article>
+                @empty
+                    <div class="m-acc-empty m-acc-empty--compact">
+                        <p>No inquiries sent yet. <a href="{{ route('contact.create') }}">Send a message</a></p>
+                    </div>
+                @endforelse
+            </div>
+        </section>
+    </div>
+
+    <div class="customer-hero-banner m-hide-mobile">
         <div>
             <h2>Welcome back, {{ $user->name }}!</h2>
             <p>Track your upcoming adventures, manage reservations, and reach out to your travel concierge anytime.</p>
@@ -12,7 +181,7 @@
         <a href="{{ route('tours.index') }}" class="btn btn-primary">Explore Tours &rarr;</a>
     </div>
 
-    <div class="kpi-grid">
+    <div class="kpi-grid m-hide-mobile">
         <div class="kpi-card">
             <div class="kpi-label">Tour Bookings</div>
             <div class="kpi-value">{{ $stats['totalBookings'] }}</div>
@@ -35,7 +204,7 @@
         </div>
     </div>
 
-    <div class="two-col-grid">
+    <div class="two-col-grid m-hide-mobile">
         <div class="panel-card">
             <div class="panel-header">
                 <h2 class="panel-title">My Recent Bookings</h2>
@@ -123,7 +292,7 @@
         </div>
     </div>
 
-    <div class="two-col-grid" style="margin-top: 24px;">
+    <div class="two-col-grid m-hide-mobile" style="margin-top: 24px;">
         <div class="panel-card">
             <div class="panel-header">
                 <h2 class="panel-title">My Cab Reservations</h2>

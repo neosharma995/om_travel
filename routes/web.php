@@ -74,7 +74,8 @@ Route::prefix('placements')
         Route::get('/track', [PlacementsController::class, 'track'])->name('track');
 
         Route::middleware('auth')->group(function (): void {
-            Route::get('/my-applications', [PlacementsController::class, 'myApplications'])->name('my-applications');
+            Route::get('/my-account', [PlacementsController::class, 'myApplications'])->name('my-applications');
+            Route::redirect('/my-applications', '/placements/my-account');
             Route::post('/applications/{application}/withdraw', [PlacementsController::class, 'withdraw'])->name('withdraw');
             Route::get('/applications/{application}/resume', [PlacementsController::class, 'downloadResume'])->name('resume');
         });
@@ -104,7 +105,9 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-Route::prefix('dashboard')
+Route::redirect('/dashboard', '/my-account');
+
+Route::prefix('my-account')
     ->name('customer.')
     ->middleware(['auth', 'customer'])
     ->group(function (): void {

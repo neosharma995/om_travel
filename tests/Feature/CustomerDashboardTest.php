@@ -58,6 +58,7 @@ test('logged-in customer booking attaches user_id and displays only own bookings
     $this->actingAs($customer)
         ->post(route('tours.book', $tour), [
             'customer_name' => $customer->name,
+            'customer_phone' => '+91 98765 43210',
             'customer_email' => $customer->email,
             'travel_date' => now()->addDays(20)->toDateString(),
             'guests' => 2,

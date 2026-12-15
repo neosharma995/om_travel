@@ -23,7 +23,7 @@ class StoreCabBookingRequest extends FormRequest
 
         return [
             'customer_name' => ['required', 'string', 'max:120'],
-            'customer_email' => ['required', 'email', 'max:160'],
+            'customer_email' => ['nullable', 'email', 'max:160'],
             'customer_phone' => ['required', 'string', 'max:40'],
             'trip_type' => ['required', Rule::in(array_keys(CabBooking::TRIP_TYPES))],
             'pickup_location' => ['required', 'string', 'max:180'],

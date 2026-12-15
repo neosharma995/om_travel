@@ -30,7 +30,7 @@ class CabBookingController extends Controller
             'user_id' => $request->user()?->id,
             'booking_code' => CabBooking::generateBookingCode(),
             'customer_name' => $validated['customer_name'],
-            'customer_email' => $validated['customer_email'],
+            'customer_email' => $validated['customer_email'] ?? null,
             'customer_phone' => $validated['customer_phone'],
             'trip_type' => $validated['trip_type'],
             'pickup_location' => $validated['pickup_location'],

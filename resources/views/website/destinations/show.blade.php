@@ -94,6 +94,83 @@
     {{-- 3. Destination Showcase & Planning Layout --}}
     <section class="page-section tour-detail-section">
         <div class="container">
+            {{-- Native Mobile Destination Details Hero, Sheet & Underline Tabs --}}
+            <div class="m-only m-dest-detail-top">
+                <div class="m-detail-hero"
+                     tabindex="0"
+                     role="button"
+                     aria-label="View {{ $destination->name }} cover image"
+                     data-lightbox-src="{{ $destination->imageUrl() }}"
+                     data-lightbox-title="{{ $destination->name }}"
+                     data-lightbox-location="{{ $destination->country ?: 'Himachal Pradesh' }}">
+                    <img src="{{ $destination->imageUrl() }}" alt="{{ $destination->name }}">
+                    <div class="m-detail-hero-overlay"></div>
+                    <span class="m-detail-hero-badge">{{ $destination->country ?: 'Himachal Pradesh' }}</span>
+                    <span class="m-detail-hero-zoom" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="15" height="15">
+                            <polyline points="15 3 21 3 21 9"/>
+                            <polyline points="9 21 3 21 3 15"/>
+                            <line x1="21" y1="3" x2="14" y2="10"/>
+                            <line x1="3" y1="21" x2="10" y2="14"/>
+                        </svg>
+                    </span>
+                </div>
+
+                <div class="m-detail-sheet">
+                    <h1 class="m-detail-title">{{ $destination->name }}</h1>
+
+                    <div class="m-detail-subrow">
+                        <span class="m-detail-subitem">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>{{ $destination->country ?: 'Himachal Pradesh' }}</span>
+                        </span>
+                        <span class="m-detail-subitem m-detail-subitem--rating">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <span>{{ $destination->displayListingsCount() }}</span>
+                        </span>
+                    </div>
+
+                    <div class="m-detail-specs">
+                        <div class="m-detail-spec">
+                            <span class="m-detail-spec-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </span>
+                            <span class="m-detail-spec-label">Himachal</span>
+                        </div>
+                        <div class="m-detail-spec">
+                            <span class="m-detail-spec-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            </span>
+                            <span class="m-detail-spec-label">{{ $destination->tours_count ?? $tours->count() }} Tours</span>
+                        </div>
+                        <div class="m-detail-spec">
+                            <span class="m-detail-spec-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </span>
+                            <span class="m-detail-spec-label">Guided</span>
+                        </div>
+                        <div class="m-detail-spec">
+                            <span class="m-detail-spec-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </span>
+                            <span class="m-detail-spec-label">Custom</span>
+                        </div>
+                    </div>
+
+                    <a href="{{ route('tours.index', ['destination' => $destination->slug]) }}" class="m-primary-btn">
+                        <span>Explore {{ $destination->name }} Tours</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="m-detail-tabs m-detail-tabs--2" data-m-detail-tabs role="tablist" aria-label="Destination details sections">
+                    <button type="button" class="m-detail-tab is-active" data-m-detail-tab="overview" role="tab" aria-selected="true">Overview</button>
+                    <button type="button" class="m-detail-tab" data-m-detail-tab="whyus" role="tab" aria-selected="false">Why Explore</button>
+                </div>
+            </div>
+
             <div class="tour-detail-grid-layout">
                 {{-- Left Column: Showcase Image, Overview & Perks --}}
                 <div class="tour-detail-content-area">
@@ -134,7 +211,7 @@
                         </div>
                     </div>
 
-                    <div class="tour-section-block tour-overview-block">
+                    <div class="tour-section-block tour-overview-block" data-m-detail-panel="overview">
                         <div class="tour-block-header">
                             <span class="tour-block-eyebrow">Destination Guide</span>
                             <h2 class="tour-block-title">Explore {{ $destination->name }}</h2>
@@ -145,7 +222,7 @@
                         </div>
                     </div>
 
-                    <div class="tour-section-block tour-highlights-block">
+                    <div class="tour-section-block tour-highlights-block" data-m-detail-panel="whyus">
                         <div class="tour-block-header">
                             <span class="tour-block-eyebrow">Local Expertise</span>
                             <h3 class="tour-block-title">Why Explore {{ $destination->name }} With Us</h3>
@@ -187,27 +264,27 @@
 
                 {{-- Right Column: Sticky Destination Action Card --}}
                 <aside class="tour-booking-sidebar">
-                    <div class="tour-booking-card">
+                    <div class="tour-booking-card dest-concierge-card">
                         <div class="booking-card-header">
                             <span class="booking-price-eyebrow">Destination Concierge</span>
-                            <h3 class="tour-block-title" style="font-size: 24px; margin: 4px 0 10px;">Plan Your {{ $destination->name }} Trip</h3>
+                            <h3 class="tour-block-title dest-concierge-title">Plan Your {{ $destination->name }} Trip</h3>
                             <div class="booking-badge-meta">
                                 <span class="booking-duration-badge">{{ $destination->displayListingsCount() }}</span>
                                 <span class="booking-status-badge">Verified Local Desk</span>
                             </div>
                         </div>
 
-                        <p style="font-size: 14px; line-height: 1.65; color: var(--text-body); margin-bottom: 18px;">
+                        <p class="dest-concierge-desc">
                             Choose from our ready-to-book {{ $destination->name }} packages below, or let our local planners craft a custom route with private cabs and boutique stays.
                         </p>
 
-                        <div style="display: flex; flex-direction: column; gap: 10px;">
-                            <a href="#availableTours" class="btn btn-cyan" style="width: 100%; justify-content: center;">
-                                <span>Browse Available Tours</span>
-                                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
-                            </a>
-                            <a href="{{ route('contact.create') }}" class="btn btn-outline-soft" style="width: 100%; justify-content: center;">
+                        <div class="dest-concierge-actions">
+                            <a href="{{ route('contact.create') }}" class="btn btn-outline-soft dest-concierge-btn">
                                 <span>Request Custom Itinerary</span>
+                            </a>
+                            <a href="#availableTours" class="btn btn-cyan dest-concierge-btn">
+                                <span>Browse Available Tours</span>
+                                <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
                             </a>
                         </div>
 

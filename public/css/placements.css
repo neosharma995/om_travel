@@ -915,6 +915,97 @@ body.is-placements-home .pl-header.is-scrolled,
     color: var(--pl-muted);
 }
 
+.pl-apply-actions {
+    margin-top: 22px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.pl-apply-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pl-track-form-card {
+    margin-bottom: 24px;
+}
+
+.pl-track-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pl-track-code {
+    font-size: 14px;
+    color: var(--pl-teal-dark);
+    font-weight: 700;
+}
+
+.pl-track-title {
+    margin-top: 4px;
+}
+
+.pl-track-meta {
+    font-size: 14px;
+    color: var(--pl-muted);
+}
+
+.pl-track-info-label {
+    color: var(--pl-muted);
+}
+
+.pl-track-interview-mode {
+    font-size: 14px;
+    color: var(--pl-navy);
+}
+
+.pl-track-placed-box {
+    padding: 12px 14px;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-radius: 10px;
+    color: #065F46;
+    font-size: 14px;
+}
+
+.pl-track-notes-box {
+    padding: 12px 14px;
+    background: #F8FBFD;
+    border: 1px solid var(--pl-border);
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.pl-track-empty {
+    text-align: center;
+}
+
+.pl-track-empty-icon {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: #E8F6FA;
+    color: var(--pl-teal);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pl-track-empty h3 {
+    margin: 0 0 6px;
+    color: var(--pl-navy);
+}
+
+.pl-track-empty p {
+    margin: 0;
+    color: var(--pl-muted);
+}
+
 /* Applications Table / Cards */
 .pl-app-list {
     display: grid;
@@ -1045,7 +1136,7 @@ body.is-placements-home .pl-header.is-scrolled,
 @media (max-width: 768px) {
     .pl-container {
         width: 100%;
-        padding: 0 18px;
+        padding: 0 12px;
     }
 
     .pl-header .pl-container {
@@ -1254,7 +1345,7 @@ body.is-placements-home .pl-header.is-scrolled,
 @media (max-width: 468px) {
     .pl-container {
         width: 100%;
-        padding: 0 16px;
+        padding: 0 12px;
     }
 
     .pl-header .pl-container {
@@ -1605,7 +1696,9 @@ body {
 }
 
 .pl-account-section {
+    background: #FFFFFF;
     padding: 36px 0 64px;
+    overflow: visible;
 }
 
 .pl-account-mobile-bar,
@@ -1633,12 +1726,13 @@ body {
 }
 
 .pl-account-sidebar {
-    background: #FFFFFF;
-    border: 1px solid #E5EFF4;
+    background: linear-gradient(180deg, #F4F8FA 0%, #EDF3F6 100%);
+    border: none;
     border-radius: 20px;
     padding: 20px;
     position: sticky;
-    top: 90px;
+    top: 96px;
+    align-self: start;
 }
 
 .pl-account-user-card {
@@ -1647,14 +1741,14 @@ body {
     gap: 12px;
     padding-bottom: 16px;
     margin-bottom: 14px;
-    border-bottom: 1px solid #E8F0F3;
+    border-bottom: 1px solid #DDEAEF;
 }
 
 .pl-account-avatar {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: var(--pl-navy);
+    background: #113D48;
     color: #FFFFFF;
     font-family: var(--font-display);
     font-size: 18px;
@@ -1674,7 +1768,7 @@ body {
     font-family: var(--font-display);
     font-size: 15px;
     font-weight: 700;
-    color: var(--pl-navy);
+    color: #113D48;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1703,23 +1797,23 @@ body {
     border-radius: 12px;
     font-size: 14px;
     font-weight: 600;
-    color: var(--pl-navy);
+    color: #113D48;
     text-decoration: none;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .pl-account-nav-link svg {
-    color: var(--pl-teal);
+    color: #1CA8CB;
     flex-shrink: 0;
 }
 
 .pl-account-nav-link:hover {
-    background: #F4F7FA;
-    color: var(--pl-teal-dark);
+    background: #FFFFFF;
+    color: #158AA8;
 }
 
 .pl-account-nav-link.is-active {
-    background: var(--pl-teal);
+    background: #1CA8CB;
     color: #FFFFFF;
 }
 
@@ -1730,7 +1824,7 @@ body {
 .pl-account-sidebar-footer {
     margin-top: 16px;
     padding-top: 14px;
-    border-top: 1px solid #E8F0F3;
+    border-top: 1px solid #DDEAEF;
 }
 
 .pl-account-logout-btn {
@@ -1742,8 +1836,8 @@ body {
     padding: 10px 14px;
     border-radius: 999px;
     border: 1px solid #D4E4EB;
-    background: #F4F7FA;
-    color: var(--pl-navy);
+    background: #FFFFFF;
+    color: #113D48;
     font-family: var(--font-sans);
     font-size: 13.5px;
     font-weight: 600;
@@ -1761,24 +1855,35 @@ body {
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 22px;
 }
 
 .pl-account-welcome {
     background: linear-gradient(135deg, #09222B 0%, #0D3540 60%, #134A59 100%);
     color: #FFFFFF;
     border-radius: 20px;
-    padding: 22px 26px;
+    padding: 24px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 18px;
     flex-wrap: wrap;
+}
+
+.pl-account-welcome .pl-btn-primary {
+    background: #1CA8CB;
+    border-color: #1CA8CB;
+    color: #FFFFFF;
+}
+
+.pl-account-welcome .pl-btn-primary:hover {
+    background: #158AA8;
+    border-color: #158AA8;
 }
 
 .pl-account-welcome h2 {
     font-family: var(--font-display);
-    font-size: 21px;
+    font-size: 22px;
     font-weight: 700;
     margin: 0 0 6px;
     color: #FFFFFF;
@@ -1786,7 +1891,7 @@ body {
 
 .pl-account-welcome p {
     margin: 0;
-    font-size: 13.5px;
+    font-size: 14px;
     color: rgba(232, 246, 250, 0.88);
     max-width: 560px;
 }
@@ -1798,8 +1903,8 @@ body {
 }
 
 .pl-account-kpi-card {
-    background: #FFFFFF;
-    border: 1px solid #E5EFF4;
+    background: linear-gradient(180deg, #F4F8FA 0%, #EDF3F6 100%);
+    border: none;
     border-radius: 18px;
     padding: 18px 20px;
 }
@@ -1808,7 +1913,7 @@ body {
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     color: var(--pl-muted);
 }
 
@@ -1816,9 +1921,23 @@ body {
     font-family: var(--font-display);
     font-size: 28px;
     font-weight: 700;
-    color: var(--pl-navy);
+    color: #113D48;
     margin-top: 6px;
     line-height: 1.1;
+}
+
+.pl-account-main .pl-app-card {
+    background: linear-gradient(180deg, #F4F8FA 0%, #EDF3F6 100%);
+    border: none;
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: none;
+}
+
+.pl-account-main .pl-app-info-grid {
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 14px 16px;
 }
 
 @media (max-width: 1024px) {

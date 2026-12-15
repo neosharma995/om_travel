@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initTourBookingGuestCalc();
     initGlobalSearchModal();
     initMyAccountPopup();
+    initMobileDetailTabs();
 });
 
 function initStickyHeader() {
@@ -1103,13 +1104,249 @@ function initToursFilterToggle() {
         return;
     }
 
-    toggleBtn.addEventListener('click', () => {
-        const isOpen = sidebar.classList.toggle('is-open');
-        toggleBtn.setAttribute('aria-expanded', String(isOpen));
-        const span = toggleBtn.querySelector('span');
-        if (span) {
-            span.textContent = isOpen ? 'Hide Filters' : 'Filter Journeys';
+    const form = sidebar.querySelector('form');
+
+    let backdrop = document.getElementById('mFilterSheetBackdrop');
+    if (!backdrop) {
+        backdrop = document.createElement('div');
+        backdrop.id = 'mFilterSheetBackdrop';
+        backdrop.className = 'm-sheet-backdrop';
+        backdrop.hidden = true;
+        document.body.appendChild(backdrop);
+    }
+
+    if (!sidebar.querySelector('.m-sheet-header')) {
+        const sheetHead = document.createElement('div');
+        sheetHead.className = 'm-sheet-header m-only';
+        sheetHead.innerHTML =
+            '<div class="m-sheet-handle" aria-hidden="true"></div>' +
+            '<div class="m-sheet-header-row">' +
+                '<span class="m-sheet-title">Filters</span>' +
+                '<button type="button" class="m-sheet-close" aria-label="Close filters">' +
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+                '</button>' +
+            '</div>';
+        sidebar.insertBefore(sheetHead, sidebar.firstChild);
+    }
+
+    // Build reusable 2-pane split filter UI (Left: options, Right: values) synced with real form controls
+    if (form && !sidebar.querySelector('.m-filter-split')) {
+        const groups = Array.from(form.querySelectorAll('.filter-group')).filter((g) => g.querySelector('select, input'));
+        if (groups.length > 0) {
+            const splitWrap = document.createElement('div');
+            splitWrap.className = 'm-filter-split m-only';
+
+            const tabsCol = document.createElement('div');
+            tabsCol.className = 'm-filter-split-tabs';
+            tabsCol.setAttribute('role', 'tablist');
+
+            const paneCol = document.createElement('div');
+            paneCol.className = 'm-filter-split-pane';
+
+            const tabButtons = [];
+            const panePanels = [];
+
+            const updateTabDot = (idx, control) => {
+                const btn = tabButtons[idx];
+                if (!btn || !control) {
+                    return;
+                }
+                const hasVal = String(control.value || '').trim() !== '';
+                btn.classList.toggle('has-value', hasVal);
+            };
+
+            groups.forEach((group, idx) => {
+                const labelEl = group.querySelector('label');
+                const control = group.querySelector('select, input');
+                const labelText = (labelEl ? labelEl.textContent : `Filter ${idx + 1}`).replace(/\s+/g, ' ').trim();
+
+                const tabBtn = document.createElement('button');
+                tabBtn.type = 'button';
+                tabBtn.className = 'm-filter-split-tab' + (idx === 0 ? ' is-active' : '');
+                tabBtn.setAttribute('role', 'tab');
+                tabBtn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+                tabBtn.innerHTML = `<span class="m-filter-tab-label">${labelText}</span><span class="m-filter-tab-dot" aria-hidden="true"></span>`;
+                tabsCol.appendChild(tabBtn);
+                tabButtons.push(tabBtn);
+
+                const panel = document.createElement('div');
+                panel.className = 'm-filter-split-panel' + (idx === 0 ? ' is-active' : '');
+
+                const panelHeading = document.createElement('div');
+                panelHeading.className = 'm-filter-panel-heading';
+                panelHeading.textContent = labelText;
+                panel.appendChild(panelHeading);
+
+                if (control.tagName === 'SELECT') {
+                    const optionsList = document.createElement('div');
+                    optionsList.className = 'm-filter-options-list';
+
+                    Array.from(control.options).forEach((opt) => {
+                        const optBtn = document.createElement('button');
+                        optBtn.type = 'button';
+                        optBtn.className = 'm-filter-option-row' + (control.value === opt.value ? ' is-selected' : '');
+                        optBtn.dataset.value = opt.value;
+                        optBtn.innerHTML =
+                            `<span>${opt.textContent.trim()}</span>` +
+                            `<span class="m-filter-radio" aria-hidden="true"></span>`;
+
+                        optBtn.addEventListener('click', () => {
+                            control.value = opt.value;
+                            optionsList.querySelectorAll('.m-filter-option-row').forEach((row) => {
+                                row.classList.toggle('is-selected', row === optBtn);
+                            });
+                            updateTabDot(idx, control);
+                        });
+                        optionsList.appendChild(optBtn);
+                    });
+
+                    panel.appendChild(optionsList);
+                } else {
+                    const inputWrap = document.createElement('div');
+                    inputWrap.className = 'm-filter-input-panel';
+
+                    const proxyInput = document.createElement('input');
+                    proxyInput.type = control.type || 'text';
+                    proxyInput.value = control.value || '';
+                    proxyInput.placeholder = control.placeholder || `Enter ${labelText.toLowerCase()}...`;
+                    proxyInput.className = 'm-filter-proxy-input';
+                    proxyInput.addEventListener('input', () => {
+                        control.value = proxyInput.value;
+                        updateTabDot(idx, control);
+                    });
+                    inputWrap.appendChild(proxyInput);
+
+                    if (control.type === 'number' || /budget|price/i.test(labelText)) {
+                        const presets = [
+                            { label: 'Under ₹15,000', val: '15000' },
+                            { label: 'Under ₹25,000', val: '25000' },
+                            { label: 'Under ₹40,000', val: '40000' },
+                            { label: 'Any Budget', val: '' },
+                        ];
+                        const presetWrap = document.createElement('div');
+                        presetWrap.className = 'm-filter-preset-chips';
+                        presets.forEach((p) => {
+                            const chip = document.createElement('button');
+                            chip.type = 'button';
+                            chip.className = 'm-filter-preset-chip' + (String(control.value || '') === p.val ? ' is-selected' : '');
+                            chip.textContent = p.label;
+                            chip.addEventListener('click', () => {
+                                control.value = p.val;
+                                proxyInput.value = p.val;
+                                presetWrap.querySelectorAll('.m-filter-preset-chip').forEach((c) => c.classList.toggle('is-selected', c === chip));
+                                updateTabDot(idx, control);
+                            });
+                            presetWrap.appendChild(chip);
+                        });
+                        inputWrap.appendChild(presetWrap);
+                    }
+
+                    panel.appendChild(inputWrap);
+                }
+
+                updateTabDot(idx, control);
+                paneCol.appendChild(panel);
+                panePanels.push(panel);
+
+                tabBtn.addEventListener('click', () => {
+                    tabButtons.forEach((b, i) => {
+                        b.classList.toggle('is-active', i === idx);
+                        b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+                    });
+                    panePanels.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+                });
+            });
+
+            splitWrap.appendChild(tabsCol);
+            splitWrap.appendChild(paneCol);
+            sidebar.appendChild(splitWrap);
+
+            const sheetFooter = document.createElement('div');
+            sheetFooter.className = 'm-sheet-footer m-only';
+            const resetHref = form.getAttribute('action') || window.location.pathname;
+            sheetFooter.innerHTML =
+                `<a href="${resetHref}" class="m-sheet-reset-btn">Clear All</a>` +
+                `<button type="button" class="m-sheet-apply-btn">Apply Filters</button>`;
+            sidebar.appendChild(sheetFooter);
+
+            const applyBtn = sheetFooter.querySelector('.m-sheet-apply-btn');
+            if (applyBtn) {
+                applyBtn.addEventListener('click', () => {
+                    form.submit();
+                });
+            }
         }
+    }
+
+    const closeBtn = sidebar.querySelector('.m-sheet-close');
+
+    const setOpen = (open) => {
+        sidebar.classList.toggle('is-open', open);
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        backdrop.hidden = !open;
+        if (window.innerWidth <= 768) {
+            document.body.classList.toggle('m-sheet-open', open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+    };
+
+    toggleBtn.addEventListener('click', () => {
+        setOpen(!sidebar.classList.contains('is-open'));
+    });
+
+    backdrop.addEventListener('click', () => setOpen(false));
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => setOpen(false));
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar.classList.contains('is-open')) {
+            setOpen(false);
+        }
+    });
+}
+
+function initMobileDetailTabs() {
+    const tabBar = document.querySelector('[data-m-detail-tabs]');
+    if (!tabBar) {
+        return;
+    }
+
+    const tabs = Array.from(tabBar.querySelectorAll('[data-m-detail-tab]'));
+    const panels = Array.from(document.querySelectorAll('[data-m-detail-panel]'));
+    if (tabs.length === 0 || panels.length === 0) {
+        return;
+    }
+
+    const applyTab = (targetKey) => {
+        const isMobile = window.innerWidth <= 768;
+        tabs.forEach((btn) => {
+            const active = btn.dataset.mDetailTab === targetKey;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((panel) => {
+            if (!isMobile) {
+                panel.classList.remove('m-detail-tab-hidden');
+                return;
+            }
+            const panelKeys = (panel.dataset.mDetailPanel || '').split(' ');
+            panel.classList.toggle('m-detail-tab-hidden', !panelKeys.includes(targetKey));
+        });
+    };
+
+    tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            applyTab(btn.dataset.mDetailTab);
+        });
+    });
+
+    const initial = tabs.find((b) => b.classList.contains('is-active'))?.dataset.mDetailTab || tabs[0].dataset.mDetailTab;
+    applyTab(initial);
+
+    window.addEventListener('resize', () => {
+        const current = tabs.find((b) => b.classList.contains('is-active'))?.dataset.mDetailTab || tabs[0].dataset.mDetailTab;
+        applyTab(current);
     });
 }
 
@@ -1391,6 +1628,12 @@ function initGlobalSearchModal() {
     }
 
     const endpoint = resultsEl.dataset.searchEndpoint || '/search';
+
+    document.querySelectorAll('[data-open-search-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            trigger.click();
+        });
+    });
     let activeType = 'all';
     let cachedItems = [];
     let debounceTimer = null;
@@ -1590,6 +1833,4 @@ function initMyAccountPopup() {
         }
     });
 }
-
-
 

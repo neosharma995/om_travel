@@ -78,6 +78,53 @@
     {{-- Main Article Reading Experience (Matched 2-Column Detail Symmetry) --}}
     <section class="page-section article-reading-section">
         <div class="container">
+            {{-- Native Mobile Article Hero & Header Sheet --}}
+            <div class="m-only m-article-detail-top">
+                <div class="m-detail-hero"
+                     tabindex="0"
+                     role="button"
+                     aria-label="View {{ $post->title }} cover photo"
+                     data-lightbox-src="{{ $post->imageUrl() }}"
+                     data-lightbox-title="{{ $post->title }}"
+                     data-lightbox-location="{{ $post->category ?? 'Field Archive' }}">
+                    <img src="{{ $post->imageUrl() }}" alt="{{ $post->title }}">
+                    <div class="m-detail-hero-overlay"></div>
+                    @if ($post->category)
+                        <span class="m-detail-hero-badge">{{ $post->category }}</span>
+                    @endif
+                    <span class="m-detail-hero-zoom" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="15" height="15">
+                            <polyline points="15 3 21 3 21 9"/>
+                            <polyline points="9 21 3 21 3 15"/>
+                            <line x1="21" y1="3" x2="14" y2="10"/>
+                            <line x1="3" y1="21" x2="10" y2="14"/>
+                        </svg>
+                    </span>
+                </div>
+
+                <div class="m-detail-sheet m-article-sheet">
+                    <h1 class="m-detail-title">{{ $post->title }}</h1>
+
+                    <div class="m-detail-subrow" style="margin-bottom: {{ $post->excerpt ? '10px' : '0' }};">
+                        <span class="m-detail-subitem">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <span>{{ ($post->published_at ?? $post->created_at)->format('M d, Y') }}</span>
+                        </span>
+                        <span class="m-detail-subitem">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <span>{{ $post->read_time }}</span>
+                        </span>
+                        <span class="m-detail-subitem">
+                            <span>{{ $siteSettings['site_name'] ?? 'OmTravel' }} Editorial</span>
+                        </span>
+                    </div>
+
+                    @if ($post->excerpt)
+                        <p class="m-article-excerpt">{{ $post->excerpt }}</p>
+                    @endif
+                </div>
+            </div>
+
             <div class="article-reading-layout">
                 {{-- Primary Editorial Content Column --}}
                 <main class="article-prose-column">

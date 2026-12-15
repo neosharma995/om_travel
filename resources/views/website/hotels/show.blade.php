@@ -111,6 +111,93 @@
 
     <section class="page-section tour-detail-section">
         <div class="container">
+            {{-- Native Mobile Hotel Details Hero, Sheet & Underline Tabs --}}
+            <div class="m-only m-hotel-detail-top">
+                <div class="m-detail-hero"
+                     tabindex="0"
+                     role="button"
+                     aria-label="View {{ $hotel->name }} photo"
+                     data-lightbox-src="{{ $hotel->imageUrl() }}"
+                     data-lightbox-title="{{ $hotel->name }}"
+                     data-lightbox-location="{{ $hotel->location }}">
+                    <img src="{{ $hotel->imageUrl() }}" alt="{{ $hotel->name }}">
+                    <div class="m-detail-hero-overlay"></div>
+                    <span class="m-detail-hero-badge">{{ $hotel->propertyTypeLabel() }}</span>
+                    <span class="m-detail-hero-zoom" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" width="15" height="15">
+                            <polyline points="15 3 21 3 21 9"/>
+                            <polyline points="9 21 3 21 3 15"/>
+                            <line x1="21" y1="3" x2="14" y2="10"/>
+                            <line x1="3" y1="21" x2="10" y2="14"/>
+                        </svg>
+                    </span>
+                </div>
+
+                <div class="m-detail-sheet">
+                    <h1 class="m-detail-title">{{ $hotel->name }}</h1>
+
+                    <div class="m-detail-subrow">
+                        <span class="m-detail-subitem">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>{{ $hotel->location }}</span>
+                        </span>
+                        <span class="m-detail-subitem m-detail-subitem--rating">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <span>{{ $hotel->star_rating }} Star</span>
+                        </span>
+                    </div>
+
+                    <div class="m-detail-specs">
+                        <div class="m-detail-spec">
+                            <span class="m-detail-spec-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                            </span>
+                            <span class="m-detail-spec-label">{{ $hotel->room_type }}</span>
+                        </div>
+                        <div class="m-detail-spec">
+                            <span class="m-detail-spec-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                            </span>
+                            <span class="m-detail-spec-label">Max {{ $hotel->max_guests_per_room }}</span>
+                        </div>
+                        <div class="m-detail-spec">
+                            <span class="m-detail-spec-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </span>
+                            <span class="m-detail-spec-label">{{ $hotel->check_in_time }}</span>
+                        </div>
+                        <div class="m-detail-spec">
+                            <span class="m-detail-spec-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </span>
+                            <span class="m-detail-spec-label">Verified</span>
+                        </div>
+                    </div>
+
+                    <div class="m-detail-price-row">
+                        <div class="m-detail-price-main">
+                            <span>₹{{ number_format((float) $hotel->price_per_night, 0) }}</span>
+                            <span style="font-size: 11px; font-weight: 500; color: #6B828E;">/ night</span>
+                        </div>
+                        <span class="m-detail-verified-pill">Available Now</span>
+                    </div>
+
+                    <a href="#hotelBookingCard" class="m-primary-btn">
+                        <span>Reserve Stay</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </a>
+                </div>
+
+                @if (! empty($hotel->amenities))
+                    <div class="m-detail-tabs m-detail-tabs--2" data-m-detail-tabs role="tablist" aria-label="Hotel details sections">
+                        <button type="button" class="m-detail-tab is-active" data-m-detail-tab="overview" role="tab" aria-selected="true">Overview</button>
+                        <button type="button" class="m-detail-tab" data-m-detail-tab="amenities" role="tab" aria-selected="false">Amenities</button>
+                    </div>
+                @endif
+            </div>
+
             <div class="tour-detail-grid-layout">
                 <div class="tour-detail-content-area">
                     <div class="tour-hero-gallery-wrap">
@@ -134,7 +221,7 @@
                         </div>
                     </div>
 
-                    <div class="tour-section-block tour-overview-block">
+                    <div class="tour-section-block tour-overview-block" data-m-detail-panel="overview">
                         <div class="tour-block-header">
                             <span class="tour-block-eyebrow">About the Property</span>
                             <h2 class="tour-block-title">Mountain Hospitality &amp; Stay Experience</h2>
@@ -154,7 +241,7 @@
                     </div>
 
                     @if (! empty($hotel->amenities))
-                        <div class="tour-section-block tour-highlights-block">
+                        <div class="tour-section-block tour-highlights-block" data-m-detail-panel="amenities">
                             <div class="tour-block-header">
                                 <span class="tour-block-eyebrow">Stay Amenities</span>
                                 <h3 class="tour-block-title">In-Property Comforts &amp; Facilities</h3>
@@ -195,6 +282,12 @@
 
                         <div class="booking-est-total-strip">
                             <div class="est-total-label">
+                                <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true">
+                                    <rect x="2" y="5.5" width="20" height="13" rx="2.5" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.8"/>
+                                    <circle cx="12" cy="12" r="2.7" fill="#16A34A"/>
+                                    <circle cx="6.2" cy="12" r="1" fill="#16A34A"/>
+                                    <circle cx="17.8" cy="12" r="1" fill="#16A34A"/>
+                                </svg>
                                 <span id="hotelStayLabel">2 Nights • 1 Room Total:</span>
                             </div>
                             <strong class="est-total-value" id="hotelLiveTotal">₹{{ number_format((float) \App\Models\HotelBooking::calculateTotalPrice((float) $hotel->price_per_night, 2, 1, 'breakfast_included'), 2) }}</strong>
@@ -223,8 +316,8 @@
 
                             <div class="form-row-2">
                                 <div class="form-group">
-                                    <label for="customer_email" class="form-label">Email <span class="req-star">*</span></label>
-                                    <input type="email" id="customer_email" name="customer_email" value="{{ old('customer_email', auth()->user()?->email) }}" class="form-control @error('customer_email') is-invalid @enderror" placeholder="you@example.com" required>
+                                    <label for="customer_email" class="form-label">Email</label>
+                                    <input type="email" id="customer_email" name="customer_email" value="{{ old('customer_email', auth()->user()?->email) }}" class="form-control @error('customer_email') is-invalid @enderror" placeholder="you@example.com">
                                     @error('customer_email') <span class="field-error">{{ $message }}</span> @enderror
                                 </div>
                                 <div class="form-group">
@@ -259,7 +352,7 @@
                                     @error('guests_count') <span class="field-error">{{ $message }}</span> @enderror
                                 </div>
                             </div>
-                            <small id="hotelCapacityHint" style="display: block; margin: -6px 0 12px; font-size: 12px; color: var(--text-muted);"></small>
+                            <small id="hotelCapacityHint" class="booking-form-hint"></small>
 
                             <div class="form-group">
                                 <label for="meal_plan" class="form-label">Meal Plan <span class="req-star">*</span></label>
@@ -291,13 +384,20 @@
     </section>
 
     @if ($relatedHotels->count() > 0)
-        <section class="page-section tours-discovery-section" style="padding-top: 20px;">
+        <section class="page-section tours-discovery-section">
             <div class="container">
-                <div class="section-header" style="margin-bottom: 24px;">
-                    <span class="section-script">More Properties</span>
-                    <h2>Explore Other Stays Across Himachal</h2>
-                </div>
-                <div class="tours-grid-catalog tours-grid-3">
+                <div class="tour-related-packages-section" style="margin-top: 0; padding-top: 0; border-top: none;">
+                    <div class="tour-related-header">
+                        <div class="related-copy">
+                            <span class="related-eyebrow">More Properties</span>
+                            <h2 class="related-main-heading">Explore Other Stays</h2>
+                        </div>
+                        <a href="{{ route('hotels.index') }}" class="btn btn-outline-soft related-view-link">
+                            <span>Browse All Stays</span>
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17" aria-hidden="true"><path d="M21 12c0-.9-.8-1.5-1.9-1.5h-5.2L9.6 3H7.3l2.1 7.5H4.7L2.9 8.1H1l1 3.9-1 3.9h1.9l1.8-2.4h4.7L7.3 21h2.3l4.3-7.5h5.2c1.1 0 1.9-.6 1.9-1.5Z" transform="rotate(-45 12 12)"/></svg>
+                        </a>
+                    </div>
+                    <div class="tours-grid-catalog tours-grid-3">
                     @foreach ($relatedHotels as $rel)
                         <article class="pkg-card discovery-tour-card tour-card">
                             <a href="{{ route('hotels.show', $rel) }}" class="pkg-compact-media discovery-tour-thumb" aria-label="{{ $rel->name }}">
@@ -335,6 +435,7 @@
                             </div>
                         </article>
                     @endforeach
+                </div>
                 </div>
             </div>
         </section>

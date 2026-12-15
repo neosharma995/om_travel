@@ -1,6 +1,9 @@
 @extends('layouts.website')
 
 @section('content')
+    @include('website.partials.mobile-home')
+
+    <div class="m-hide-mobile">
     @php
         $heroBg = \App\Support\MediaUrl::resolve($siteSettings['hero_image'] ?? null, '/images/himachal/manali.jpg');
 
@@ -1355,4 +1358,5 @@
             @endif
         </div>
     </section>
+    </div>
 @endsection

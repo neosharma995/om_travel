@@ -3,6 +3,9 @@
 @section('title', 'Placements & Careers Portal — '.($siteSettings['site_name'] ?? 'OmTravel'))
 
 @section('content')
+    @include('placements.partials.mobile-home')
+
+    <div class="m-hide-mobile">
     <section class="pl-hero" style="background-image: url('{{ asset('images/himachal/manali.jpg') }}');">
         <div class="pl-hero-overlay" aria-hidden="true"></div>
 
@@ -224,4 +227,5 @@
             </div>
         </section>
     @endif
+    </div>
 @endsection

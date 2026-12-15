@@ -1,6 +1,10 @@
 @extends('layouts.placements')
 
-@section('title', 'My Placement Applications — '.($siteSettings['site_name'] ?? 'OmTravel'))
+@php
+    $isPlMobileMenuOnly = request()->query('view') !== 'applications';
+@endphp
+
+@section('title', ($isPlMobileMenuOnly ? 'My Account' : 'My Applications').' — '.($siteSettings['site_name'] ?? 'OmTravel'))
 @section('meta_robots', 'noindex, nofollow')
 
 @section('content')
@@ -18,7 +22,73 @@
 
     <section class="pl-section pl-account-section">
         <div class="pl-container">
-            <div class="pl-account-mobile-bar">
+            @if ($isPlMobileMenuOnly)
+                {{-- Native Mobile Placements My Account Menu Only (Tapping My Applications opens /placements/my-account?view=applications) --}}
+                <div class="m-only">
+                    <div class="m-profile-header-card">
+                        <div class="m-profile-avatar" aria-hidden="true">
+                            {{ strtoupper(substr((string) (auth()->user()?->name ?? 'C'), 0, 1)) }}
+                        </div>
+                        <div class="m-profile-info">
+                            <h2>{{ auth()->user()?->name }}</h2>
+                            <p>{{ auth()->user()?->email }}</p>
+                        </div>
+                        <a href="{{ route('customer.profile.edit') }}" class="m-profile-edit-btn" aria-label="Edit Profile">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="m-profile-menu">
+                        <a href="{{ route('placements.my-applications', ['view' => 'applications']) }}" class="m-profile-menu-item">
+                            <span class="m-profile-menu-left">
+                                <span class="m-profile-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+                                <span>My Applications</span>
+                            </span>
+                            <svg class="m-profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
+                        </a>
+                        <a href="{{ route('placements.apply') }}" class="m-profile-menu-item">
+                            <span class="m-profile-menu-left">
+                                <span class="m-profile-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg></span>
+                                <span>Upload Resume / Apply</span>
+                            </span>
+                            <svg class="m-profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
+                        </a>
+                        <a href="{{ route('placements.track') }}" class="m-profile-menu-item">
+                            <span class="m-profile-menu-left">
+                                <span class="m-profile-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+                                <span>Track by Code</span>
+                            </span>
+                            <svg class="m-profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
+                        </a>
+                        <a href="{{ route('placements.index') }}" class="m-profile-menu-item">
+                            <span class="m-profile-menu-left">
+                                <span class="m-profile-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+                                <span>Open Positions</span>
+                            </span>
+                            <svg class="m-profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
+                        </a>
+                        <a href="{{ route('customer.dashboard') }}" class="m-profile-menu-item">
+                            <span class="m-profile-menu-left">
+                                <span class="m-profile-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                                <span>Travel Account</span>
+                            </span>
+                            <svg class="m-profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
+                        </a>
+                        <form action="{{ route('logout') }}" method="POST">
+                            @csrf
+                            <button type="submit" class="m-profile-menu-item m-profile-menu-item--danger">
+                                <span class="m-profile-menu-left">
+                                    <span class="m-profile-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="17" height="17"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+                                    <span>Logout</span>
+                                </span>
+                                <svg class="m-profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            @endif
+
+            <div class="pl-account-mobile-bar m-hide-mobile">
                 <button type="button" class="pl-account-mobile-trigger" id="plAccountMenuTrigger" aria-haspopup="dialog" aria-controls="plAccountSidebar" aria-expanded="false">
                     <span class="pl-account-mobile-trigger-left">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -30,7 +100,7 @@
 
             <div class="pl-account-backdrop" id="plAccountBackdrop" hidden></div>
 
-            <div class="pl-account-layout">
+            <div class="pl-account-layout {{ $isPlMobileMenuOnly ? 'm-hide-mobile' : '' }}">
                 <aside class="pl-account-sidebar" id="plAccountSidebar" aria-label="Candidate Account Navigation">
                     <div class="pl-account-popup-head">
                         <span>My Account</span>

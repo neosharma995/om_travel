@@ -40,6 +40,59 @@
             <img src="{{ asset('images/decor/article-balloons-color.png') }}" alt="">
         </div>
         <div class="container">
+            {{-- Native Mobile News & Articles Screen --}}
+            <div class="m-only m-articles-screen">
+                @php
+                    $mobileBlogPills = collect([
+                        [
+                            'label' => 'All',
+                            'href' => route('blog.index'),
+                            'active' => empty($selectedCategory) || strtolower($selectedCategory) === 'all',
+                        ],
+                    ])->merge(
+                        collect($categories ?? [])->map(fn ($cat) => [
+                            'label' => $cat,
+                            'href' => route('blog.index', ['category' => $cat]),
+                            'active' => strtolower((string) $selectedCategory) === strtolower($cat),
+                        ])
+                    )->all();
+                @endphp
+                <x-mobile.filter-pills :items="$mobileBlogPills" style="margin-bottom: 10px;" />
+
+                @if ($posts->isEmpty())
+                    <div class="m-pl-empty-card">
+                        <h3>No articles found</h3>
+                        <p>Check back soon for inspiring travel guides and seasonal tips.</p>
+                        @if (! empty($selectedCategory))
+                            <a href="{{ route('blog.index') }}" class="m-primary-btn">View All Articles</a>
+                        @endif
+                    </div>
+                @else
+                    <div class="m-explore-count">{{ $posts->total() }} {{ \Illuminate\Support\Str::plural('Article', $posts->total()) }}</div>
+
+                    <div class="m-list-stack">
+                        @foreach ($posts as $mPost)
+                            <x-mobile.list-card
+                                :href="route('blog.show', $mPost)"
+                                :image="$mPost->imageUrl()"
+                                :title="$mPost->title"
+                                :subtitle="($mPost->published_at ?? $mPost->created_at)->format('M d, Y').' • '.$mPost->read_time"
+                                :badge="$mPost->category ?: 'Field Guide'"
+                                badge-tone="info"
+                                :show-arrow="true"
+                            />
+                        @endforeach
+                    </div>
+
+                    @if ($posts->hasPages())
+                        <div style="margin-top: 16px;">
+                            {{ $posts->links() }}
+                        </div>
+                    @endif
+                @endif
+            </div>
+
+            <div class="m-hide-mobile">
             {{-- Category Filter & Editorial Navigation Toolbar --}}
             <div class="blog-nav-toolbar">
                 <div class="blog-category-tabs" role="tablist" aria-label="Article categories">
@@ -235,6 +288,7 @@
                     {{ $posts->links() }}
                 </div>
             @endif
+            </div>
         </div>
     </section>
 @endsection

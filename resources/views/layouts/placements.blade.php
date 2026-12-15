@@ -10,8 +10,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500..800;1,500..700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/placements.css') }}?v={{ filemtime(public_path('css/placements.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/mobile-app.css') }}?v={{ filemtime(public_path('css/mobile-app.css')) }}">
 </head>
 <body class="{{ request()->routeIs('placements.index') ? 'is-placements-home' : '' }}">
+    @php
+        $mobilePlTitle = trim(preg_replace('/\s*[—–-]\s*[^—–-]+$/u', '', html_entity_decode(trim($__env->yieldContent('title', 'Placements')), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+        if ($mobilePlTitle === '') {
+            $mobilePlTitle = 'Placements';
+        }
+    @endphp
+    <x-mobile.app-bar
+        :variant="request()->routeIs('placements.index') ? 'home' : 'inner'"
+        :title="$mobilePlTitle"
+        portal="placements"
+        :show-search="false"
+    />
+
     <header class="pl-header" id="plHeader">
         <div class="pl-container pl-header-inner">
             <a href="{{ route('placements.index') }}" class="pl-single-brand-logo" title="Placements">
@@ -240,5 +254,6 @@
             });
         })();
     </script>
+    <x-mobile.bottom-nav portal="placements" />
 </body>
 </html>
