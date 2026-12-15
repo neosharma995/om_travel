@@ -1006,6 +1006,83 @@ body.is-placements-home .pl-header.is-scrolled,
     color: var(--pl-muted);
 }
 
+.pl-detail-spec-label {
+    color: var(--pl-muted);
+    font-size: 14px;
+}
+
+.pl-detail-chips {
+    margin: 14px 0 20px;
+}
+
+.pl-detail-specs {
+    margin-bottom: 22px;
+}
+
+.pl-detail-eligibility {
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    background: var(--pl-accent-soft);
+    border-radius: 10px;
+}
+
+.pl-detail-eligibility strong {
+    color: var(--pl-navy);
+}
+
+.pl-detail-subhead {
+    font-size: 18px;
+    color: var(--pl-navy);
+    margin: 0 0 8px;
+}
+
+.pl-detail-desc {
+    white-space: pre-line;
+    color: var(--pl-text);
+    margin-bottom: 20px;
+}
+
+.pl-detail-list {
+    margin: 0 0 20px;
+    padding-left: 20px;
+    display: grid;
+    gap: 6px;
+}
+
+.pl-detail-apply-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    margin: 0 0 6px;
+    color: var(--pl-navy);
+}
+
+.pl-detail-apply-sub {
+    margin: 0 0 18px;
+    font-size: 14px;
+    color: var(--pl-muted);
+}
+
+.pl-detail-submit-wrap {
+    margin-top: 18px;
+}
+
+.pl-detail-submit-btn {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.pl-detail-related {
+    margin-top: 38px;
+}
+
+.pl-detail-related-title {
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
 /* Applications Table / Cards */
 .pl-app-list {
     display: grid;

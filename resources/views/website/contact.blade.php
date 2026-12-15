@@ -89,13 +89,13 @@
                     <div class="form-row-2">
                         <div class="form-group">
                             <label for="name" class="form-label">Your Name *</label>
-                            <input type="text" id="name" name="name" value="{{ old('name', auth()->user()?->name) }}" class="form-control" required>
+                            <input type="text" id="name" name="name" value="{{ old('name', auth()->user()?->name) }}" class="form-control" placeholder="Enter your full name" required>
                             @error('name') <span class="field-error">{{ $message }}</span> @enderror
                         </div>
 
                         <div class="form-group">
                             <label for="email" class="form-label">Email Address *</label>
-                            <input type="email" id="email" name="email" value="{{ old('email', auth()->user()?->email) }}" class="form-control" required>
+                            <input type="email" id="email" name="email" value="{{ old('email', auth()->user()?->email) }}" class="form-control" placeholder="you@example.com" required>
                             @error('email') <span class="field-error">{{ $message }}</span> @enderror
                         </div>
                     </div>
@@ -103,20 +103,20 @@
                     <div class="form-row-2">
                         <div class="form-group">
                             <label for="phone" class="form-label">Phone Number</label>
-                            <input type="text" id="phone" name="phone" value="{{ old('phone') }}" class="form-control">
+                            <input type="text" id="phone" name="phone" value="{{ old('phone') }}" class="form-control" placeholder="+91 98765 43210">
                             @error('phone') <span class="field-error">{{ $message }}</span> @enderror
                         </div>
 
                         <div class="form-group">
                             <label for="subject" class="form-label">Subject *</label>
-                            <input type="text" id="subject" name="subject" value="{{ old('subject') }}" class="form-control" required>
+                            <input type="text" id="subject" name="subject" value="{{ old('subject') }}" class="form-control" placeholder="e.g., Custom Spiti Trip" required>
                             @error('subject') <span class="field-error">{{ $message }}</span> @enderror
                         </div>
                     </div>
 
                     <div class="form-group">
                         <label for="message" class="form-label">Your Message *</label>
-                        <textarea id="message" name="message" class="form-control" required>{{ old('message') }}</textarea>
+                        <textarea id="message" name="message" class="form-control" placeholder="Tell us your travel dates, group size, destinations, or any questions..." required>{{ old('message') }}</textarea>
                         @error('message') <span class="field-error">{{ $message }}</span> @enderror
                     </div>
 

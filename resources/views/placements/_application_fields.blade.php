@@ -14,21 +14,21 @@
         </div>
     @endif
 
-    <div class="pl-field-group">
+    <div class="pl-field-group pl-m-full">
         <label for="full_name" class="pl-label">Full Name *</label>
-        <input type="text" id="full_name" name="full_name" value="{{ old('full_name', auth()->user()?->name) }}" class="pl-input" required>
+        <input type="text" id="full_name" name="full_name" value="{{ old('full_name', auth()->user()?->name) }}" class="pl-input" placeholder="Enter your full name" required>
         @error('full_name') <span class="pl-error">{{ $message }}</span> @enderror
     </div>
 
-    <div class="pl-field-group">
+    <div class="pl-field-group pl-m-full">
         <label for="email" class="pl-label">Email Address *</label>
-        <input type="email" id="email" name="email" value="{{ old('email', auth()->user()?->email) }}" class="pl-input" required>
+        <input type="email" id="email" name="email" value="{{ old('email', auth()->user()?->email) }}" class="pl-input" placeholder="you@example.com" required>
         @error('email') <span class="pl-error">{{ $message }}</span> @enderror
     </div>
 
     <div class="pl-field-group">
-        <label for="phone" class="pl-label">Phone / WhatsApp Number *</label>
-        <input type="text" id="phone" name="phone" value="{{ old('phone') }}" class="pl-input" placeholder="+91 98XXXXXXXX" required>
+        <label for="phone" class="pl-label">Phone / WhatsApp *</label>
+        <input type="text" id="phone" name="phone" value="{{ old('phone') }}" class="pl-input" placeholder="+91 98765 43210" required>
         @error('phone') <span class="pl-error">{{ $message }}</span> @enderror
     </div>
 
@@ -38,21 +38,21 @@
         @error('city') <span class="pl-error">{{ $message }}</span> @enderror
     </div>
 
-    <div class="pl-field-group">
+    <div class="pl-field-group pl-m-full">
         <label for="qualification" class="pl-label">Highest Qualification *</label>
         <input type="text" id="qualification" name="qualification" value="{{ old('qualification') }}" class="pl-input" placeholder="e.g., MBA Tourism / BHM / Graduate" required>
         @error('qualification') <span class="pl-error">{{ $message }}</span> @enderror
     </div>
 
-    <div class="pl-field-group">
+    <div class="pl-field-group pl-m-full">
         <label for="institution" class="pl-label">College / University</label>
         <input type="text" id="institution" name="institution" value="{{ old('institution') }}" class="pl-input" placeholder="e.g., HPU Shimla / IHM Kufri">
         @error('institution') <span class="pl-error">{{ $message }}</span> @enderror
     </div>
 
     <div class="pl-field-group">
-        <label for="graduation_year" class="pl-label">Passing / Graduation Year</label>
-        <input type="number" id="graduation_year" name="graduation_year" value="{{ old('graduation_year') }}" min="1980" max="2035" class="pl-input" placeholder="2026">
+        <label for="graduation_year" class="pl-label">Passing Year</label>
+        <input type="number" id="graduation_year" name="graduation_year" value="{{ old('graduation_year') }}" min="1980" max="2035" class="pl-input" placeholder="e.g., 2026">
         @error('graduation_year') <span class="pl-error">{{ $message }}</span> @enderror
     </div>
 
@@ -66,15 +66,15 @@
         @error('experience_years') <span class="pl-error">{{ $message }}</span> @enderror
     </div>
 
-    <div class="pl-field-group">
+    <div class="pl-field-group pl-m-full">
         <label for="current_role" class="pl-label">Current Role (if working)</label>
-        <input type="text" id="current_role" name="current_role" value="{{ old('current_role') }}" class="pl-input" placeholder="Optional">
+        <input type="text" id="current_role" name="current_role" value="{{ old('current_role') }}" class="pl-input" placeholder="e.g., Travel Executive (Optional)">
         @error('current_role') <span class="pl-error">{{ $message }}</span> @enderror
     </div>
 
-    <div class="pl-field-group">
+    <div class="pl-field-group pl-m-full">
         <label for="linkedin_url" class="pl-label">LinkedIn Profile URL</label>
-        <input type="url" id="linkedin_url" name="linkedin_url" value="{{ old('linkedin_url') }}" class="pl-input" placeholder="https://linkedin.com/in/...">
+        <input type="url" id="linkedin_url" name="linkedin_url" value="{{ old('linkedin_url') }}" class="pl-input" placeholder="https://linkedin.com/in/your-profile">
         @error('linkedin_url') <span class="pl-error">{{ $message }}</span> @enderror
     </div>
 

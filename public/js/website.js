@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initGlobalSearchModal();
     initMyAccountPopup();
     initMobileDetailTabs();
+    initPasswordToggles();
 });
 
 function initStickyHeader() {
@@ -1070,6 +1071,9 @@ function initDemoLoginButtons() {
 
     demoButtons.forEach((button) => {
         button.addEventListener('click', () => {
+            demoButtons.forEach((btn) => btn.classList.remove('is-active'));
+            button.classList.add('is-active');
+
             emailInput.value = button.getAttribute('data-demo-email') || '';
             passwordInput.value = button.getAttribute('data-demo-password') || '';
 
@@ -1303,6 +1307,24 @@ function initToursFilterToggle() {
         if (e.key === 'Escape' && sidebar.classList.contains('is-open')) {
             setOpen(false);
         }
+    });
+}
+
+function initPasswordToggles() {
+    document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const wrap = button.closest('.password-field-wrap');
+            const input = wrap ? wrap.querySelector('input') : null;
+            if (!input) {
+                return;
+            }
+
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            button.classList.toggle('is-visible', isPassword);
+            button.setAttribute('aria-pressed', isPassword ? 'true' : 'false');
+            button.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
     });
 }
 
@@ -1831,6 +1853,24 @@ function initMyAccountPopup() {
         if (e.key === 'Escape' && sidebar.classList.contains('is-open')) {
             setOpen(false);
         }
+    });
+}
+
+function initPasswordToggles() {
+    document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const wrap = button.closest('.password-field-wrap');
+            const input = wrap ? wrap.querySelector('input') : null;
+            if (!input) {
+                return;
+            }
+
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            button.classList.toggle('is-visible', isPassword);
+            button.setAttribute('aria-pressed', isPassword ? 'true' : 'false');
+            button.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
     });
 }
 

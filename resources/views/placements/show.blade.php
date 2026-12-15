@@ -28,77 +28,90 @@
 @endpush
 
 @section('content')
-    <section class="pl-section">
+    <section class="pl-section pl-detail-page">
         <div class="pl-container">
-            <div style="margin-bottom: 18px;">
+            <div class="pl-detail-back-wrap" style="margin-bottom: 18px;">
                 <a href="{{ route('placements.index') }}" class="pl-btn pl-btn-outline pl-btn-sm">&larr; Back to Open Positions</a>
             </div>
 
             <div class="pl-detail-grid">
-                <div class="pl-card">
+                <div class="pl-card pl-detail-info-card">
                     <div class="pl-job-company">{{ $job->company_name }} &bull; {{ $job->department }}</div>
-                    <h1 class="pl-section-title" style="margin-top: 6px;">{{ $job->title }}</h1>
+                    <h1 class="pl-section-title pl-detail-title" style="margin-top: 6px;">{{ $job->title }}</h1>
 
-                    <div class="pl-meta-list" style="margin: 14px 0 20px;">
+                    <div class="pl-meta-list pl-detail-chips">
                         <span class="pl-chip">{{ $job->jobTypeLabel() }}</span>
                         <span class="pl-chip">{{ $job->workModeLabel() }}</span>
                         <span class="pl-chip">{{ $job->location }}</span>
                         @if ($job->salary_package)
-                            <span class="pl-chip">{{ $job->salary_package }}</span>
+                            <span class="pl-chip pl-chip--salary">{{ $job->salary_package }}</span>
                         @endif
                     </div>
 
-                    <div class="pl-app-info-grid" style="margin-bottom: 22px;">
+                    <div class="pl-app-info-grid pl-detail-specs">
                         <div>
-                            <div style="color: var(--pl-muted); font-size: 14px;">Experience</div>
+                            <div class="pl-detail-spec-label">Experience</div>
                             <strong>{{ $job->experience_level ?: 'Fresher / Open' }}</strong>
                         </div>
                         <div>
-                            <div style="color: var(--pl-muted); font-size: 14px;">Openings</div>
+                            <div class="pl-detail-spec-label">Openings</div>
                             <strong>{{ $job->openings_count }} {{ $job->openings_count === 1 ? 'Position' : 'Positions' }}</strong>
                         </div>
                         <div>
-                            <div style="color: var(--pl-muted); font-size: 14px;">Deadline</div>
+                            <div class="pl-detail-spec-label">Deadline</div>
                             <strong>{{ $job->deadline ? $job->deadline->format('M d, Y') : 'Open Until Filled' }}</strong>
                         </div>
                         <div>
-                            <div style="color: var(--pl-muted); font-size: 14px;">Applications</div>
+                            <div class="pl-detail-spec-label">Applications</div>
                             <strong>{{ $job->applications_count }} received</strong>
                         </div>
                     </div>
 
+                    <a href="#pl-apply-form" class="m-only pl-detail-jump-cta">
+                        <span>Apply for This Role</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true">
+                            <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                    </a>
+
                     @if ($job->eligibility)
-                        <div style="margin-bottom: 18px; padding: 14px 16px; background: var(--pl-accent-soft); border-radius: 10px;">
-                            <strong style="color: var(--pl-navy);">Eligibility Criteria:</strong>
+                        <div class="pl-detail-eligibility">
+                            <strong>Eligibility Criteria:</strong>
                             <span>{{ $job->eligibility }}</span>
                         </div>
                     @endif
 
-                    <h2 style="font-size: 18px; color: var(--pl-navy); margin: 0 0 8px;">About This Role</h2>
-                    <div style="white-space: pre-line; color: var(--pl-text); margin-bottom: 20px;">{{ $job->description }}</div>
+                    <div class="pl-detail-block">
+                        <h2 class="pl-detail-subhead">About This Role</h2>
+                        <div class="pl-detail-desc">{{ $job->description }}</div>
+                    </div>
 
                     @if ($job->responsibilityLines() !== [])
-                        <h2 style="font-size: 18px; color: var(--pl-navy); margin: 0 0 10px;">Key Responsibilities</h2>
-                        <ul style="margin: 0 0 20px; padding-left: 20px; display: grid; gap: 6px;">
-                            @foreach ($job->responsibilityLines() as $line)
-                                <li>{{ $line }}</li>
-                            @endforeach
-                        </ul>
+                        <div class="pl-detail-block">
+                            <h2 class="pl-detail-subhead">Key Responsibilities</h2>
+                            <ul class="pl-detail-list">
+                                @foreach ($job->responsibilityLines() as $line)
+                                    <li>{{ $line }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
                     @endif
 
                     @if (! empty($job->skills))
-                        <h2 style="font-size: 18px; color: var(--pl-navy); margin: 0 0 10px;">Preferred Skills</h2>
-                        <div class="pl-meta-list">
-                            @foreach ($job->skills as $skill)
-                                <span class="pl-chip">{{ $skill }}</span>
-                            @endforeach
+                        <div class="pl-detail-block">
+                            <h2 class="pl-detail-subhead">Preferred Skills</h2>
+                            <div class="pl-meta-list pl-detail-skills">
+                                @foreach ($job->skills as $skill)
+                                    <span class="pl-chip">{{ $skill }}</span>
+                                @endforeach
+                            </div>
                         </div>
                     @endif
                 </div>
 
-                <div class="pl-card">
-                    <h2 style="font-family: var(--font-display); font-size: 20px; margin: 0 0 6px; color: var(--pl-navy);">Apply for This Role</h2>
-                    <p style="margin: 0 0 18px; font-size: 14px; color: var(--pl-muted);">
+                <div class="pl-card pl-detail-apply-card" id="pl-apply-form">
+                    <h2 class="pl-detail-apply-title">Apply for This Role</h2>
+                    <p class="pl-detail-apply-sub">
                         Upload your latest resume and academic/work profile directly to the placement team.
                     </p>
 
@@ -106,16 +119,21 @@
                         @csrf
                         <input type="hidden" name="placement_job_id" value="{{ $job->id }}">
                         @include('placements._application_fields', ['showJobSelect' => false])
-                        <div style="margin-top: 18px;">
-                            <button type="submit" class="pl-btn pl-btn-primary" style="width: 100%;">Submit Application &amp; Resume</button>
+                        <div class="pl-detail-submit-wrap">
+                            <button type="submit" class="pl-btn pl-btn-primary pl-detail-submit-btn">
+                                <span>Submit Application</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="13" height="13" aria-hidden="true">
+                                    <polyline points="9 18 15 12 9 6" />
+                                </svg>
+                            </button>
                         </div>
                     </form>
                 </div>
             </div>
 
             @if ($relatedJobs->isNotEmpty())
-                <div style="margin-top: 38px;">
-                    <h2 class="pl-section-title" style="font-size: 22px; margin-bottom: 16px;">Similar Openings in {{ $job->department }}</h2>
+                <div class="pl-detail-related">
+                    <h2 class="pl-section-title pl-detail-related-title">Similar Openings in {{ $job->department }}</h2>
                     <div class="pl-jobs-grid">
                         @foreach ($relatedJobs as $related)
                             <article class="pl-job-card">

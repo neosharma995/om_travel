@@ -1049,11 +1049,10 @@
     .article-reading-section,
     .article-related-section,
     .contact-discovery-section,
-    .legal-page-section,
-    .auth-section {
-        background: var(--m-bg) !important;
-        padding-top: 14px !important;
-        padding-bottom: 24px !important;
+    .legal-page-section {
+        background: var(--m-bg);
+        padding-top: 14px;
+        padding-bottom: 24px;
     }
 
     /* Clean compact top bar on catalog pages (count left, filter icon right, bottom sheet on tap) */
@@ -1061,7 +1060,7 @@
     .tours-results-bar,
     .tours-guarantee-tag,
     .tours-results-meta-badges {
-        display: none !important;
+        display: none;
     }
 
     .m-catalog-top-pills {
@@ -1069,23 +1068,23 @@
     }
 
     .tours-mobile-filter-bar {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 10px !important;
-        margin-bottom: 10px !important;
-        padding: 0 2px !important;
-        background: transparent !important;
-        border: none !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+        padding: 0 2px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
     }
 
     .tours-mobile-filter-bar .mobile-tours-count {
-        order: 1 !important;
-        font-size: 13px !important;
-        font-weight: 700 !important;
-        color: var(--m-navy) !important;
+        order: 1;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--m-navy);
     }
 
     .tours-mobile-filter-bar .tours-filter-toggle-btn {
@@ -1112,26 +1111,26 @@
     }
 
     .tours-mobile-filter-bar .tours-filter-toggle-btn>span:not(.filter-count-badge) {
-        display: none !important;
+        display: none;
     }
 
     .tours-mobile-filter-bar .tours-filter-toggle-btn .filter-count-badge {
-        position: absolute !important;
-        top: -5px !important;
-        right: -5px !important;
-        min-width: 18px !important;
-        height: 18px !important;
-        padding: 0 4px !important;
-        border-radius: 999px !important;
-        background: var(--m-teal) !important;
-        border: 2px solid var(--m-bg) !important;
-        color: #FFFFFF !important;
-        font-size: 10px !important;
-        font-weight: 800 !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        margin: 0 !important;
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: var(--m-teal);
+        border: 2px solid var(--m-bg);
+        color: #FFFFFF;
+        font-size: 10px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
     }
 
     /* Full Native 2-Pane Split Bottom Sheet for Filters */
@@ -1148,36 +1147,41 @@
         display: none !important;
     }
 
+    aside.tours-filter-sidebar,
     .tours-filter-sidebar {
-        display: flex !important;
-        flex-direction: column !important;
-        position: fixed !important;
-        left: 0 !important;
-        right: 0 !important;
-        bottom: 0 !important;
-        top: auto !important;
-        width: 100% !important;
-        height: 82vh !important;
-        max-height: 82vh !important;
-        overflow: hidden !important;
-        z-index: 2250 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: var(--m-surface) !important;
-        border-radius: 24px 24px 0 0 !important;
-        box-shadow: 0 -14px 44px rgba(6, 22, 28, 0.28) !important;
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: auto;
+        width: 100%;
+        height: 82vh;
+        max-height: 82vh;
+        overflow: hidden;
+        z-index: 2250;
+        margin: 0;
+        padding: 0;
+        background: var(--m-surface);
+        border: none;
+        border-radius: 24px 24px 0 0;
+        box-shadow: 0 -14px 44px rgba(6, 22, 28, 0.28);
         transform: translateY(105%);
         visibility: hidden;
         transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s ease;
     }
 
+    aside.tours-filter-sidebar.is-open,
     .tours-filter-sidebar.is-open {
+        display: flex;
+        flex-direction: column;
         transform: translateY(0);
         visibility: visible;
     }
 
     .tours-filter-sidebar .tours-filter-form {
-        display: none !important;
+        display: none;
     }
 
     .m-sheet-header {
@@ -1448,9 +1452,9 @@
     .article-related-section .tours-grid-catalog,
     .dest-tours-section .tours-grid-catalog,
     .tour-related-packages-section .tours-grid-catalog {
-        display: flex !important;
+        display: flex;
         flex-direction: column;
-        gap: 12px !important;
+        gap: 12px;
     }
 
     .tours-discovery-section .discovery-tour-card.pkg-card,
@@ -1458,15 +1462,15 @@
     .article-related-section .discovery-tour-card.pkg-card,
     .dest-tours-section .discovery-tour-card.pkg-card,
     .tour-related-packages-section .discovery-tour-card.pkg-card {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: center !important;
-        gap: 10px !important;
-        padding: 10px !important;
-        background: var(--m-surface) !important;
-        border-radius: 16px !important;
-        box-shadow: var(--m-shadow-sm) !important;
-        overflow: hidden !important;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        background: var(--m-surface);
+        border-radius: 16px;
+        box-shadow: var(--m-shadow-sm);
+        overflow: hidden;
     }
 
     .tours-discovery-section .discovery-tour-card.pkg-card .pkg-compact-media,
@@ -1474,16 +1478,16 @@
     .article-related-section .discovery-tour-card.pkg-card .pkg-compact-media,
     .dest-tours-section .discovery-tour-card.pkg-card .pkg-compact-media,
     .tour-related-packages-section .discovery-tour-card.pkg-card .pkg-compact-media {
-        width: 84px !important;
-        min-width: 84px !important;
-        max-width: 84px !important;
-        height: 84px !important;
-        min-height: 84px !important;
-        max-height: 84px !important;
-        border-radius: 12px !important;
-        flex: 0 0 84px !important;
-        align-self: center !important;
-        overflow: hidden !important;
+        width: 84px;
+        min-width: 84px;
+        max-width: 84px;
+        height: 84px;
+        min-height: 84px;
+        max-height: 84px;
+        border-radius: 12px;
+        flex: 0 0 84px;
+        align-self: center;
+        overflow: hidden;
     }
 
     .tours-discovery-section .discovery-tour-card .brush-pill,
@@ -1491,7 +1495,7 @@
     .article-related-section .discovery-tour-card .brush-pill,
     .dest-tours-section .discovery-tour-card .brush-pill,
     .tour-related-packages-section .discovery-tour-card .brush-pill {
-        display: none !important;
+        display: none;
     }
 
     .tours-discovery-section .discovery-tour-card .pkg-card-body,
@@ -1499,13 +1503,13 @@
     .article-related-section .discovery-tour-card .pkg-card-body,
     .dest-tours-section .discovery-tour-card .pkg-card-body,
     .tour-related-packages-section .discovery-tour-card .pkg-card-body {
-        padding: 0 !important;
-        flex: 1 1 auto !important;
-        min-width: 0 !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-        gap: 4px !important;
+        padding: 0;
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 4px;
     }
 
     .tours-discovery-section .discovery-tour-card .pkg-card-main,
@@ -1513,10 +1517,10 @@
     .article-related-section .discovery-tour-card .pkg-card-main,
     .dest-tours-section .discovery-tour-card .pkg-card-main,
     .tour-related-packages-section .discovery-tour-card .pkg-card-main {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 3px !important;
-        min-width: 0 !important;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
     }
 
     .tours-discovery-section .discovery-tour-card.pkg-card .pkg-card-title,
@@ -1689,83 +1693,83 @@
 
     /* Destinations Index -> 2-Column Photo Grid */
     .destinations-discovery-section .tours-grid-catalog {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px !important;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 
     .destinations-discovery-section .discovery-tour-card.pkg-card {
-        padding: 0 !important;
-        border-radius: 16px !important;
+        padding: 0;
+        border-radius: 16px;
         overflow: hidden;
         position: relative;
-        background: var(--m-surface) !important;
-        box-shadow: var(--m-shadow-sm) !important;
+        background: var(--m-surface);
+        box-shadow: var(--m-shadow-sm);
     }
 
     .destinations-discovery-section .discovery-tour-card .pkg-compact-media {
-        height: 148px !important;
-        border-radius: 0 !important;
+        height: 148px;
+        border-radius: 0;
     }
 
     .destinations-discovery-section .discovery-tour-card .pkg-card-body {
-        padding: 10px !important;
+        padding: 10px;
     }
 
     .destinations-discovery-section .discovery-tour-card .pkg-card-summary,
     .destinations-discovery-section .discovery-tour-card .pkg-card-footer {
-        display: none !important;
+        display: none;
     }
 
     .destinations-discovery-section .discovery-tour-card .pkg-card-title {
-        font-size: 14.5px !important;
-        margin: 0 !important;
+        font-size: 14.5px;
+        margin: 0;
     }
 
     /* Gallery Index -> 2-Column Rounded Photo Grid */
     .gallery-showcase-section .tours-grid-catalog {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10px !important;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
     }
 
     .gallery-showcase-section .discovery-tour-card.pkg-card {
-        padding: 0 !important;
-        border-radius: 14px !important;
+        padding: 0;
+        border-radius: 14px;
         overflow: hidden;
-        background: var(--m-surface) !important;
-        box-shadow: var(--m-shadow-sm) !important;
+        background: var(--m-surface);
+        box-shadow: var(--m-shadow-sm);
     }
 
     .gallery-showcase-section .discovery-tour-card .pkg-compact-media {
-        height: 155px !important;
-        border-radius: 0 !important;
+        height: 155px;
+        border-radius: 0;
     }
 
     .gallery-showcase-section .discovery-tour-card .pkg-card-body {
-        padding: 8px 10px 10px !important;
+        padding: 8px 10px 10px;
     }
 
     .gallery-showcase-section .discovery-tour-card .pkg-card-meta,
     .gallery-showcase-section .discovery-tour-card .pkg-card-footer {
-        display: none !important;
+        display: none;
     }
 
     .gallery-showcase-section .discovery-tour-card .pkg-card-title {
-        font-size: 13px !important;
-        line-height: 1.3 !important;
-        margin: 0 !important;
+        font-size: 13px;
+        line-height: 1.3;
+        margin: 0;
     }
 
     /* Blog Filter & Gallery Filter Bars -> Clean Horizontal Pills */
     .blog-filter-bar,
     .gallery-filter-bar {
-        padding: 8px 10px !important;
-        border-radius: 14px !important;
-        background: var(--m-surface) !important;
+        padding: 8px 10px;
+        border-radius: 14px;
+        background: var(--m-surface);
         box-shadow: var(--m-shadow-sm);
         overflow-x: auto;
-        flex-wrap: nowrap !important;
+        flex-wrap: nowrap;
         scrollbar-width: none;
     }
 
@@ -1776,12 +1780,12 @@
 
     .blog-filter-meta,
     .gallery-filter-meta {
-        display: none !important;
+        display: none;
     }
 
     .blog-lead-story {
-        background: var(--m-surface) !important;
-        box-shadow: var(--m-shadow-sm) !important;
+        background: var(--m-surface);
+        box-shadow: var(--m-shadow-sm);
     }
 
     /* ======================================================================
@@ -1796,7 +1800,7 @@
 
     .tour-detail-section,
     .article-reading-section {
-        padding-top: 0 !important;
+        padding-top: 0;
     }
 
     .m-detail-hero {
@@ -2031,8 +2035,8 @@
 
     /* Native Mobile Blog Article Reading Experience (Continuous White Reading Sheet) */
     .article-reading-section {
-        background: var(--m-surface) !important;
-        padding-bottom: 22px !important;
+        background: var(--m-surface);
+        padding-bottom: 22px;
     }
 
     .m-article-sheet {
@@ -2794,8 +2798,8 @@
        7. MOBILE PROFILE & MY TRIPS SCREEN (Customer Account)
        ====================================================================== */
     .my-account-section {
-        background: var(--m-bg) !important;
-        padding: 14px 0 28px !important;
+        background: var(--m-bg);
+        padding: 14px 0 28px;
     }
 
     .m-profile-header-card {
@@ -3412,8 +3416,8 @@
     .pl-highlight-card,
     .pl-card,
     .pl-app-card {
-        border: none !important;
-        box-shadow: var(--m-shadow-sm) !important;
+        border: none;
+        box-shadow: var(--m-shadow-sm);
     }
 
     /* ======================================================================
@@ -3456,10 +3460,11 @@
 
     .pl-form-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px 8px;
+        gap: 13px 10px;
     }
 
-    .pl-form-grid .pl-span-2 {
+    .pl-form-grid .pl-span-2,
+    .pl-form-grid .pl-m-full {
         grid-column: span 2;
     }
 
@@ -3471,19 +3476,11 @@
     }
 
     .pl-form-grid .pl-label {
-        font-size: 11px;
+        font-size: 11.5px;
         font-weight: 600;
         line-height: 1.3;
         color: var(--m-navy);
-        margin-bottom: 4px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
-
-    .pl-form-grid .pl-span-2 .pl-label {
-        white-space: normal;
-        overflow: visible;
+        margin-bottom: 5px;
     }
 
     .pl-form-grid .pl-input,
@@ -3491,9 +3488,9 @@
     .pl-form-grid .pl-textarea {
         width: 100%;
         min-width: 0;
-        font-size: 12px;
-        padding: 8px 10px;
-        border-radius: 10px;
+        font-size: 13px;
+        padding: 9px 11px;
+        border-radius: 11px;
         border: 1px solid #DCE7EE;
         background: #FFFFFF;
         color: var(--m-navy);
@@ -3502,11 +3499,11 @@
 
     .pl-form-grid .pl-input,
     .pl-form-grid .pl-select {
-        min-height: 36px;
+        min-height: 40px;
     }
 
     .pl-form-grid .pl-textarea {
-        min-height: 76px;
+        min-height: 84px;
     }
 
     .pl-form-grid .pl-error {
@@ -4229,5 +4226,319 @@
         display: block;
         font-size: 12px;
         word-break: break-word;
+    }
+
+    /* ======================================================================
+       12. PLACEMENTS JOB DETAILS PAGE MOBILE APP SCREEN
+       ====================================================================== */
+    .pl-detail-page {
+        padding: 12px 0 24px;
+    }
+
+    .pl-detail-page .pl-detail-back-wrap {
+        display: none;
+    }
+
+    .pl-detail-page .pl-detail-grid {
+        gap: 14px;
+    }
+
+    .pl-detail-page .pl-detail-info-card {
+        padding: 15px 14px;
+        border-radius: 16px;
+        background: var(--m-surface);
+    }
+
+    .pl-detail-page .pl-job-company {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--m-teal);
+        line-height: 1.35;
+    }
+
+    .pl-detail-page .pl-detail-title {
+        font-family: var(--font-display);
+        font-size: 17.5px;
+        font-weight: 700;
+        line-height: 1.32;
+        color: var(--m-navy);
+        margin: 4px 0 0;
+    }
+
+    .pl-detail-page .pl-detail-chips {
+        gap: 6px;
+        margin: 10px 0 13px;
+    }
+
+    .pl-detail-page .pl-detail-chips .pl-chip {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 10px;
+        background: var(--m-surface-soft);
+        color: var(--m-navy);
+    }
+
+    .pl-detail-page .pl-detail-chips .pl-chip--salary {
+        background: #E8F6FA;
+        color: #0E82A1;
+    }
+
+    .pl-detail-page .pl-detail-specs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 12px;
+        padding: 11px 12px;
+        border-radius: 13px;
+        background: #F5F9FB;
+        margin-bottom: 13px;
+    }
+
+    .pl-detail-page .pl-detail-spec-label {
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #6B828E;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        margin-bottom: 2px;
+    }
+
+    .pl-detail-page .pl-detail-specs strong {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--m-navy);
+        line-height: 1.3;
+    }
+
+    .pl-detail-jump-cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: var(--m-teal);
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        margin-bottom: 14px;
+    }
+
+    .pl-detail-page .pl-detail-eligibility {
+        padding: 11px 12px;
+        border-radius: 12px;
+        background: #EFF9FC;
+        border: 1px solid #D5EEF5;
+        font-size: 12px;
+        line-height: 1.48;
+        color: #2B4B57;
+        margin-bottom: 14px;
+    }
+
+    .pl-detail-page .pl-detail-block {
+        padding-top: 13px;
+        margin-top: 13px;
+        border-top: 1px solid #EEF4F7;
+    }
+
+    .pl-detail-page .pl-detail-subhead {
+        font-family: var(--font-display);
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--m-navy);
+        margin: 0 0 8px;
+    }
+
+    .pl-detail-page .pl-detail-desc {
+        font-size: 12.5px;
+        line-height: 1.58;
+        color: #46606C;
+        margin-bottom: 0;
+    }
+
+    .pl-detail-page .pl-detail-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .pl-detail-page .pl-detail-list li {
+        position: relative;
+        padding-left: 16px;
+        font-size: 12.5px;
+        line-height: 1.52;
+        color: #46606C;
+    }
+
+    .pl-detail-page .pl-detail-list li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 7px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--m-teal);
+    }
+
+    .pl-detail-page .pl-detail-skills {
+        gap: 6px;
+    }
+
+    .pl-detail-page .pl-detail-skills .pl-chip {
+        font-size: 11px;
+        padding: 5px 11px;
+    }
+
+    .pl-detail-page .pl-detail-apply-card {
+        padding: 16px 14px;
+        border-radius: 16px;
+        background: var(--m-surface);
+        scroll-margin-top: 70px;
+    }
+
+    .pl-detail-page .pl-detail-apply-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 4px;
+    }
+
+    .pl-detail-page .pl-detail-apply-sub {
+        font-size: 12px;
+        line-height: 1.45;
+        color: #6B828E;
+        margin: 0 0 14px;
+        padding-bottom: 11px;
+        border-bottom: 1px solid #EEF4F7;
+    }
+
+    .pl-detail-page .pl-detail-submit-wrap {
+        margin-top: 16px;
+    }
+
+    .pl-detail-page .pl-detail-submit-btn {
+        padding: 11px 16px;
+        font-size: 13px;
+        font-weight: 700;
+        border-radius: 999px;
+        background: var(--m-teal);
+        border-color: var(--m-teal);
+        color: #FFFFFF;
+    }
+
+    .pl-detail-page .pl-detail-related {
+        margin-top: 18px;
+    }
+
+    .pl-detail-page .pl-detail-related-title {
+        font-size: 15.5px;
+        font-weight: 700;
+        margin: 0 0 10px;
+    }
+
+    .pl-detail-page .pl-jobs-grid {
+        gap: 10px;
+    }
+
+    .pl-detail-page .pl-job-card {
+        padding: 13px;
+        border-radius: 16px;
+        background: var(--m-surface);
+    }
+
+    .pl-detail-page .pl-job-card .pl-job-title {
+        font-size: 14px;
+        line-height: 1.38;
+    }
+
+    /* ======================================================================
+       13. AUTH PAGES (LOGIN & REGISTER) MOBILE APP SCREEN
+       ====================================================================== */
+    .auth-section.auth-section--centered {
+        padding: 64px 0 36px;
+        min-height: auto;
+        background: var(--m-bg);
+        display: block;
+    }
+
+    .auth-section--centered .auth-single-wrap {
+        max-width: 100%;
+    }
+
+    .auth-section--centered .auth-form-card {
+        background: transparent;
+        padding: 0 4px;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .auth-section--centered .auth-form-head {
+        margin-bottom: 15px;
+    }
+
+    .auth-section--centered .auth-icon-badge {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: #E8F6FA;
+        margin-bottom: 9px;
+    }
+
+    .auth-section--centered .auth-title {
+        font-size: 18px;
+        margin-bottom: 4px;
+    }
+
+    .auth-section--centered .auth-sub {
+        font-size: 12px;
+    }
+
+    .auth-demo-pills {
+        padding: 0;
+        margin-bottom: 14px;
+        gap: 6px;
+        justify-content: flex-start;
+    }
+
+    .auth-demo-pills-label {
+        font-size: 11px;
+    }
+
+    .auth-demo-pill {
+        padding: 4px 11px;
+        font-size: 11.5px;
+    }
+
+    .auth-section--centered .form-group {
+        margin-bottom: 12px;
+    }
+
+    .auth-section--centered .form-label {
+        font-size: 11.5px;
+        margin-bottom: 5px;
+    }
+
+    .auth-section--centered .form-control {
+        height: 40px;
+        font-size: 13px;
+        padding: 9px 11px;
+        border-radius: 11px;
+    }
+
+    .auth-section--centered .auth-submit-btn {
+        padding: 11px 16px;
+        font-size: 13.5px;
+    }
+
+    .auth-section--centered .auth-footer-links {
+        margin-top: 15px;
+        padding-top: 13px;
+        font-size: 12px;
+        gap: 6px;
     }
 }

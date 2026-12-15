@@ -18953,3 +18953,213 @@ aside.tours-filter-sidebar,
     width: 100%;
     justify-content: center;
 }
+
+/* ==========================================================================
+   STREAMLINED SINGLE-CARD AUTH PAGES (LOGIN & REGISTER)
+   ========================================================================== */
+.auth-section--centered {
+    padding: 54px 0 72px;
+    background: var(--white);
+    min-height: calc(100vh - 180px);
+    display: flex;
+    align-items: center;
+}
+
+.auth-single-wrap {
+    max-width: 448px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.auth-section--centered .auth-form-card {
+    background: linear-gradient(180deg, #F4F8FA 0%, #EDF3F6 100%);
+    border: none;
+    border-radius: 22px;
+    padding: 32px 30px 28px;
+    box-shadow: none;
+}
+
+.auth-section--centered .auth-form-head {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.auth-section--centered .auth-icon-badge {
+    margin: 0 auto 12px;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--white);
+    color: var(--primary-cyan);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-section--centered .auth-title {
+    font-family: var(--font-display);
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin: 0 0 6px;
+    line-height: 1.25;
+}
+
+.auth-section--centered .auth-sub {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Quick Demo Fill Pills (Admin / Customer) */
+.auth-demo-pills {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin-bottom: 16px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+.auth-demo-pills-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.auth-demo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid #D3E4EC;
+    background: #FFFFFF;
+    color: var(--primary-dark);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: normal;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.auth-demo-pill svg {
+    color: var(--primary-cyan);
+    flex-shrink: 0;
+}
+
+.auth-demo-pill:hover,
+.auth-demo-pill.is-active {
+    background: var(--primary-cyan);
+    border-color: var(--primary-cyan);
+    color: #FFFFFF;
+}
+
+.auth-demo-pill:hover svg,
+.auth-demo-pill.is-active svg {
+    color: #FFFFFF;
+}
+
+.auth-section--centered .form-group {
+    margin-bottom: 15px;
+}
+
+.auth-section--centered .form-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+}
+
+.auth-section--centered .form-control {
+    height: 44px;
+    border-radius: 12px;
+    padding: 10px 13px;
+    font-size: 14px;
+    border: 1px solid #D9E7EC;
+    background: var(--white);
+}
+
+.auth-section--centered .form-control:focus {
+    background: #FFFFFF;
+    border-color: var(--primary-cyan);
+    box-shadow: 0 0 0 3px rgba(28, 168, 203, 0.14);
+}
+
+.auth-section--centered .auth-submit-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 14.5px;
+    font-weight: 700;
+    border-radius: 999px;
+    margin-top: 4px;
+}
+
+.auth-section--centered .auth-footer-links {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #EEF4F7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* Password Visibility Toggle */
+.password-field-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-field-wrap .form-control {
+    width: 100%;
+    padding-right: 42px;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    color: #6B828E;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.password-toggle-btn:hover {
+    color: var(--primary-cyan);
+    background: rgba(28, 168, 203, 0.08);
+}
+
+.password-toggle-btn .icon-eye-off {
+    display: none;
+}
+
+.password-toggle-btn.is-visible .icon-eye {
+    display: none;
+}
+
+.password-toggle-btn.is-visible .icon-eye-off {
+    display: block;
+}

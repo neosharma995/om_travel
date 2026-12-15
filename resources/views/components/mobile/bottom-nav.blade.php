@@ -10,6 +10,12 @@
     $placementsProfileUrl = $user
         ? ($user->isAdmin() ? route('admin.dashboard') : route('placements.my-applications'))
         : route('login');
+
+    $isExploreActive = request()->routeIs('destinations.*');
+    $isToursActive = request()->routeIs('tours.*');
+    $isStoriesActive = request()->routeIs('blog.*', 'gallery.*');
+    $isProfileActive = request()->routeIs('customer.*', 'login', 'register');
+    $isHomeActive = request()->routeIs('home') || (! $isExploreActive && ! $isToursActive && ! $isStoriesActive && ! $isProfileActive);
 @endphp
 
 <nav class="m-bottom-nav" aria-label="Mobile Primary Navigation">
@@ -76,7 +82,7 @@
             <span>Profile</span>
         </a>
     @else
-        <a href="{{ route('home') }}" class="m-bottom-tab {{ request()->routeIs('home') ? 'is-active' : '' }}">
+        <a href="{{ route('home') }}" class="m-bottom-tab {{ $isHomeActive ? 'is-active' : '' }}">
             <span class="m-bottom-tab-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
                     stroke-linejoin="round" width="22" height="22">
@@ -88,7 +94,7 @@
             <span>Home</span>
         </a>
         <a href="{{ route('destinations.index') }}"
-            class="m-bottom-tab {{ request()->routeIs('destinations.*') ? 'is-active' : '' }}">
+            class="m-bottom-tab {{ $isExploreActive ? 'is-active' : '' }}">
             <span class="m-bottom-tab-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
                     stroke-linejoin="round" width="22" height="22">
@@ -99,7 +105,7 @@
             <span>Explore</span>
         </a>
         <a href="{{ route('tours.index') }}"
-            class="m-bottom-tab {{ request()->routeIs('tours.*', 'cabs.*', 'hotels.*') ? 'is-active' : '' }}">
+            class="m-bottom-tab {{ $isToursActive ? 'is-active' : '' }}">
             <span class="m-bottom-tab-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
                     stroke-linejoin="round" width="22" height="22">
@@ -111,7 +117,7 @@
             <span>Tours</span>
         </a>
         <a href="{{ route('blog.index') }}"
-            class="m-bottom-tab {{ request()->routeIs('blog.*', 'gallery.*') ? 'is-active' : '' }}">
+            class="m-bottom-tab {{ $isStoriesActive ? 'is-active' : '' }}">
             <span class="m-bottom-tab-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
                     stroke-linejoin="round" width="22" height="22">
@@ -124,7 +130,7 @@
             <span>Stories</span>
         </a>
         <a href="{{ $profileUrl }}"
-            class="m-bottom-tab {{ request()->routeIs('customer.*', 'login', 'register') ? 'is-active' : '' }}">
+            class="m-bottom-tab {{ $isProfileActive ? 'is-active' : '' }}">
             <span class="m-bottom-tab-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"
                     stroke-linejoin="round" width="22" height="22">
